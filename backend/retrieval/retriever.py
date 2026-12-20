@@ -13,6 +13,7 @@ vectorstore = FAISS.load_local(
 
 retriever = vectorstore.as_retriever(search_kwargs={"k": 5})
 
+
 def retrieve_docs(query):
     docs = retriever.invoke(query)
     return docs

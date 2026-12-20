@@ -7,16 +7,14 @@ _reranker = CrossEncoder(settings.reranker_model)
 
 def rerank(query: str, docs: list[Document]) -> list[Document]:
     logger.info(
-    f"RERANKER RECEIVED {len(docs)} DOCS"
+    f"  RECEIVED {len(docs)} DOCS"
 )
 
     if not docs:
         return []
 
     pairs = [(query, doc.page_content) for doc in docs]
-    logger.info(
-    f"RERANKER RECEIVED {len(docs)} DOCS"
-)
+    
     scores = _reranker.predict(pairs)
     logger.info(
     f"RERANKER SCORES: {scores}"
