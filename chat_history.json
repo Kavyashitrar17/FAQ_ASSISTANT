@@ -1606,5 +1606,982 @@
                 "rewritten_query": "What are the best Airtel prepaid recharge plans available?"
             }
         ]
+    },
+    "bf65322f": {
+        "title": "How do I get a new Airtel Fibe\u2026",
+        "messages": [
+            {
+                "role": "user",
+                "content": "How do I get a new Airtel Fiber broadband connection?"
+            },
+            {
+                "role": "assistant",
+                "content": "You can apply for a new Airtel Xstream Fiber connection online via the official Airtel website or the Airtel Thanks app. Alternatively, you can visit your nearest Airtel retail store or call our customer service team to submit a request. An executive will then contact you to verify service feasibility and schedule an installation visit.",
+                "rewritten_query": "How do I get a new Airtel Fiber broadband connection?"
+            }
+        ]
+    },
+    "1f6857dc": {
+        "title": "How do I update my KYC for Air\u2026",
+        "messages": [
+            {
+                "role": "user",
+                "content": "How do I update my KYC for Airtel Payments Bank?"
+            },
+            {
+                "role": "assistant",
+                "content": "To update your KYC for Airtel Payments Bank, you can initiate a Video KYC call within the Airtel Thanks app. Alternatively, you can complete the verification in person by visiting any authorized Airtel Payments Bank outlet and bringing your physical Aadhaar card and PAN card with you [Source 2].",
+                "rewritten_query": "How do I update my KYC for Airtel Payments Bank?"
+            }
+        ]
+    },
+    "0b4ab8f2": {
+        "title": "prepaid recharge kaise karu",
+        "messages": [
+            {
+                "role": "user",
+                "content": "prepaid recharge kaise karu"
+            },
+            {
+                "role": "assistant",
+                "content": "Aap prepaid recharge karne ke liye Airtel Thanks app ka upyog kar sakte hain. Isme selekt karein - Recharge, apni mobile number daalein, ek recharge plan chunen aur payment complete karein [Source 3].",
+                "rewritten_query": "prepaid recharge kaise karu"
+            },
+            {
+                "role": "user",
+                "content": "airtel black kya hota hai "
+            },
+            {
+                "role": "assistant",
+                "content": "Airtel Black ek premium bundled service hai jo Mobile, Broadband aur DTH ko ek hi bill mein milata hai. Ismein aap apni mobile number daal sakte hain aur ek recharge plan chun sakte hain [Source 3]. Airtel Black ke liye aap Airtel Thanks app ka upyog kar sakte hain.",
+                "rewritten_query": "What is Airtel Black?"
+            },
+            {
+                "role": "user",
+                "content": "mera wifi slow hai "
+            },
+            {
+                "role": "assistant",
+                "content": "\u26a0\ufe0f **Backend not running.**\n\nPlease start the FastAPI server first.",
+                "rewritten_query": null
+            },
+            {
+                "role": "user",
+                "content": "\nmera wifi slow hai"
+            },
+            {
+                "role": "assistant",
+                "content": "\u26a0\ufe0f **Backend not running.**\n\nPlease start the FastAPI server first.",
+                "rewritten_query": null
+            }
+        ]
+    },
+    "b076bcbb": {
+        "title": "What are the best Airtel prepa\u2026",
+        "messages": [
+            {
+                "role": "user",
+                "content": "What are the best Airtel prepaid recharge plans available?"
+            },
+            {
+                "role": "assistant",
+                "content": "Airtel offers a dynamic selection of prepaid packs and limited-time data recharges tailored to various price ranges. Because plan configurations, talktime inclusions, and data allowances are adjusted frequently, please check the 'Best Offers' panel inside the Airtel Thanks app. There you will find the most accurate, up-to-date prepaid options available for your number under \u20b9300.",
+                "rewritten_query": "What are the best Airtel prepaid recharge plans available?"
+            },
+            {
+                "role": "user",
+                "content": "wifi slow hai "
+            },
+            {
+                "role": "assistant",
+                "content": "Since your wired connection delivers normal speeds, the issue might be restricted to the wireless environment. Physical barriers like concrete walls, major electronic appliances, or competing neighborhood router frequencies can degrade Wi-Fi signals.\n\nWould you like me to suggest some troubleshooting steps?",
+                "rewritten_query": "Why is my Wi-Fi slow?"
+            },
+            {
+                "role": "user",
+                "content": "ha "
+            },
+            {
+                "role": "assistant",
+                "content": "I could not find that in my knowledge base.",
+                "rewritten_query": "Since the query is empty, I will return it unchanged:\n\nha"
+            },
+            {
+                "role": "user",
+                "content": "Would you like me to suggest some troubleshooting steps? yes "
+            },
+            {
+                "role": "assistant",
+                "content": "Since your wired connection delivers normal speeds, the issue might be restricted to the wireless environment. Physical barriers like concrete walls, major electronic appliances, or competing neighborhood router frequencies can degrade Wi-Fi signals.\n\nWould you like me to guide you through some troubleshooting steps?",
+                "rewritten_query": "Yes, please help me troubleshoot the slow Wi-Fi issue."
+            },
+            {
+                "role": "user",
+                "content": "yes "
+            },
+            {
+                "role": "assistant",
+                "content": "Since your wired connection delivers normal speeds, the issue might be restricted to the wireless environment. Physical barriers like concrete walls, major electronic appliances, or competing neighborhood router frequencies can degrade Wi-Fi signals.\n\nWould you like me to guide you through some troubleshooting steps?",
+                "rewritten_query": "Yes"
+            }
+        ]
+    },
+    "fd44c95d": {
+        "title": "wifi slow hai ",
+        "messages": [
+            {
+                "role": "user",
+                "content": "wifi slow hai "
+            },
+            {
+                "role": "assistant",
+                "content": "Since your wired connection is fine but Wi-Fi speed is slow, physical barriers like concrete walls, major electronic appliances, or competing neighborhood router frequencies can degrade Wi-Fi signals. Consider shifting your router to a central location, transitioning devices to the 5GHz band, or upgrading to a Wi-Fi extender for larger layouts.",
+                "rewritten_query": "wifi slow hai "
+            },
+            {
+                "role": "user",
+                "content": "wifi slow hai "
+            },
+            {
+                "role": "assistant",
+                "content": "Since your wired connection is fine but Wi-Fi speed is slow, physical barriers like concrete walls, major electronic appliances, or competing neighborhood router frequencies can degrade Wi-Fi signals. Consider shifting your router to a central location, transitioning devices to the 5GHz band, or upgrading to a Wi-Fi extender for larger layouts.",
+                "rewritten_query": "Why is my Wi-Fi slow?"
+            },
+            {
+                "role": "user",
+                "content": "wifi kaam nahi kar raha "
+            },
+            {
+                "role": "assistant",
+                "content": "Since your wired connection is fine but Wi-Fi speed is slow, physical barriers like concrete walls, major electronic appliances, or competing neighborhood router frequencies can degrade Wi-Fi signals. Consider shifting your router to a central location, transitioning devices to the 5GHz band, or upgrading to a Wi-Fi extender for larger layouts [Source 2].",
+                "rewritten_query": "Why is my Wi-Fi not working?"
+            },
+            {
+                "role": "user",
+                "content": "what is airtel black"
+            },
+            {
+                "role": "assistant",
+                "content": "Airtel Black is a premium bundled service combining Mobile, Broadband, and DTH under a single bill with priority customer support [Source 2]. It simplifies your monthly billing by combining these services into one bill and gives you access to a dedicated premium customer support team. This setup offers a more convenient experience compared to managing separate individual service plans [Source 7].",
+                "rewritten_query": "What is Airtel's Black package?"
+            }
+        ]
+    },
+    "eca4a488": {
+        "title": "wifi slow hai",
+        "messages": [
+            {
+                "role": "user",
+                "content": "wifi slow hai"
+            },
+            {
+                "role": "assistant",
+                "content": "Aapka WiFi slow hai? Iska mukhya karan yah ho sakta hai ki aapke router ko ek central location mein shift karne ki jarurat hoti hai, ya phir aapko ek Wi-Fi extender lagana pad sakta hai. Kya aapne router ko restart kiya hai?",
+                "rewritten_query": "Why is my Wi-Fi slow?"
+            },
+            {
+                "role": "user",
+                "content": "ha restart kiya hai "
+            },
+            {
+                "role": "assistant",
+                "content": "Ji ha, router ko restart karne ke baad aapka WiFi speed badh gaya hai?",
+                "rewritten_query": "ha restart kiya hai "
+            },
+            {
+                "role": "user",
+                "content": "nahi "
+            },
+            {
+                "role": "assistant",
+                "content": "Mujhe is baare mein koi information nahi mili. Aapke internet ki gati aur network ki samasya ka mukhya karan yah ho sakta hai ki aapke fiber cables ko check karna padega ya phir aapko ek regional engineering review ke liye ticket kholaana pad sakta hai. Kya aapne apne account status ko Airtel Thanks app mein verify kiya hai?",
+                "rewritten_query": "The previous suggestion did not help. Continue troubleshooting: Ji ha, router ko restart karne ke baad aapka WiFi speed badh gaya hai?"
+            }
+        ]
+    },
+    "197b146e": {
+        "title": "How do I check my Airtel prepa\u2026",
+        "messages": [
+            {
+                "role": "user",
+                "content": "How do I check my Airtel prepaid data and balance?"
+            },
+            {
+                "role": "assistant",
+                "content": "\u26a0\ufe0f **Backend not running.**\n\nPlease start the FastAPI server first.",
+                "rewritten_query": null
+            }
+        ]
+    },
+    "782eb90d": {
+        "title": "What are the best Airtel prepa\u2026",
+        "messages": [
+            {
+                "role": "user",
+                "content": "What are the best Airtel prepaid recharge plans available?"
+            },
+            {
+                "role": "assistant",
+                "content": "\u26a0\ufe0f **Cannot connect to FastAPI.**HTTPConnectionPool(host='127.0.0.1', port=8000): Max retries exceeded with url: /chat/stream (Caused by NewConnectionError(\"HTTPConnection(host='127.0.0.1', port=8000): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it\"))",
+                "rewritten_query": null
+            }
+        ]
+    },
+    "6e801db5": {
+        "title": "How do I port my number to Air\u2026",
+        "messages": [
+            {
+                "role": "user",
+                "content": "How do I port my number to Airtel prepaid?"
+            },
+            {
+                "role": "assistant",
+                "content": "To move your number to Airtel prepaid via Mobile Number Portability (MNP), generate a Unique Porting Code (UPC) by texting 'PORT <Mobile Number>' to 1900 from your current network. Bring this code along with your Aadhaar Card or alternative POI/POA documents to any Airtel retail outlet.\n\nCan I bring my existing number to an Airtel prepaid plan without having a postpaid account first?",
+                "rewritten_query": "How can I transfer my existing number to an Airtel prepaid plan?"
+            },
+            {
+                "role": "user",
+                "content": "yes "
+            },
+            {
+                "role": "assistant",
+                "content": "To bring an existing number to an Airtel prepaid plan without having a postpaid account first, you can port your current number directly to the prepaid service. The process is similar to porting from another operator to Airtel prepaid.\n\nWould you like me to guide you through the steps of generating a Unique Porting Code (UPC) and completing the porting request?",
+                "rewritten_query": "Continue helping with: To move your number to Airtel prepaid via Mobile Number Portability (MNP), gener"
+            },
+            {
+                "role": "user",
+                "content": "yes"
+            },
+            {
+                "role": "assistant",
+                "content": "To bring an existing number to an Airtel prepaid plan without having a postpaid account first, you can port your current number directly to the prepaid service. The process is similar to porting from another operator to Airtel prepaid.\n\nWould you like me to guide you through the steps of generating a Unique Porting Code (UPC) and completing the porting request?",
+                "rewritten_query": "Continue helping with: To bring an existing number to an Airtel prepaid plan without having a postpaid"
+            },
+            {
+                "role": "user",
+                "content": "yes "
+            },
+            {
+                "role": "assistant",
+                "content": "To bring an existing number to an Airtel prepaid plan without having a postpaid account first, you can port your current number directly to the prepaid service. The process is similar to porting from another operator to Airtel prepaid.\n\nWould you like me to guide you through the steps of generating a Unique Porting Code (UPC) and completing the porting request?",
+                "rewritten_query": "Continue helping with: To bring an existing number to an Airtel prepaid plan without having a postpaid"
+            }
+        ]
+    },
+    "4d571ac8": {
+        "title": "What are the best Airtel prepa\u2026",
+        "messages": [
+            {
+                "role": "user",
+                "content": "What are the best Airtel prepaid recharge plans available?"
+            },
+            {
+                "role": "assistant",
+                "content": "Airtel offers a dynamic selection of prepaid packs and limited-time data recharges tailored to various price ranges. Because plan configurations, talktime inclusions, and data allowances are adjusted frequently, please check the 'Best Offers' panel inside the Airtel Thanks app. There you will find the most accurate, up-to-date prepaid options available for your number under \u20b9300.",
+                "rewritten_query": "What are the best Airtel prepaid recharge plans available?",
+                "sources": [
+                    {
+                        "index": 1,
+                        "source": "FAQ chunk 1",
+                        "section": "",
+                        "snippet": "Service: Prepaid\nTopic: Recharge & Plans\n\nQuestion: Which Airtel prepaid plan gives the most data for under \u20b9300?\n\nAnswe\u2026"
+                    },
+                    {
+                        "index": 2,
+                        "source": "FAQ chunk 2",
+                        "section": "",
+                        "snippet": "Service: Prepaid\nTopic: Recharge & Plans\n\nQuestion: Which prepaid plan includes free Amazon Prime or Disney+ Hotstar?\n\nA\u2026"
+                    },
+                    {
+                        "index": 3,
+                        "source": "FAQ chunk 3",
+                        "section": "",
+                        "snippet": "Service: Prepaid\nTopic: Recharge & Plans\n\nQuestion: Is there an annual Airtel prepaid plan valid for a full year?\n\nAnswe\u2026"
+                    },
+                    {
+                        "index": 4,
+                        "source": "FAQ chunk 4",
+                        "section": "",
+                        "snippet": "Service: Prepaid\nTopic: Recharge & Plans\n\nQuestion: How do I enable auto-recharge on my Airtel prepaid number?\n\nAnswer: \u2026"
+                    },
+                    {
+                        "index": 5,
+                        "source": "FAQ chunk 5",
+                        "section": "",
+                        "snippet": "Service: Prepaid\nTopic: Recharge & Plans\n\nQuestion: What is the minimum recharge to keep my Airtel number active?\n\nAnswe\u2026"
+                    }
+                ],
+                "service": "prepaid",
+                "intent": "new_query"
+            },
+            {
+                "role": "user",
+                "content": "wifi nahi chal raha hai "
+            },
+            {
+                "role": "assistant",
+                "content": "Mujhe is baare mein koi information nahi mili. Aapki wifi samasya ke liye ek alag step ya troubleshooting suggest karana hoga.\n\nAapke wifi ki samasya ko hal karne ke liye, kripya apni device ki settings check karein aur dekhein ki WiFi switch on ho gaya hai ya nahi. Agar problem persist hoti hai, to aapko ek alag troubleshooting step follow karna hoga.\n\nKya aap apne wifi router ko restart karne ke baare mein jaante hain?",
+                "rewritten_query": "What are the best Airtel prepaid recharge plans available?",
+                "sources": [
+                    {
+                        "index": 1,
+                        "source": "FAQ chunk 1",
+                        "section": "",
+                        "snippet": "Service: Prepaid\nTopic: Recharge & Plans\n\nQuestion: Which Airtel prepaid plan gives the most data for under \u20b9300?\n\nAnswe\u2026"
+                    },
+                    {
+                        "index": 2,
+                        "source": "FAQ chunk 2",
+                        "section": "",
+                        "snippet": "Service: Prepaid\nTopic: Recharge & Plans\n\nQuestion: Which prepaid plan includes free Amazon Prime or Disney+ Hotstar?\n\nA\u2026"
+                    },
+                    {
+                        "index": 3,
+                        "source": "FAQ chunk 3",
+                        "section": "",
+                        "snippet": "Service: Prepaid\nTopic: Recharge & Plans\n\nQuestion: Is there an annual Airtel prepaid plan valid for a full year?\n\nAnswe\u2026"
+                    },
+                    {
+                        "index": 4,
+                        "source": "FAQ chunk 4",
+                        "section": "",
+                        "snippet": "Service: Prepaid\nTopic: Recharge & Plans\n\nQuestion: How do I enable auto-recharge on my Airtel prepaid number?\n\nAnswer: \u2026"
+                    },
+                    {
+                        "index": 5,
+                        "source": "FAQ chunk 5",
+                        "section": "",
+                        "snippet": "Service: Prepaid\nTopic: Recharge & Plans\n\nQuestion: What is the minimum recharge to keep my Airtel number active?\n\nAnswe\u2026"
+                    }
+                ],
+                "service": "prepaid",
+                "intent": "negative_continuation"
+            },
+            {
+                "role": "user",
+                "content": "nahi "
+            },
+            {
+                "role": "assistant",
+                "content": "Mujhe is baare mein koi information nahi mili. Aapki wifi samasya ke liye ek alag step ya troubleshooting suggest karana hoga.\n\nAapko apni device ki settings check karna hoga aur dekhein ki WiFi switch on ho gaya hai ya nahi. Agar problem persist hoti hai, to aapko ek alag troubleshooting step follow karna hoga.\n\nKya aap apne wifi router ko restart karne ke baare mein jaante hain?",
+                "rewritten_query": "What are the best Airtel prepaid recharge plans available?",
+                "sources": [
+                    {
+                        "index": 1,
+                        "source": "FAQ chunk 1",
+                        "section": "",
+                        "snippet": "Service: Prepaid\nTopic: Recharge & Plans\n\nQuestion: Which Airtel prepaid plan gives the most data for under \u20b9300?\n\nAnswe\u2026"
+                    },
+                    {
+                        "index": 2,
+                        "source": "FAQ chunk 2",
+                        "section": "",
+                        "snippet": "Service: Prepaid\nTopic: Recharge & Plans\n\nQuestion: Which prepaid plan includes free Amazon Prime or Disney+ Hotstar?\n\nA\u2026"
+                    },
+                    {
+                        "index": 3,
+                        "source": "FAQ chunk 3",
+                        "section": "",
+                        "snippet": "Service: Prepaid\nTopic: Recharge & Plans\n\nQuestion: Is there an annual Airtel prepaid plan valid for a full year?\n\nAnswe\u2026"
+                    },
+                    {
+                        "index": 4,
+                        "source": "FAQ chunk 4",
+                        "section": "",
+                        "snippet": "Service: Prepaid\nTopic: Recharge & Plans\n\nQuestion: How do I enable auto-recharge on my Airtel prepaid number?\n\nAnswer: \u2026"
+                    },
+                    {
+                        "index": 5,
+                        "source": "FAQ chunk 5",
+                        "section": "",
+                        "snippet": "Service: Prepaid\nTopic: Recharge & Plans\n\nQuestion: What is the minimum recharge to keep my Airtel number active?\n\nAnswe\u2026"
+                    }
+                ],
+                "service": "prepaid",
+                "intent": "negative_continuation"
+            }
+        ]
+    },
+    "08cf01b3": {
+        "title": "My Airtel Fiber is slow.",
+        "messages": [
+            {
+                "role": "user",
+                "content": "My Airtel Fiber is slow."
+            },
+            {
+                "role": "assistant",
+                "content": "Apni internet speed thodi gahrai mein hai. Isse koi data balance bhi rahega, lekin internet speed thoda kam ho raha hai. Yeh kai kaaran ho sakte hain - indoor signal poor reception, local cell tower congestion, ya smartphone par incorrect APN configuration. Try karke apne phone ki Airplane Mode on aur off karein, aur agar speeds bhi poor rahein toh device network settings reset karein ya Airtel Thanks app ka use karein regional coverage check karna.",
+                "rewritten_query": "Why is my Airtel Fiber internet connection slow?",
+                "sources": [
+                    {
+                        "index": 1,
+                        "source": "FAQ chunk 1",
+                        "section": "",
+                        "snippet": "Service: Prepaid\nTopic: Data & Internet\n\nQuestion: My Airtel internet is slow even though I have data balance remaining.\u2026"
+                    },
+                    {
+                        "index": 2,
+                        "source": "FAQ chunk 2",
+                        "section": "",
+                        "snippet": "Service: WiFi Broadband\nTopic: Speed & Connectivity Issues\n\nQuestion: My internet is slow only during evenings. Is this \u2026"
+                    },
+                    {
+                        "index": 3,
+                        "source": "FAQ chunk 3",
+                        "section": "",
+                        "snippet": "Service: Postpaid\nTopic: Data & Roaming\n\nQuestion: My postpaid internet is slow even though I have not exceeded my data \u2026"
+                    },
+                    {
+                        "index": 4,
+                        "source": "FAQ chunk 4",
+                        "section": "",
+                        "snippet": "Service: WiFi Broadband\nTopic: Speed & Connectivity Issues\n\nQuestion: Restarting the router does not fix my slow interne\u2026"
+                    },
+                    {
+                        "index": 5,
+                        "source": "FAQ chunk 5",
+                        "section": "",
+                        "snippet": "Service: Airtel Customer Support\nTopic: 5G & Network\n\nQuestion: What should I do if mobile internet is slow?\n\nAnswer: If\u2026"
+                    }
+                ],
+                "service": null,
+                "intent": "new_query"
+            },
+            {
+                "role": "user",
+                "content": "I already restarted the router."
+            },
+            {
+                "role": "assistant",
+                "content": "If a quick power cycle fails to restore performance, check if the fiber cables feeding into your router are bent or loose. Log into the Airtel Thanks app to verify your current account status and check if you have exhausted your high-speed monthly data quota. If the line appears healthy yet slow, use the app to open an official troubleshooting ticket for regional engineering review.",
+                "rewritten_query": "Why is my Airtel Fiber internet slow after restarting the router?",
+                "sources": [
+                    {
+                        "index": 1,
+                        "source": "FAQ chunk 1",
+                        "section": "",
+                        "snippet": "Service: WiFi Broadband\nTopic: Speed & Connectivity Issues\n\nQuestion: Restarting the router does not fix my slow interne\u2026"
+                    },
+                    {
+                        "index": 2,
+                        "source": "FAQ chunk 2",
+                        "section": "",
+                        "snippet": "Service: Prepaid\nTopic: Data & Internet\n\nQuestion: My Airtel internet is slow even though I have data balance remaining.\u2026"
+                    },
+                    {
+                        "index": 3,
+                        "source": "FAQ chunk 3",
+                        "section": "",
+                        "snippet": "Service: Airtel Customer Support\nTopic: 5G & Network\n\nQuestion: What should I do if mobile internet is slow?\n\nAnswer: If\u2026"
+                    },
+                    {
+                        "index": 4,
+                        "source": "FAQ chunk 4",
+                        "section": "",
+                        "snippet": "Service: Postpaid\nTopic: Data & Roaming\n\nQuestion: My postpaid internet is slow even though I have not exceeded my data \u2026"
+                    },
+                    {
+                        "index": 5,
+                        "source": "FAQ chunk 5",
+                        "section": "",
+                        "snippet": "Service: WiFi Broadband\nTopic: Speed & Connectivity Issues\n\nQuestion: My internet is slow only during evenings. Is this \u2026"
+                    }
+                ],
+                "service": null,
+                "intent": "new_query"
+            }
+        ]
+    },
+    "188c0948": {
+        "title": "How do I get an Airtel SIM rep\u2026",
+        "messages": [
+            {
+                "role": "user",
+                "content": "How do I get an Airtel SIM replacement?"
+            },
+            {
+                "role": "assistant",
+                "content": "To get a replacement SIM card, visit your nearest authorized Airtel store or retail center in person. You will need to present your original Proof of Identity (such as an Aadhaar Card) and undergo biometric or OTP verification. A nominal charge may apply for the new physical SIM card casing.\n\nWould you like me to know if there's any additional information required for the replacement process?",
+                "rewritten_query": "How can I replace my Airtel SIM?",
+                "sources": [
+                    {
+                        "index": 1,
+                        "source": "FAQ chunk 1",
+                        "section": "",
+                        "snippet": "Service: Prepaid\nTopic: SIM Card & Number\n\nQuestion: How do I get a replacement SIM for my existing Airtel number?\n\nAnsw\u2026"
+                    },
+                    {
+                        "index": 2,
+                        "source": "FAQ chunk 2",
+                        "section": "",
+                        "snippet": "Service: Prepaid\nTopic: SIM Card & Number\n\nQuestion: Can I upgrade from a regular SIM to an Airtel eSIM while keeping my\u2026"
+                    },
+                    {
+                        "index": 3,
+                        "source": "FAQ chunk 3",
+                        "section": "",
+                        "snippet": "Service: Prepaid\nTopic: Account & Profile\n\nQuestion: How do I change the account holder name on my Airtel prepaid number\u2026"
+                    },
+                    {
+                        "index": 4,
+                        "source": "FAQ chunk 4",
+                        "section": "",
+                        "snippet": "Service: Prepaid\nTopic: SIM Card & Number\n\nQuestion: My Airtel SIM is lost or stolen. How do I block it immediately?\n\nAn\u2026"
+                    },
+                    {
+                        "index": 5,
+                        "source": "FAQ chunk 5",
+                        "section": "",
+                        "snippet": "Service: Prepaid\nTopic: SIM Card & Number\n\nQuestion: How long does it take for a replaced Airtel SIM to become active?\n\n\u2026"
+                    }
+                ],
+                "service": "prepaid",
+                "intent": "new_query"
+            },
+            {
+                "role": "user",
+                "content": "my airtel fiber is slow"
+            },
+            {
+                "role": "assistant",
+                "content": "Mujhe is baare mein koi information nahi mili.",
+                "rewritten_query": "Why is my Airtel Fiber internet connection slow?",
+                "sources": [
+                    {
+                        "index": 1,
+                        "source": "FAQ chunk 1",
+                        "section": "",
+                        "snippet": "Service: Prepaid\nTopic: Data & Internet\n\nQuestion: My Airtel internet is slow even though I have data balance remaining.\u2026"
+                    },
+                    {
+                        "index": 2,
+                        "source": "FAQ chunk 2",
+                        "section": "",
+                        "snippet": "Service: Prepaid\nTopic: Data & Internet\n\nQuestion: My Airtel roaming is not working after I landed abroad. How do I fix \u2026"
+                    },
+                    {
+                        "index": 3,
+                        "source": "FAQ chunk 3",
+                        "section": "",
+                        "snippet": "Service: Prepaid\nTopic: Data & Internet\n\nQuestion: What speed will I get after my daily high-speed data is exhausted?\n\nA\u2026"
+                    },
+                    {
+                        "index": 4,
+                        "source": "FAQ chunk 4",
+                        "section": "",
+                        "snippet": "Service: Prepaid\nTopic: Calls & SMS\n\nQuestion: Why do my Airtel calls keep dropping in my home area?\n\nAnswer: Frequent c\u2026"
+                    },
+                    {
+                        "index": 5,
+                        "source": "FAQ chunk 5",
+                        "section": "",
+                        "snippet": "Service: Prepaid\nTopic: Calls & SMS\n\nQuestion: My Airtel number shows no signal indoors. How can I improve coverage?\n\nAn\u2026"
+                    }
+                ],
+                "service": "prepaid",
+                "intent": "new_query"
+            }
+        ]
+    },
+    "eb0a2cab": {
+        "title": "How do I fix slow Airtel broad\u2026",
+        "messages": [
+            {
+                "role": "user",
+                "content": "How do I fix slow Airtel broadband internet speed?"
+            },
+            {
+                "role": "assistant",
+                "content": "\u26a0\ufe0f ChunkedEncodingError: Response ended prematurely",
+                "rewritten_query": null,
+                "sources": [],
+                "service": null,
+                "intent": null
+            }
+        ]
+    },
+    "26cb224f": {
+        "title": "hello",
+        "messages": [
+            {
+                "role": "user",
+                "content": "hello"
+            },
+            {
+                "role": "assistant",
+                "content": "Hello! How can I assist you today regarding your Airtel services? Are you looking for help with your prepaid, postpaid plans, WiFi, DTH, payments, or perhaps need assistance with Airtel Black?",
+                "rewritten_query": "hello",
+                "sources": [],
+                "service": null,
+                "intent": "greeting"
+            },
+            {
+                "role": "user",
+                "content": "How do I replace my Airtel SIM?"
+            },
+            {
+                "role": "assistant",
+                "content": "To replace your existing Airtel SIM card, please visit the nearest Airtel store. Carry a valid ID proof and request a SIM replacement. The new SIM usually activates within a few hours.\n\nCan you confirm if you have already visited an Airtel store?",
+                "rewritten_query": "How can I replace my existing Airtel SIM card?",
+                "sources": [
+                    {
+                        "index": 1,
+                        "source": "FAQ chunk 1",
+                        "section": "",
+                        "snippet": "Service: Airtel Customer Support\nTopic: SIM Card Services\n\nQuestion: How can I change my Airtel SIM card?\n\nAnswer: To re\u2026"
+                    },
+                    {
+                        "index": 2,
+                        "source": "FAQ chunk 2",
+                        "section": "",
+                        "snippet": "Service: Prepaid\nTopic: SIM Card & Number\n\nQuestion: How do I get a replacement SIM for my existing Airtel number?\n\nAnsw\u2026"
+                    },
+                    {
+                        "index": 3,
+                        "source": "FAQ chunk 3",
+                        "section": "",
+                        "snippet": "Service: Airtel Customer Support\nTopic: SIM Card Services\n\nQuestion: What should I do if my SIM is lost?\n\nAnswer: If you\u2026"
+                    },
+                    {
+                        "index": 4,
+                        "source": "FAQ chunk 4",
+                        "section": "",
+                        "snippet": "Service: Prepaid\nTopic: SIM Card & Number\n\nQuestion: How long does it take for a replaced Airtel SIM to become active?\n\n\u2026"
+                    },
+                    {
+                        "index": 5,
+                        "source": "FAQ chunk 5",
+                        "section": "",
+                        "snippet": "Service: Airtel Payments Bank\nTopic: Account Security & Issues\n\nQuestion: I lost my phone linked to Airtel Payments Bank\u2026"
+                    }
+                ],
+                "service": null,
+                "intent": "new_query"
+            },
+            {
+                "role": "user",
+                "content": "no i have not visited "
+            },
+            {
+                "role": "assistant",
+                "content": "To replace your existing Airtel SIM card, please visit the nearest Airtel store. Carry a valid ID proof and request a SIM replacement. The new SIM usually activates within a few hours.\n\nHave you already visited an Airtel store?",
+                "rewritten_query": "How do I replace my Airtel SIM?",
+                "sources": [
+                    {
+                        "index": 1,
+                        "source": "FAQ chunk 1",
+                        "section": "",
+                        "snippet": "Service: Airtel Customer Support\nTopic: SIM Card Services\n\nQuestion: How can I change my Airtel SIM card?\n\nAnswer: To re\u2026"
+                    },
+                    {
+                        "index": 2,
+                        "source": "FAQ chunk 2",
+                        "section": "",
+                        "snippet": "Service: Prepaid\nTopic: SIM Card & Number\n\nQuestion: How do I get a replacement SIM for my existing Airtel number?\n\nAnsw\u2026"
+                    },
+                    {
+                        "index": 3,
+                        "source": "FAQ chunk 3",
+                        "section": "",
+                        "snippet": "Service: Airtel Customer Support\nTopic: SIM Card Services\n\nQuestion: What should I do if my SIM is lost?\n\nAnswer: If you\u2026"
+                    },
+                    {
+                        "index": 4,
+                        "source": "FAQ chunk 4",
+                        "section": "",
+                        "snippet": "Service: Prepaid\nTopic: SIM Card & Number\n\nQuestion: My Airtel SIM is lost or stolen. How do I block it immediately?\n\nAn\u2026"
+                    },
+                    {
+                        "index": 5,
+                        "source": "FAQ chunk 5",
+                        "section": "",
+                        "snippet": "Service: Prepaid\nTopic: SIM Card & Number\n\nQuestion: How do I port my number from another operator to Airtel prepaid?\n\nA\u2026"
+                    }
+                ],
+                "service": null,
+                "intent": "new_query"
+            }
+        ]
+    },
+    "31b5ede1": {
+        "title": "How do I pay my Airtel postpai\u2026",
+        "messages": [
+            {
+                "role": "user",
+                "content": "How do I pay my Airtel postpaid bill?"
+            },
+            {
+                "role": "assistant",
+                "content": "\u26a0\ufe0f ChunkedEncodingError: Response ended prematurely",
+                "rewritten_query": null,
+                "sources": [],
+                "service": "postpaid",
+                "intent": null
+            }
+        ]
+    },
+    "20529a32": {
+        "title": "what is airtel black",
+        "messages": [
+            {
+                "role": "user",
+                "content": "what is airtel black"
+            },
+            {
+                "role": "assistant",
+                "content": "Airtel Black is a premium bundled service that combines multiple Airtel accounts\u2014such as Mobile, Broadband, and DTH\u2014under a single customized plan. It simplifies your monthly billing by combining these services into one bill and gives you access to a dedicated premium customer support team.",
+                "rewritten_query": "What is Airtel's Black plan?",
+                "sources": [
+                    {
+                        "index": 1,
+                        "source": "FAQ chunk 1",
+                        "section": "",
+                        "snippet": "Service: Airtel Black\nTopic: What is Airtel Black\n\nQuestion: What is Airtel Black and how is it different from regular A\u2026"
+                    },
+                    {
+                        "index": 2,
+                        "source": "FAQ chunk 2",
+                        "section": "",
+                        "snippet": "Service: Airtel Customer Support\nTopic: General Information\n\nQuestion: What is Airtel Black?\n\nAnswer: Airtel Black is a \u2026"
+                    },
+                    {
+                        "index": 3,
+                        "source": "FAQ chunk 3",
+                        "section": "",
+                        "snippet": "Service: Airtel Black\nTopic: What is Airtel Black\n\nQuestion: Which services are bundled under Airtel Black?\n\nAnswer: Air\u2026"
+                    },
+                    {
+                        "index": 4,
+                        "source": "FAQ chunk 4",
+                        "section": "",
+                        "snippet": "Service: Airtel Black\nTopic: Subscription & Onboarding\n\nQuestion: What is the monthly cost of Airtel Black plans?\n\nAnswe\u2026"
+                    },
+                    {
+                        "index": 5,
+                        "source": "FAQ chunk 5",
+                        "section": "",
+                        "snippet": "Service: Airtel Black\nTopic: What is Airtel Black\n\nQuestion: How many family members can be included under one Airtel Bl\u2026"
+                    }
+                ],
+                "service": null,
+                "intent": "new_query"
+            },
+            {
+                "role": "user",
+                "content": "What are its benefits"
+            },
+            {
+                "role": "assistant",
+                "content": "The benefits of Airtel Black include a simplified monthly billing process, priority customer support, and a dedicated relationship manager or priority support.",
+                "rewritten_query": "What are the benefits of Airtel Black?",
+                "sources": [
+                    {
+                        "index": 1,
+                        "source": "FAQ chunk 1",
+                        "section": "",
+                        "snippet": "Service: Airtel Black\nTopic: What is Airtel Black\n\nQuestion: What is Airtel Black and how is it different from regular A\u2026"
+                    },
+                    {
+                        "index": 2,
+                        "source": "FAQ chunk 2",
+                        "section": "",
+                        "snippet": "Service: Airtel Black\nTopic: What is Airtel Black\n\nQuestion: Does Airtel Black provide a dedicated relationship manager \u2026"
+                    },
+                    {
+                        "index": 3,
+                        "source": "FAQ chunk 3",
+                        "section": "",
+                        "snippet": "Service: Airtel Black\nTopic: What is Airtel Black\n\nQuestion: Which services are bundled under Airtel Black?\n\nAnswer: Air\u2026"
+                    },
+                    {
+                        "index": 4,
+                        "source": "FAQ chunk 4",
+                        "section": "",
+                        "snippet": "Service: Airtel Customer Support\nTopic: General Information\n\nQuestion: What is Airtel Black?\n\nAnswer: Airtel Black is a \u2026"
+                    },
+                    {
+                        "index": 5,
+                        "source": "FAQ chunk 5",
+                        "section": "",
+                        "snippet": "Service: Airtel Black\nTopic: What is Airtel Black\n\nQuestion: Does Airtel Black offer a single bill for all bundled servi\u2026"
+                    }
+                ],
+                "service": null,
+                "intent": "new_query"
+            },
+            {
+                "role": "user",
+                "content": "how to do recharge"
+            },
+            {
+                "role": "assistant",
+                "content": "Aap Airtel Thanks App open karke recharge kar sakte hain. Isme 1. Recharge select karein, 2. Mobile number enter karein, 3. Plan chunen, 4. Payment complete karein.",
+                "rewritten_query": "How to recharge my prepaid connection?",
+                "sources": [
+                    {
+                        "index": 1,
+                        "source": "FAQ chunk 1",
+                        "section": "",
+                        "snippet": "Service: Airtel Customer Support\nTopic: Recharge & Balance\n\nQuestion: How can I recharge my Airtel prepaid number?\n\nAnsw\u2026"
+                    },
+                    {
+                        "index": 2,
+                        "source": "FAQ chunk 2",
+                        "section": "",
+                        "snippet": "Service: Prepaid\nTopic: Recharge & Plans\n\nQuestion: How do I enable auto-recharge on my Airtel prepaid number?\n\nAnswer: \u2026"
+                    },
+                    {
+                        "index": 3,
+                        "source": "FAQ chunk 3",
+                        "section": "",
+                        "snippet": "Service: Prepaid\nTopic: Account & Profile\n\nQuestion: How do I permanently close or deactivate my Airtel prepaid number?\n\u2026"
+                    },
+                    {
+                        "index": 4,
+                        "source": "FAQ chunk 4",
+                        "section": "",
+                        "snippet": "Service: Prepaid\nTopic: Recharge & Plans\n\nQuestion: My recharge payment was deducted but the plan was not activated. Wha\u2026"
+                    },
+                    {
+                        "index": 5,
+                        "source": "FAQ chunk 5",
+                        "section": "",
+                        "snippet": "Service: Prepaid\nTopic: Recharge & Plans\n\nQuestion: My auto-recharge failed even though my bank had sufficient balance. \u2026"
+                    }
+                ],
+                "service": null,
+                "intent": "new_query"
+            },
+            {
+                "role": "user",
+                "content": "my wifi is slow"
+            },
+            {
+                "role": "assistant",
+                "content": "Aapka Wi-Fi slow hai? Iska karan aapke ghar ke andar kuchh bhi ho sakta hai, jaise ki bade video ya 4K stream download karne ke liye. Aapko apne router ko ek central location mein shift karna chahiye ya apne device ko 5GHz band mein transition karna chahiye.",
+                "rewritten_query": "Why is my Wi-Fi slow?",
+                "sources": [
+                    {
+                        "index": 1,
+                        "source": "FAQ chunk 1",
+                        "section": "",
+                        "snippet": "Service: WiFi Broadband\nTopic: Speed & Connectivity Issues\n\nQuestion: My internet is slow only during evenings. Is this \u2026"
+                    },
+                    {
+                        "index": 2,
+                        "source": "FAQ chunk 2",
+                        "section": "",
+                        "snippet": "Service: WiFi Broadband\nTopic: Speed & Connectivity Issues\n\nQuestion: My WiFi speed is slow but wired Ethernet speed is \u2026"
+                    },
+                    {
+                        "index": 3,
+                        "source": "FAQ chunk 3",
+                        "section": "",
+                        "snippet": "Service: WiFi Broadband\nTopic: Speed & Connectivity Issues\n\nQuestion: Restarting the router does not fix my slow interne\u2026"
+                    },
+                    {
+                        "index": 4,
+                        "source": "FAQ chunk 4",
+                        "section": "",
+                        "snippet": "Service: Postpaid\nTopic: Data & Roaming\n\nQuestion: My postpaid internet is slow even though I have not exceeded my data \u2026"
+                    },
+                    {
+                        "index": 5,
+                        "source": "FAQ chunk 5",
+                        "section": "",
+                        "snippet": "Service: WiFi Broadband\nTopic: Speed & Connectivity Issues\n\nQuestion: My Airtel broadband speed is much slower than what\u2026"
+                    }
+                ],
+                "service": null,
+                "intent": "new_query"
+            },
+            {
+                "role": "user",
+                "content": "weather today"
+            },
+            {
+                "role": "assistant",
+                "content": "I could not find that in my knowledge base. Can I help you with something else regarding your Airtel internet service?",
+                "rewritten_query": "What is the weather like today?",
+                "sources": [
+                    {
+                        "index": 1,
+                        "source": "FAQ chunk 1",
+                        "section": "",
+                        "snippet": "Service: WiFi Broadband\nTopic: Speed & Connectivity Issues\n\nQuestion: My internet is slow only during evenings. Is this \u2026"
+                    },
+                    {
+                        "index": 2,
+                        "source": "FAQ chunk 2",
+                        "section": "",
+                        "snippet": "Service: Postpaid\nTopic: Data & Roaming\n\nQuestion: My postpaid internet is slow even though I have not exceeded my data \u2026"
+                    },
+                    {
+                        "index": 3,
+                        "source": "FAQ chunk 3",
+                        "section": "",
+                        "snippet": "Service: WiFi Broadband\nTopic: Speed & Connectivity Issues\n\nQuestion: Restarting the router does not fix my slow interne\u2026"
+                    },
+                    {
+                        "index": 4,
+                        "source": "FAQ chunk 4",
+                        "section": "",
+                        "snippet": "Service: WiFi Broadband\nTopic: Speed & Connectivity Issues\n\nQuestion: My WiFi speed is slow but wired Ethernet speed is \u2026"
+                    },
+                    {
+                        "index": 5,
+                        "source": "FAQ chunk 5",
+                        "section": "",
+                        "snippet": "Service: Prepaid\nTopic: Data & Internet\n\nQuestion: My Airtel internet is slow even though I have data balance remaining.\u2026"
+                    }
+                ],
+                "service": null,
+                "intent": "new_query"
+            },
+            {
+                "role": "user",
+                "content": "what is airtel black"
+            },
+            {
+                "role": "assistant",
+                "content": "Airtel Black is a premium bundled service that combines multiple Airtel accounts\u2014such as Mobile, Broadband, and DTH\u2014under a single customized plan. It simplifies your monthly billing by combining these services into one bill and gives you access to a dedicated premium customer support team.",
+                "rewritten_query": "What is Airtel Black?",
+                "sources": [
+                    {
+                        "index": 1,
+                        "source": "FAQ chunk 1",
+                        "section": "",
+                        "snippet": "Service: Airtel Black\nTopic: What is Airtel Black\n\nQuestion: What is Airtel Black and how is it different from regular A\u2026"
+                    },
+                    {
+                        "index": 2,
+                        "source": "FAQ chunk 2",
+                        "section": "",
+                        "snippet": "Service: Airtel Customer Support\nTopic: General Information\n\nQuestion: What is Airtel Black?\n\nAnswer: Airtel Black is a \u2026"
+                    },
+                    {
+                        "index": 3,
+                        "source": "FAQ chunk 3",
+                        "section": "",
+                        "snippet": "Service: Airtel Black\nTopic: What is Airtel Black\n\nQuestion: Does Airtel Black offer a single bill for all bundled servi\u2026"
+                    },
+                    {
+                        "index": 4,
+                        "source": "FAQ chunk 4",
+                        "section": "",
+                        "snippet": "Service: Airtel Black\nTopic: What is Airtel Black\n\nQuestion: Which services are bundled under Airtel Black?\n\nAnswer: Air\u2026"
+                    },
+                    {
+                        "index": 5,
+                        "source": "FAQ chunk 5",
+                        "section": "",
+                        "snippet": "Service: Airtel Black\nTopic: What is Airtel Black\n\nQuestion: Does Airtel Black provide a dedicated relationship manager \u2026"
+                    }
+                ],
+                "service": null,
+                "intent": "new_query"
+            }
+        ]
     }
 }

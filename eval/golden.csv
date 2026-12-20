@@ -1,0 +1,5 @@
+id,query,category,expected_questions,notes
+g001,how to do recharge,keyword,How can I recharge my Airtel prepaid number?,from the first test run
+g002,my wifi is slow,paraphrase,Restarting the router does not fix my slow internet. What is the next step? || My WiFi speed is slow but wired Ethernet speed is fine. What should I check?,more than one FAQ can be right
+g003,what is airtel black,paraphrase,What is Airtel Black? || What is Airtel Black and how is it different from regular Airtel plans?,two valid FAQs
+g004,weather today,out-of-scope,,nothing in the knowledge base should match

@@ -254,8 +254,8 @@ def _format_context_section(
         group_parts = []
         for doc in group:
             running_index += 1
-            source_name = doc.metadata.get("source", f"FAQ chunk {running_index}")
-            section = doc.metadata.get("section", "")
+            source_name = doc.metadata.get("source_file", f"FAQ chunk {running_index}")
+            section = doc.metadata.get("topic", "")
             group_parts.append(
                 f"[Source {running_index}] ({source_name} — {section})\n{doc.page_content}"
             )

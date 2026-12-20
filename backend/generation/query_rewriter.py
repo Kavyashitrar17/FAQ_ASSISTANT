@@ -281,7 +281,7 @@ def rewrite_query(question: str, history: list[dict]) -> str:
     calling this function.
     """
     if not history:
-        history = []
+        return question
 
     logger.info(f"REWRITING QUERY: {question}")
 
