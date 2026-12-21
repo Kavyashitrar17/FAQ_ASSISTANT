@@ -80,6 +80,21 @@ LANGUAGE_KEYWORDS: Dict[str, List[str]] = {
 NEGATION_WINDOW = re.compile(r"\b(not|haven't|havent|never|didn't|didnt)\b", re.IGNORECASE)
 
 
+# Slots that describe the person, not the current problem; they survive a
+# topic switch.
+_PERSON_LEVEL_SLOTS = ("preferred_language", "location")
+
+# Follow-up detection (used to decide whether slot context may be added to a
+# retrieval query). "nahi"/"hai" are deliberately NOT cues: they appear in
+# ordinary Hinglish questions and would leak old context.
+_FOLLOW_UP_MAX_WORDS = 8
+_FOLLOW_UP_CUES = re.compile(
+    r"\b(still|again|same|it|its|that|this|those|these|also|too|then|yet|"
+    r"abhi bhi|phir|fir|wahi|wahi wala)\b",
+    re.IGNORECASE,
+)
+
+
 def _find_first_match(text: str, keyword_map: Dict[str, List[str]]) -> Optional[str]:
     for label, keywords in keyword_map.items():
         for kw in keywords:
@@ -244,7 +259,18 @@ class SlotManager:
         the user message is received — this is the only write path."""
         conversation_state.setdefault("slots", {})
         new_slots = self.extract(user_message)
-        conversation_state["slots"] = merge_slots(conversation_state["slots"], new_slots)
+        existing = conversation_state["slots"]
+
+        # Topic switch: the user now names a DIFFERENT service than the one
+        # we were tracking (e.g. Fiber -> Mobile Prepaid). Facts about the old
+        # topic (issue, device, plan, completed steps) must not leak into the
+        # new one, so drop them and keep only person-level facts.
+        new_service = new_slots.get("service")
+        old_service = existing.get("service")
+        if new_service and old_service and new_service != old_service:
+            existing = {k: v for k, v in existing.items() if k in _PERSON_LEVEL_SLOTS}
+
+        conversation_state["slots"] = merge_slots(existing, new_slots)
         return conversation_state["slots"]
 
     def get(self, conversation_state: Dict[str, Any]) -> Dict[str, Any]:
@@ -282,10 +308,26 @@ class SlotManager:
             "or redo any of this):\n" + "\n".join(lines)
         )
 
+    def is_follow_up(self, user_message: str) -> bool:
+        """True only for a short message that depends on earlier context,
+        e.g. 'still not working' or 'it is slow again'. A message that names
+        its own service, or that has no follow-up cue ('weather today',
+        'what is airtel black'), is self-contained and must NOT be enriched."""
+        text = user_message.lower()
+        if len(text.split()) > _FOLLOW_UP_MAX_WORDS:
+            return False
+        own = extract_slots_rule_based(user_message)
+        if own.get("service"):
+            return False
+        return bool(own.get("issue")) or bool(_FOLLOW_UP_CUES.search(text))
+
     def build_retrieval_query(self, user_message: str, slots: Dict[str, Any]) -> str:
         """Augment the raw user message with slot context so hybrid retrieval
-        (BM25 + vector) surfaces the right documents even for short follow-ups
-        like 'still not working'."""
+        (BM25 + vector) surfaces the right documents for short follow-ups
+        like 'still not working'. Self-contained questions are returned
+        unchanged, so old slots can never pollute an unrelated query."""
+        if not self.is_follow_up(user_message):
+            return user_message
         parts = [user_message]
         if slots.get("service"):
             parts.append(str(slots["service"]))
