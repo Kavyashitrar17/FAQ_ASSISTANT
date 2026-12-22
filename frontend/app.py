@@ -1,3 +1,29 @@
+"""
+Airtel AI Assistant - App v3
+
+Improvements over v2:
+- Selected service is preserved across turns instead of resetting to None
+  on every message (was reset unconditionally in both the pending_query
+  and typed-query handlers).
+- Conversation continuity (continuation/clarification/negative-continuation
+  turns) is handled by the backend, keyed off `conversation_id`. The
+  frontend reuses its existing per-chat UUID (st.session_state.current_chat)
+  as that id — no new ID scheme, no large retrieved documents stored in
+  chat_history.json. The request payload stays lightweight: question,
+  service, history, conversation_id.
+- Sources are stored per-message and rendered for historical turns, not
+  just the live streaming turn.
+
+Phase 8 UI change:
+- The "Sources Used" section (and the "Query interpreted as" rewrite note
+  that was rendered alongside it) has been removed from the UI entirely.
+  The backend still returns `sources`/`rewritten_query` in the SSE
+  payload, and this file still receives and persists them per-message in
+  chat_history.json exactly as before — they are simply never rendered.
+
+UI and overall workflow are preserved.
+"""
+
 import streamlit.components.v1 as components
 import streamlit as st
 import requests
@@ -199,7 +225,7 @@ def rename_chat_dialog(cid):
             st.rerun()
 
 # ─────────────────────────────────────────────
-# LOAD CHAT  
+# LOAD CHAT
 # ─────────────────────────────────────────────
 if os.path.exists(CHAT_FILE):
     with open(CHAT_FILE, "r") as f:
@@ -227,6 +253,7 @@ if "sidebar_search" not in st.session_state:
 def save_chats():
     with open(CHAT_FILE, "w") as f:
         json.dump(chat_sessions, f, indent=4)
+
 
 # ─────────────────────────────────────────────
 # MODULAR RENDERERS
@@ -287,6 +314,9 @@ def render_service_actions(svc_key: str):
     )
 
     if st.button("← Services", key="back_btn"):
+        # Explicit user action: leaving the service entirely, so clearing
+        # selected_service here is correct and intentional (unlike the old
+        # per-message reset that used to happen on every send).
         st.session_state.selected_service = None
         st.session_state.selected_action = None
         st.session_state.free_input_mode = False
@@ -314,7 +344,7 @@ def render_service_actions(svc_key: str):
                 use_container_width=True,
             ):
                 handle_quick_action(actions[i + 1])
-    
+
 
     st.markdown("</div>", unsafe_allow_html=True)
 
@@ -322,7 +352,8 @@ def render_service_actions(svc_key: str):
 def handle_quick_action(action: dict):
     """Handles a quick-action button click."""
     if action["query"] is None:
-        # "Other Question" — drop into free chat
+        # "Other Question" — drop into free chat, but KEEP selected_service
+        # so subsequent turns still stay scoped to that service.
         st.session_state.free_input_mode = True
         st.session_state.selected_action = "free"
         st.rerun()
@@ -355,6 +386,8 @@ with st.sidebar:
         chat_sessions[chat_id] = {"title": "New Chat", "messages": []}
         save_chats()
         st.session_state.current_chat = chat_id
+        # Explicit "New Chat": clearing service state here is correct,
+        # since this really is a brand new conversation.
         st.session_state.selected_service = None
         st.session_state.selected_action = None
         st.session_state.free_input_mode = False
@@ -398,10 +431,13 @@ with st.sidebar:
         with col1:
             if is_active:
                 st.markdown(f'<div class="chat-row-active">{display_title}</div>', unsafe_allow_html=True)
-                
+
             else:
                 if st.button(display_title, key=f"chat_{cid}", use_container_width=True):
                     st.session_state.current_chat = cid
+                    # Switching chats: this IS a different conversation
+                    # (and a different conversation_id server-side), so
+                    # clearing service selection here is correct.
                     st.session_state.selected_service = None
                     st.session_state.selected_action = None
                     st.session_state.free_input_mode = False
@@ -449,6 +485,17 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
+
+# NOTE (Phase 8): render_sources_block() previously rendered the
+# "Query interpreted as" rewrite note and the "📎 Sources Used" expander.
+# Per the Phase 8 requirement to remove the Sources section from the UI
+# entirely, this function and both of its call sites have been removed.
+# The backend is unaffected — it still sends `sources` and
+# `rewritten_query` in the SSE payload, and this file still receives and
+# persists them per-message below (see send_query's `messages.append(...)`
+# and the historical-render loop), they are simply no longer rendered.
+
+
 # ─────────────────────────────────────────────
 # SEND QUERY HELPER
 # ─────────────────────────────────────────────
@@ -479,15 +526,32 @@ def send_query(query: str):
         full_text = ""
         sources = []
         rewritten = None
+        response_service = st.session_state.selected_service
+        response_intent = None
 
         try:
             with requests.post(
                 BACKEND,
-                json={"question": query, "history": recent_history},
+                json={
+                    "question": query,
+                    "service": st.session_state.selected_service,
+                    "history": recent_history,
+                    # Only new field: reuse this chat's own UUID as the
+                    # conversation_id. The backend owns all continuation
+                    # state (last answer, docs, etc.) keyed by this id —
+                    # nothing else needs to travel in the request.
+                    "conversation_id": st.session_state.current_chat,
+                },
                 stream=True,
                 timeout=120,
             ) as response:
+                print("=" * 60)
+                print("STATUS:", response.status_code)
+                print("HEADERS:", response.headers)
                 response.raise_for_status()
+                content_type = response.headers.get("content-type", "")
+                if "text/event-stream" not in content_type:
+                    raise RuntimeError(f"Expected SSE response, got {content_type}")
                 typing_placeholder.empty()
 
                 for raw_line in response.iter_lines():
@@ -496,7 +560,10 @@ def send_query(query: str):
                     line = raw_line.decode("utf-8")
                     if not line.startswith("data: "):
                         continue
-                    payload = json.loads(line[6:])
+                    try:
+                        payload = json.loads(line[6:])
+                    except json.JSONDecodeError:
+                        continue
 
                     if "token" in payload:
                         full_text += payload["token"]
@@ -504,40 +571,40 @@ def send_query(query: str):
 
                     if payload.get("done"):
                         rewritten = payload.get("rewritten_query")
+                        sources = payload.get("sources", [])
+                        response_service = payload.get("service", response_service)
+                        response_intent = payload.get("intent")
 
-        except requests.exceptions.ConnectionError:
+        except requests.exceptions.ConnectionError as e:
             typing_placeholder.empty()
-            full_text = "⚠️ **Backend not running.**\n\nPlease start the FastAPI server first."
+            full_text = (
+                "⚠️ **Cannot connect to FastAPI.**"
+
+
+                f"{e}"
+            )
+
         except requests.exceptions.Timeout:
             typing_placeholder.empty()
             full_text = "⚠️ **Request timed out.** Please try again."
-        except Exception as e:
+
+        except requests.exceptions.HTTPError as e:
             typing_placeholder.empty()
-            full_text = f"⚠️ **Error:** {e}"
+
+            if e.response is not None:
+             full_text = (
+                f"⚠️ **Backend returned HTTP {e.response.status_code}.**"
+        )
+            else:
+             full_text = "⚠️ **HTTP Error occurred.**"
+
+        except Exception as e:
+            import traceback
+            traceback.print_exc()
+            typing_placeholder.empty()
+            full_text = f"⚠️ {type(e).__name__}: {e}"
 
         token_placeholder.markdown(full_text)
-
-        if sources:
-            if rewritten and rewritten != query:
-                st.markdown(
-                    f'<div class="query-rewrite">Query interpreted as: <em>{rewritten}</em></div>',
-                    unsafe_allow_html=True,
-                )
-            with st.expander("📎 Sources Used", expanded=False):
-                for s in sources:
-                    st.markdown(
-                        f"""
-<div class="source-card">
-    <div class="source-header">
-        <span class="source-index">#{s['index']}</span>
-        <span class="source-file">{s['source']}</span>
-    </div>
-    <div class="source-section">📂 {s['section']}</div>
-    <div class="source-snippet">{s['snippet']}</div>
-</div>
-""",
-                        unsafe_allow_html=True,
-                    )
 
         suggestions = get_followups(query)
         st.markdown('<div class="followup-label">You might also ask:</div>', unsafe_allow_html=True)
@@ -547,13 +614,28 @@ def send_query(query: str):
                 if st.button(sug, key=f"followup_{uuid.uuid4().hex[:6]}", use_container_width=True):
                     st.session_state.pending_query = sug
 
+    # Persist sources/service/intent on the message (small, JSON-friendly)
+    # so they survive reloads. NOTE: deliberately does NOT store retrieved
+    # docs here — the backend owns those server-side, keyed by
+    # conversation_id, so chat_history.json stays lightweight. `sources`
+    # is still stored for potential future/internal use even though the
+    # UI no longer renders it (see Phase 8 note above render_sources_block
+    # used to sit).
     messages.append({
         "role": "assistant",
         "content": full_text,
         "rewritten_query": rewritten,
+        "sources": sources,
+        "service": response_service,
+        "intent": response_intent,
     })
     current_chat["messages"] = messages
     save_chats()
+
+    # Keep the picker's selected_service in sync with what the backend
+    # actually used/confirmed for this turn. Does NOT reset to None.
+    if response_service is not None:
+        st.session_state.selected_service = response_service
 
 # ─────────────────────────────────────────────
 # CHAT DISPLAY
@@ -565,8 +647,10 @@ if len(messages) == 0:
     else:
         render_service_actions(st.session_state.selected_service)
 else:
-    # Existing chat — render history
-    for msg in messages:
+    # Existing chat — render history. Sources are intentionally NOT
+    # rendered here (Phase 8) even though they're still present in each
+    # historical message's `sources` field.
+    for idx, msg in enumerate(messages):
         role = msg["role"]
         avatar = "👤" if role == "user" else "🤖"
         with st.chat_message(role, avatar=avatar):
@@ -583,8 +667,9 @@ query = st.chat_input("Ask about plans, recharge, broadband, DTH…")
 if st.session_state.pending_query:
     pq = st.session_state.pending_query
     st.session_state.pending_query = None
-    # Once a query fires, we leave the action screen and go into chat
-    st.session_state.selected_service = None
+    # Leave the action/picker SCREEN, but keep selected_service so the
+    # conversation stays scoped to it. Previously this reset
+    # selected_service to None on every single send.
     st.session_state.selected_action = None
     st.session_state.free_input_mode = False
     send_query(pq)
@@ -594,7 +679,8 @@ if st.session_state.pending_query:
 # HANDLE TYPED QUERY
 # ─────────────────────────────────────────────
 if query:
-    st.session_state.selected_service = None
+    # Same fix as above: leave the picker screen without wiping the
+    # selected service.
     st.session_state.selected_action = None
     st.session_state.free_input_mode = False
     send_query(query)
