@@ -41,3 +41,22 @@ g039,wifi kaam nahi kar raha,hinglish,What should I do if broadband is not worki
 g040,recharge nahi hua aur wifi bhi slow hai,multi-intent,My recharge payment was deducted but the plan was not activated. What do I do? || What should I do if recharge is successful but balance is not updated? || My Airtel broadband speed is much slower than what my plan promises. Why? || My WiFi speed is slow but wired Ethernet speed is fine. What should I check?,two problems in one message; a hit on either one counts
 g041,who is airtel ceo,out-of-scope,,real query typed into the app (chat_history.json); not in the knowledge base
 g042,who won the cricket match yesterday,out-of-scope,,written for this eval as a customer would say it; not a rewrite of the FAQ text
+
+g043,what is the weather today,out-of-scope,,synthetic out-of-scope test
+g044,who won the cricket match,out-of-scope,,synthetic out-of-scope test
+g045,how to cook paneer,out-of-scope,,synthetic out-of-scope test
+g046,write a poem about rain,out-of-scope,,synthetic out-of-scope test
+g047,iphone 15 price,out-of-scope,,synthetic out-of-scope test
+g048,who is the prime minister,out-of-scope,,synthetic out-of-scope test
+g049,tell me a joke,out-of-scope,,synthetic out-of-scope test
+g050,best movies to watch,out-of-scope,,synthetic out-of-scope test
+g051,how to lose weight,out-of-scope,,synthetic out-of-scope test
+g052,what is the capital of France,out-of-scope,,synthetic out-of-scope test
+g053,how to learn guitar,out-of-scope,,synthetic out-of-scope test
+g054,explain quantum physics,out-of-scope,,synthetic out-of-scope test
+g055,suggest a birthday gift,out-of-scope,,synthetic out-of-scope test
+g056,how to make chocolate cake,out-of-scope,,synthetic out-of-scope test
+g057,what is the latest stock market news,out-of-scope,,synthetic out-of-scope test
+g058,jio recharge plan,out-of-scope,,competitor service outside FAQ scope
+g059,compare airtel and jio,out-of-scope,,competitor comparison outside FAQ scope
+g060,how do I get a Vodafone SIM,out-of-scope,,competitor service outside FAQ scope

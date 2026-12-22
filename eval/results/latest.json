@@ -1,14 +1,14 @@
 {
   "header": {
-    "Run time": "2026-12-21 14:22:47",
-    "Git commit": "d7fe243",
-    "Golden file": "golden.csv (sha256 79176d17313e, 42 rows)",
+    "Run time": "2026-12-21 15:10:20",
+    "Git commit": "b7d4318",
+    "Golden file": "golden.csv (sha256 116cf883e487, 60 rows)",
     "FAQ questions in data": 340,
     "Embedding model": "sentence-transformers/all-MiniLM-L6-v2",
     "Reranker model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
     "semantic/bm25 top_k": "10/10",
     "Similarity threshold": 0.35,
-    "Reranker calls": 42
+    "Reranker calls": 60
   },
   "invalid_rows": [],
   "configs": [
@@ -19,7 +19,7 @@
   ],
   "depth": 5,
   "n_scored": 39,
-  "n_out_of_scope": 3,
+  "n_out_of_scope": 21,
   "summary": {
     "FAISS only": {
       "n": 39,
@@ -1702,6 +1702,520 @@
           "how do i temporarily pause my airtel black subscription?",
           "is airtel payments bank a rbi-licensed bank?",
           "my broadband under airtel black is not working. who do i contact?"
+        ]
+      }
+    },
+    {
+      "id": "g043",
+      "query": "what is the weather today",
+      "category": "out-of-scope",
+      "expected": [],
+      "ranks": {},
+      "top3": {
+        "FAISS only": [
+          "all my airtel dth channels disappeared after heavy rain. what should i do?",
+          "how do i improve the airtel dth signal strength in bad weather?",
+          "my airtel dth picture is pixelated or freezing. what is the cause?"
+        ],
+        "BM25 only": [
+          "my airtel dth picture is pixelated or freezing. what is the cause?",
+          "how do i improve the airtel dth signal strength in bad weather?",
+          "what ott subscriptions are included in airtel black?"
+        ],
+        "Hybrid RRF": [
+          "my airtel dth picture is pixelated or freezing. what is the cause?",
+          "how do i improve the airtel dth signal strength in bad weather?",
+          "all my airtel dth channels disappeared after heavy rain. what should i do?"
+        ],
+        "Hybrid RRF + rerank": [
+          "my airtel dth picture is pixelated or freezing. what is the cause?",
+          "all my airtel dth channels disappeared after heavy rain. what should i do?",
+          "how do i improve the airtel dth signal strength in bad weather?"
+        ]
+      }
+    },
+    {
+      "id": "g044",
+      "query": "who won the cricket match",
+      "category": "out-of-scope",
+      "expected": [],
+      "ranks": {},
+      "top3": {
+        "FAISS only": [
+          "my airtel payments bank upi payment failed but money was deducted. what do i do?",
+          "is airtel payments bank a rbi-licensed bank?",
+          "how do i complete full kyc for my airtel payments bank account?"
+        ],
+        "BM25 only": [
+          "which airtel international roaming pack is best for a 7-day trip?",
+          "how do i add an international roaming pack to my postpaid plan?",
+          "who is airtel's appellate authority and how do i escalate a postpaid complaint?"
+        ],
+        "Hybrid RRF": [
+          "my airtel payments bank upi payment failed but money was deducted. what do i do?",
+          "which airtel international roaming pack is best for a 7-day trip?",
+          "is airtel payments bank a rbi-licensed bank?"
+        ],
+        "Hybrid RRF + rerank": [
+          "what is airtel?",
+          "is airtel payments bank a rbi-licensed bank?",
+          "how do i temporarily pause my airtel black subscription?"
+        ]
+      }
+    },
+    {
+      "id": "g045",
+      "query": "how to cook paneer",
+      "category": "out-of-scope",
+      "expected": [],
+      "ranks": {},
+      "top3": {
+        "FAISS only": [
+          "how do i port my number from another operator to airtel prepaid?",
+          "how do i complete full kyc for my airtel payments bank account?",
+          "how do i set up a guest wifi network on my airtel router?"
+        ],
+        "BM25 only": [
+          "how can i port my number to airtel?",
+          "how do i check how much mobile data i have left on my airtel plan?",
+          "how do i deactivate airtel caller tune?"
+        ],
+        "Hybrid RRF": [
+          "how can i port my number to airtel?",
+          "how do i activate esim on airtel?",
+          "how do i port my number from another operator to airtel prepaid?"
+        ],
+        "Hybrid RRF + rerank": [
+          "how do i complete full kyc for my airtel payments bank account?",
+          "how do i activate dnd (do not disturb) on my airtel number?",
+          "how can i recharge my airtel prepaid number?"
+        ]
+      }
+    },
+    {
+      "id": "g046",
+      "query": "write a poem about rain",
+      "category": "out-of-scope",
+      "expected": [],
+      "ranks": {},
+      "top3": {
+        "FAISS only": [
+          "all my airtel dth channels disappeared after heavy rain. what should i do?",
+          "how do i improve the airtel dth signal strength in bad weather?",
+          "what happens if i miss my airtel postpaid bill due date?"
+        ],
+        "BM25 only": [
+          "all my airtel dth channels disappeared after heavy rain. what should i do?",
+          "how do i raise a complaint about my airtel postpaid service?",
+          "how do i reboot or factory reset my airtel xstream router?"
+        ],
+        "Hybrid RRF": [
+          "all my airtel dth channels disappeared after heavy rain. what should i do?",
+          "how do i improve the airtel dth signal strength in bad weather?",
+          "how do i raise a complaint about my airtel postpaid service?"
+        ],
+        "Hybrid RRF + rerank": [
+          "all my airtel dth channels disappeared after heavy rain. what should i do?",
+          "how do i reboot or factory reset my airtel xstream router?",
+          "how do i raise a complaint about my airtel postpaid service?"
+        ]
+      }
+    },
+    {
+      "id": "g047",
+      "query": "iphone 15 price",
+      "category": "out-of-scope",
+      "expected": [],
+      "ranks": {},
+      "top3": {
+        "FAISS only": [
+          "which airtel prepaid plan gives the most data for under ₹300?",
+          "what is the monthly cost of airtel black plans?",
+          "is there a one-time setup or activation fee for airtel black?"
+        ],
+        "BM25 only": [
+          "which airtel prepaid plan gives the most data for under ₹300?",
+          "my airtel dth recharge was deducted but channels are not visible. what do i do?",
+          "how long does it take for a newly added channel to become visible on my dth?"
+        ],
+        "Hybrid RRF": [
+          "which airtel prepaid plan gives the most data for under ₹300?",
+          "what is the monthly cost of airtel black plans?",
+          "my airtel dth recharge was deducted but channels are not visible. what do i do?"
+        ],
+        "Hybrid RRF + rerank": [
+          "what is the cost of a new airtel dth connection including the set-top box?",
+          "what is the monthly cost of airtel black plans?",
+          "how much does airtel charge for data usage in the usa, uk, or uae on postpaid?"
+        ]
+      }
+    },
+    {
+      "id": "g048",
+      "query": "who is the prime minister",
+      "category": "out-of-scope",
+      "expected": [],
+      "ranks": {},
+      "top3": {
+        "FAISS only": [
+          "how do i reset my airtel payments bank mpin?",
+          "who is the banking ombudsman i can approach for unresolved airtel payments bank complaints?",
+          "restarting the router does not fix my slow internet. what is the next step?"
+        ],
+        "BM25 only": [
+          "which prepaid plan includes free amazon prime or disney+ hotstar?",
+          "who is airtel's appellate authority and how do i escalate a postpaid complaint?",
+          "which airtel postpaid plan includes netflix, amazon prime, or hotstar?"
+        ],
+        "Hybrid RRF": [
+          "who is the banking ombudsman i can approach for unresolved airtel payments bank complaints?",
+          "my broadband under airtel black is not working. who do i contact?",
+          "how do i reset my airtel payments bank mpin?"
+        ],
+        "Hybrid RRF + rerank": [
+          "what should i do if broadband is not working?",
+          "the airtel dth set-top box is on but the screen is black. how do i fix it?",
+          "what should i do if mobile internet is slow?"
+        ]
+      }
+    },
+    {
+      "id": "g049",
+      "query": "tell me a joke",
+      "category": "out-of-scope",
+      "expected": [],
+      "ranks": {},
+      "top3": {
+        "FAISS only": [
+          "other people cannot hear me clearly on calls even though i can hear them.",
+          "what sms do i send to generate my mnp porting code?",
+          "my porting request to airtel was rejected. what are the common reasons?"
+        ],
+        "BM25 only": [
+          "other people cannot hear me clearly on calls even though i can hear them.",
+          "what is the trai rule about channel selection for dth and how does it affect me?",
+          "i was charged twice for the same billing cycle. how do i get a refund?"
+        ],
+        "Hybrid RRF": [
+          "other people cannot hear me clearly on calls even though i can hear them.",
+          "what sms do i send to generate my mnp porting code?",
+          "what is the trai rule about channel selection for dth and how does it affect me?"
+        ],
+        "Hybrid RRF + rerank": [
+          "other people cannot hear me clearly on calls even though i can hear them.",
+          "my airtel router power light is red or orange. what does that mean?",
+          "my dth signal is lost under my airtel black plan. how do i get support?"
+        ]
+      }
+    },
+    {
+      "id": "g050",
+      "query": "best movies to watch",
+      "category": "out-of-scope",
+      "expected": [],
+      "ranks": {},
+      "top3": {
+        "FAISS only": [
+          "which airtel postpaid plan includes netflix, amazon prime, or hotstar?",
+          "which airtel international roaming pack is best for a 7-day trip?",
+          "which airtel prepaid plan gives the most data for under ₹300?"
+        ],
+        "BM25 only": [
+          "which airtel international roaming pack is best for a 7-day trip?",
+          "which airtel prepaid plan gives the most data for under ₹300?",
+          "can i add a prepaid airtel number to my postpaid family group?"
+        ],
+        "Hybrid RRF": [
+          "which airtel international roaming pack is best for a 7-day trip?",
+          "which airtel prepaid plan gives the most data for under ₹300?",
+          "how do i deactivate international roaming when i return to india?"
+        ],
+        "Hybrid RRF + rerank": [
+          "which prepaid plan includes free amazon prime or disney+ hotstar?",
+          "which airtel international roaming pack is best for a 7-day trip?",
+          "which airtel postpaid plan includes netflix, amazon prime, or hotstar?"
+        ]
+      }
+    },
+    {
+      "id": "g051",
+      "query": "how to lose weight",
+      "category": "out-of-scope",
+      "expected": [],
+      "ranks": {},
+      "top3": {
+        "FAISS only": [
+          "how do i remove a channel i no longer want from my airtel dth subscription?",
+          "how do i permanently cancel my airtel broadband connection?",
+          "how do i cancel my airtel black subscription?"
+        ],
+        "BM25 only": [
+          "will my balance and plan validity be preserved on a replacement sim?",
+          "how can i port my number to airtel?",
+          "how do i check how much mobile data i have left on my airtel plan?"
+        ],
+        "Hybrid RRF": [
+          "how do i remove a channel i no longer want from my airtel dth subscription?",
+          "will my balance and plan validity be preserved on a replacement sim?",
+          "how do i permanently cancel my airtel broadband connection?"
+        ],
+        "Hybrid RRF + rerank": [
+          "my airtel sim is lost or stolen. how do i block it immediately?",
+          "how do i permanently close or deactivate my airtel prepaid number?",
+          "how do i permanently deactivate or close my airtel postpaid connection?"
+        ]
+      }
+    },
+    {
+      "id": "g052",
+      "query": "what is the capital of France",
+      "category": "out-of-scope",
+      "expected": [],
+      "ranks": {},
+      "top3": {
+        "FAISS only": [],
+        "BM25 only": [
+          "is airtel payments bank a rbi-licensed bank?",
+          "what is the cost of a new airtel dth connection including the set-top box?",
+          "what is the installation charge for a new airtel xstream fiber connection?"
+        ],
+        "Hybrid RRF": [
+          "is airtel payments bank a rbi-licensed bank?",
+          "what is the cost of a new airtel dth connection including the set-top box?",
+          "what is the installation charge for a new airtel xstream fiber connection?"
+        ],
+        "Hybrid RRF + rerank": [
+          "is airtel payments bank a rbi-licensed bank?",
+          "what documents are needed to take over an existing airtel postpaid account?",
+          "what is the airtel infinity postpaid plan and what does it include?"
+        ]
+      }
+    },
+    {
+      "id": "g053",
+      "query": "how to learn guitar",
+      "category": "out-of-scope",
+      "expected": [],
+      "ranks": {},
+      "top3": {
+        "FAISS only": [
+          "how do i connect a device using a wired ethernet cable to my airtel router?",
+          "how can i book airtel xstream fiber installation?",
+          "how do i set up my airtel xstream router for the first time?"
+        ],
+        "BM25 only": [
+          "how can i port my number to airtel?",
+          "how do i check how much mobile data i have left on my airtel plan?",
+          "how do i deactivate airtel caller tune?"
+        ],
+        "Hybrid RRF": [
+          "how can i port my number to airtel?",
+          "how do i connect a device using a wired ethernet cable to my airtel router?",
+          "how can i book airtel xstream fiber installation?"
+        ],
+        "Hybrid RRF + rerank": [
+          "my airtel roaming is not working after i landed abroad. how do i fix it?",
+          "how do i activate esim on airtel?",
+          "how do i connect a device using a wired ethernet cable to my airtel router?"
+        ]
+      }
+    },
+    {
+      "id": "g054",
+      "query": "explain quantum physics",
+      "category": "out-of-scope",
+      "expected": [],
+      "ranks": {},
+      "top3": {
+        "FAISS only": [
+          "how do i reset airtel wi-fi router password?",
+          "what is airtel black?",
+          "how do i scan a qr code and pay using airtel payments bank?"
+        ],
+        "BM25 only": [],
+        "Hybrid RRF": [
+          "how do i reset airtel wi-fi router password?",
+          "what is airtel black?",
+          "how do i scan a qr code and pay using airtel payments bank?"
+        ],
+        "Hybrid RRF + rerank": [
+          "what is airtel black?",
+          "what is airtel black and how is it different from regular airtel plans?",
+          "what documents are required to apply for a new airtel broadband connection?"
+        ]
+      }
+    },
+    {
+      "id": "g055",
+      "query": "suggest a birthday gift",
+      "category": "out-of-scope",
+      "expected": [],
+      "ranks": {},
+      "top3": {
+        "FAISS only": [
+          "what sms do i send to generate my mnp porting code?",
+          "how do i add extra data to my postpaid plan before the cycle ends?",
+          "how do i buy a data add-on before my plan renews?"
+        ],
+        "BM25 only": [
+          "i was charged twice for the same billing cycle. how do i get a refund?",
+          "how do i reboot or factory reset my airtel xstream router?",
+          "my dth signal is lost under my airtel black plan. how do i get support?"
+        ],
+        "Hybrid RRF": [
+          "what sms do i send to generate my mnp porting code?",
+          "i was charged twice for the same billing cycle. how do i get a refund?",
+          "how do i add extra data to my postpaid plan before the cycle ends?"
+        ],
+        "Hybrid RRF + rerank": [
+          "is there an annual airtel prepaid plan valid for a full year?",
+          "how do i reboot or factory reset my airtel xstream router?",
+          "how do i convert my airtel postpaid number to prepaid?"
+        ]
+      }
+    },
+    {
+      "id": "g056",
+      "query": "how to make chocolate cake",
+      "category": "out-of-scope",
+      "expected": [],
+      "ranks": {},
+      "top3": {
+        "FAISS only": [
+          "how do i set up a guest wifi network on my airtel router?",
+          "how can i port my number to airtel?",
+          "how do i port my number from another operator to airtel prepaid?"
+        ],
+        "BM25 only": [
+          "how do i escalate an unresolved airtel complaint to the appellate authority?",
+          "how do i add a new channel to my existing airtel dth pack?",
+          "can i choose a specific date and time for the dth installation technician?"
+        ],
+        "Hybrid RRF": [
+          "how can i port my number to airtel?",
+          "how do i set up a guest wifi network on my airtel router?",
+          "how do i escalate an unresolved airtel complaint to the appellate authority?"
+        ],
+        "Hybrid RRF + rerank": [
+          "how can i recharge my airtel prepaid number?",
+          "how do i activate esim on airtel?",
+          "what documents are needed to take over an existing airtel postpaid account?"
+        ]
+      }
+    },
+    {
+      "id": "g057",
+      "query": "what is the latest stock market news",
+      "category": "out-of-scope",
+      "expected": [],
+      "ranks": {},
+      "top3": {
+        "FAISS only": [
+          "does airtel dth offer sports-only or news-only channel packs?",
+          "is airtel xstream fiber available in my area or building?",
+          "how do i check what services are currently active under my airtel black plan?"
+        ],
+        "BM25 only": [
+          "does airtel dth offer sports-only or news-only channel packs?",
+          "what is the current savings account interest rate offered by airtel payments bank?",
+          "what are the current airtel xstream fiber plans and their monthly costs?"
+        ],
+        "Hybrid RRF": [
+          "does airtel dth offer sports-only or news-only channel packs?",
+          "what ott subscriptions are included in airtel black?",
+          "is airtel xstream fiber available in my area or building?"
+        ],
+        "Hybrid RRF + rerank": [
+          "what is the current savings account interest rate offered by airtel payments bank?",
+          "why is my airtel postpaid bill higher than usual this month?",
+          "what are the current airtel xstream fiber plans and their monthly costs?"
+        ]
+      }
+    },
+    {
+      "id": "g058",
+      "query": "jio recharge plan",
+      "category": "out-of-scope",
+      "expected": [],
+      "ranks": {},
+      "top3": {
+        "FAISS only": [
+          "how do i enable auto-recharge on my airtel prepaid number?",
+          "what is the difference between smart recharge and full talktime plans?",
+          "is there an annual airtel prepaid plan valid for a full year?"
+        ],
+        "BM25 only": [
+          "how can i recharge my airtel prepaid number?",
+          "which prepaid plan includes free amazon prime or disney+ hotstar?",
+          "what are airtel prepaid unlimited plans?"
+        ],
+        "Hybrid RRF": [
+          "how can i recharge my airtel prepaid number?",
+          "how do i enable auto-recharge on my airtel prepaid number?",
+          "my recharge payment was deducted but the plan was not activated. what do i do?"
+        ],
+        "Hybrid RRF + rerank": [
+          "what is the difference between smart recharge and full talktime plans?",
+          "is there an annual airtel dth plan that reduces my monthly cost?",
+          "which prepaid plan includes free amazon prime or disney+ hotstar?"
+        ]
+      }
+    },
+    {
+      "id": "g059",
+      "query": "compare airtel and jio",
+      "category": "out-of-scope",
+      "expected": [],
+      "ranks": {},
+      "top3": {
+        "FAISS only": [
+          "can i port a jio or bsnl postpaid number to airtel prepaid?",
+          "which airtel international roaming pack is best for a 7-day trip?",
+          "what is airtel?"
+        ],
+        "BM25 only": [
+          "how do i switch to a different airtel dth base pack?",
+          "can i port a jio or bsnl postpaid number to airtel prepaid?",
+          "is there an annual airtel prepaid plan valid for a full year?"
+        ],
+        "Hybrid RRF": [
+          "can i port a jio or bsnl postpaid number to airtel prepaid?",
+          "what is airtel?",
+          "what is airtel black and how is it different from regular airtel plans?"
+        ],
+        "Hybrid RRF + rerank": [
+          "can i port a jio or bsnl postpaid number to airtel prepaid?",
+          "what is airtel?",
+          "what is airtel black and how is it different from regular airtel plans?"
+        ]
+      }
+    },
+    {
+      "id": "g060",
+      "query": "how do I get a Vodafone SIM",
+      "category": "out-of-scope",
+      "expected": [],
+      "ranks": {},
+      "top3": {
+        "FAISS only": [
+          "how do i get a replacement sim for my existing airtel number?",
+          "how can i port my number to airtel?",
+          "how do i activate esim on airtel?"
+        ],
+        "BM25 only": [
+          "how do i get a replacement sim for my existing airtel number?",
+          "how can i change my airtel sim card?",
+          "i was charged twice for the same bill cycle. how do i get a refund?"
+        ],
+        "Hybrid RRF": [
+          "how do i get a replacement sim for my existing airtel number?",
+          "how can i change my airtel sim card?",
+          "how can i port my number to airtel?"
+        ],
+        "Hybrid RRF + rerank": [
+          "how do i get a replacement sim for my existing airtel number?",
+          "how do i port my number from another operator to airtel prepaid?",
+          "how can i change my airtel sim card?"
         ]
       }
     }

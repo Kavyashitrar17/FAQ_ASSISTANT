@@ -2583,5 +2583,53 @@
                 "intent": "new_query"
             }
         ]
+    },
+    "efc00eeb": {
+        "title": "weather today",
+        "messages": [
+            {
+                "role": "user",
+                "content": "weather today"
+            },
+            {
+                "role": "assistant",
+                "content": "I'm happy to help you with your Airtel DTH issue, but I'm not sure how the weather today would affect your service. Can you please tell me more about the issue you're experiencing with your DTH channels?",
+                "rewritten_query": "weather today",
+                "sources": [
+                    {
+                        "index": 1,
+                        "source": "dth.json",
+                        "section": "Signal & Picture Issues",
+                        "snippet": "Service: DTH\nTopic: Signal & Picture Issues\n\nQuestion: All my Airtel DTH channels disappeared after heavy rain. What sho\u2026"
+                    },
+                    {
+                        "index": 2,
+                        "source": "dth.json",
+                        "section": "Signal & Picture Issues",
+                        "snippet": "Service: DTH\nTopic: Signal & Picture Issues\n\nQuestion: My Airtel DTH picture is pixelated or freezing. What is the cause\u2026"
+                    },
+                    {
+                        "index": 3,
+                        "source": "dth.json",
+                        "section": "Signal & Picture Issues",
+                        "snippet": "Service: DTH\nTopic: Signal & Picture Issues\n\nQuestion: How do I improve the Airtel DTH signal strength in bad weather?\n\n\u2026"
+                    },
+                    {
+                        "index": 4,
+                        "source": "wifi.json",
+                        "section": "Router & Equipment",
+                        "snippet": "Service: WiFi Broadband\nTopic: Router & Equipment\n\nQuestion: My Airtel router is overheating. Is this normal and what sh\u2026"
+                    },
+                    {
+                        "index": 5,
+                        "source": "dth.json",
+                        "section": "Signal & Picture Issues",
+                        "snippet": "Service: DTH\nTopic: Signal & Picture Issues\n\nQuestion: Which cable connects the dish to the set-top box and how do I che\u2026"
+                    }
+                ],
+                "service": null,
+                "intent": "new_query"
+            }
+        ]
     }
 }

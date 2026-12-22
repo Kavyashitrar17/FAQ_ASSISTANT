@@ -71,7 +71,7 @@ To test whether the benchmark could separate a good system from a weak one, I re
 
 A keyword matcher with no semantic understanding reaches the same range. A benchmark that a bag-of-words baseline nearly saturates cannot show that FAISS, hybrid retrieval or reranking adds anything.
 
-The same BM25 baseline on the independently written set in `golden.csv` (39 scored queries, no service filter, run 2026-12-20) gets **Recall@1 53.8%, Recall@3 71.8%, MRR@5 0.634** (95% interval for Recall@3: 56% to 83%). Hinglish queries are the weakest category for BM25 (Recall@3 56.2%). This is only a baseline for one retriever; FAISS, hybrid and the reranker have not been measured yet (see "Next steps").
+The same BM25 baseline on the independently written set in `golden.csv` (39 scored queries, no service filter, run 2026-12-20) gets **Recall@1 53.8%, Recall@3 71.8%, MRR@5 0.634** (95% interval for Recall@3: 56% to 83%). Hinglish queries are the weakest category for BM25 (Recall@3 56.2%). This was a BM25-only baseline. The full four-way comparison, run on the project owner's machine on 2026-12-21, is in "Results of the replacement evaluation" below.
 
 ## The five original audit questions
 
@@ -110,6 +110,30 @@ python eval/validate_golden.py
 python eval/evaluate_retrieval.py
 ```
 
+## Results of the replacement evaluation (2026-12-21)
+
+Run on the project owner's laptop with `python -m eval.evaluate_retrieval`: 42 golden rows (39 scored, 3 out-of-scope), `golden.csv` sha256 `79176d17313e`, 340 FAQs, embedding model `all-MiniLM-L6-v2`, reranker `cross-encoder/ms-marco-MiniLM-L-6-v2`, FAISS and BM25 top_k 10, similarity threshold 0.35, **no service filter**, depth 5, reranker called 42 times, 0 retrieval errors. (The printed git commit was `d7fe243` only because the new files had not been committed yet.)
+
+| Configuration | N | Recall@1 | Recall@3 | MRR@5 | 95% interval for Recall@3 |
+|---|---|---|---|---|---|
+| FAISS only | 39 | 64.1% (25/39) | 79.5% (31/39) | 0.721 | 64% to 89% |
+| BM25 only | 39 | 53.8% (21/39) | 71.8% (28/39) | 0.634 | 56% to 83% |
+| Hybrid RRF | 39 | 66.7% (26/39) | 76.9% (30/39) | 0.710 | 62% to 87% |
+| Hybrid RRF + reranker | 39 | 64.1% (25/39) | 87.2% (34/39) | 0.748 | 73% to 94% |
+
+What the numbers support, and what they do not:
+
+* Hybrid + reranker has the highest Recall@3 and MRR@5. It gets 3 more queries into the top 3 than FAISS-only (34 vs 31 of 39). The intervals overlap heavily, so this is **suggestive, not established**; one query is 2.6 percentage points.
+* The reranker did not improve Recall@1 (25 of 39, the same as FAISS-only and one fewer than Hybrid RRF). It moved correct FAQs into the top 3, not to the first position.
+* Plain Hybrid RRF was **not** better than FAISS-only here (30 vs 31 at Recall@3). This evaluation gives no evidence that fusing BM25 with FAISS, without the reranker, improves retrieval on this query set.
+* BM25 alone is the weakest, as expected for Hinglish and typo queries.
+* Hinglish is the weakest category (hybrid + reranker: 12 of 16 in the top 3). Four of the five misses are Hinglish queries (`g012`, `g032`, `g035`, `g039`); the fifth (`g006`) never names the product. The reranker model is English-only, and its scores for many Hinglish queries are nearly flat (about -11 for every candidate), so its ordering of those candidates carries little information.
+* Out-of-scope queries (3 rows) are not scored. The top result for each was an unrelated FAQ, so the retriever alone does not refuse them. In the run log, the best reranker score for `who is airtel ceo` (-1.3) was higher than the best score for several valid Hinglish queries (for example `otp nahi aa raha`, about -10.3). A simple score cutoff would therefore reject valid queries and still accept some out-of-scope ones; do not adopt one without measuring it.
+* Categories with 1 to 6 queries (keyword, multi-intent, paraphrase, typo, informal, ambiguous) are indicative only.
+* These queries have now been inspected. Do not tune thresholds, models or prompts against this same set and then report its numbers; grow the set and hold out a test portion first.
+
+A statement these results support: "On 39 customer-style queries written independently of the FAQ wording, with no service hint, Recall@3 was 79.5% for FAISS, 71.8% for BM25, 76.9% for hybrid RRF and 87.2% for hybrid RRF with a cross-encoder reranker (95% interval 73% to 94%). The differences between configurations are within the noise of a sample this small."
+
 ### Limitations of the new golden set
 
 * **Not independent in the strongest sense.** Most queries were written by an AI assistant that had the FAQ list in front of it. They were written as customers would phrase problems, not by rewriting FAQ sentences, but their author knew what the knowledge base contained.
@@ -122,11 +146,12 @@ python eval/evaluate_retrieval.py
 
 ## Next steps
 
-1. Run `python eval/evaluate_retrieval.py` on the laptop that has `vector_store/` and the models, and record the printed table (it also writes `eval/results/latest.json`).
-2. Report only what the table supports, with N and the interval, for example: "Recall@3 of X% on N=39 independently written queries; hybrid + reranker vs FAISS-only: ...".
-3. Grow the set to 100 to 200 queries from real usage (anonymised chat logs, queries from other people), and hold a portion back before tuning anything.
-4. Review the labels with someone who knows Airtel's services.
-5. Fill in the UNKNOWN items above.
+1. Done on 2026-12-21 (see Results above). Re-run `python -m eval.evaluate_retrieval` after every change to retrieval, data or models, and keep `eval/results/latest.json` with the commit.
+2. Report only what the table supports, with N and the interval, as in the statement above.
+3. Grow the set to 100 to 200 queries, and collect part of it blind: ask several people to type what they would ask an Airtel assistant for a described situation, without showing them the FAQ list. Split it into a development part (used for tuning) and a frozen test part (used once for reporting).
+4. Only then try improvements aimed at the measured weakness, for example a multilingual embedding model and reranker for Hinglish, and compare on the frozen test part.
+5. Review the labels with someone who knows Airtel's services.
+6. Fill in the UNKNOWN items above.
 
 ## What can be said in an interview
 
