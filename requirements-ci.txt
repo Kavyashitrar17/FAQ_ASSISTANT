@@ -1,0 +1,9 @@
+# Light dependencies for the model-free test suite (no torch, no FAISS).
+fastapi==0.115.5
+httpx==0.28.1
+requests>=2.31
+langchain-core>=0.3
+pydantic>=2.7
+pydantic-settings>=2.3
+pytest>=8
+pyyaml>=6

@@ -3,14 +3,14 @@ import os
 
 from langchain_core.documents import Document
 
+from backend.config import settings
 from ingestion.indexer import build_indexes
 
 # ── Config ─────────────────────────────────────────────────────────────────────
 
 DATA_DIR   = "data"
-FAISS_PATH = "vector_store/faiss_index"
-BM25_PATH  = "vector_store/bm25_index.pkl"
-os.makedirs("vector_store", exist_ok=True)
+FAISS_PATH = settings.faiss_path   # override with FAISS_PATH / BM25_PATH env vars
+BM25_PATH  = settings.bm25_path
 # ── Load JSON files ─────────────────────────────────────────────────────────────
 
 docs = []

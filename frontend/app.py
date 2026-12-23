@@ -57,8 +57,10 @@ load_css()
 # ─────────────────────────────────────────────
 # BACKEND
 # ─────────────────────────────────────────────
-BACKEND = "http://127.0.0.1:8000/chat/stream"
-CHAT_FILE = "chat_history.json"
+BACKEND_BASE = os.environ.get("BACKEND_URL", "http://127.0.0.1:8000").rstrip("/")
+BACKEND = f"{BACKEND_BASE}/chat/stream"
+FEEDBACK_URL = f"{BACKEND_BASE}/feedback"
+CHAT_FILE = os.environ.get("CHAT_FILE", "chat_history.json")
 
 # ─────────────────────────────────────────────
 # SERVICE DEFINITIONS
@@ -497,6 +499,32 @@ st.markdown(
 
 
 # ─────────────────────────────────────────────
+# FEEDBACK (thumbs up/down -> backend /feedback -> logs/feedback.jsonl)
+# ─────────────────────────────────────────────
+def send_feedback(fb_key: str, idx: int):
+    """st.feedback('thumbs') stores 1 for thumbs-up and 0 for thumbs-down."""
+    value = st.session_state.get(fb_key)
+    if value is None:
+        return
+    msgs = chat_sessions.get(st.session_state.current_chat, {}).get("messages", [])
+    question = msgs[idx - 1]["content"] if 0 < idx < len(msgs) else None
+    answer = msgs[idx]["content"] if idx < len(msgs) else None
+    try:
+        requests.post(
+            FEEDBACK_URL,
+            json={
+                "conversation_id": st.session_state.current_chat,
+                "rating": "up" if value == 1 else "down",
+                "question": question,
+                "answer": answer,
+            },
+            timeout=5,
+        )
+    except requests.exceptions.RequestException:
+        pass  # feedback is best-effort and must never break the chat
+
+
+# ─────────────────────────────────────────────
 # SEND QUERY HELPER
 # ─────────────────────────────────────────────
 def send_query(query: str):
@@ -655,6 +683,14 @@ else:
         avatar = "👤" if role == "user" else "🤖"
         with st.chat_message(role, avatar=avatar):
             st.markdown(msg["content"])
+            if role == "assistant" and idx > 0:
+                fb_key = f"fb_{st.session_state.current_chat}_{idx}"
+                st.feedback(
+                    "thumbs",
+                    key=fb_key,
+                    on_change=send_feedback,
+                    args=(fb_key, idx),
+                )
 
 # ─────────────────────────────────────────────
 # CHAT INPUT

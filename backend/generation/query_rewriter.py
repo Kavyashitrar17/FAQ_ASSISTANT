@@ -1,8 +1,6 @@
 import re
-import ollama
 from backend.logger import logger
-
-client = ollama.Client(host="http://localhost:11434")
+from backend.llm import complete
 
 
 # ── Intent taxonomy ──────────────────────────────────────────────────────
@@ -295,13 +293,7 @@ def rewrite_query(question: str, history: list[dict]) -> str:
         question=question
     )
 
-    response = client.chat(
-        model="llama3.2:3b",
-        messages=[{"role": "user", "content": prompt}],
-        options={"temperature": 0.0, "num_predict": 80},
-    )
-
-    rewritten = response["message"]["content"].strip()
+    rewritten = complete(prompt, temperature=0.0, max_tokens=80)
     logger.info(f"REWRITTEN QUERY: {rewritten}")
 
     if not rewritten or len(rewritten) < 3 or len(rewritten) > 200:

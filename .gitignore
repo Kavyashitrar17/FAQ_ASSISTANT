@@ -24,3 +24,13 @@ venv/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Local state and logs (never commit user chats or request logs)
+chat_history.json
+debug_prompt.txt
+logs/
+vector_store/
+.env
+
+# Keep the evaluation evidence
+!eval/results/

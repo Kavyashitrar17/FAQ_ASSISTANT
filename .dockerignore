@@ -17,3 +17,8 @@ frontend/app_new.py
 frontend/style_new.css
 
 debug_prompt.txt
+logs/
+vector_store/
+chat_history.json
+.env
+eval/results/

@@ -1,17 +1,57 @@
-version: "3.9"
+# Default deployment: the API calls a HOSTED, OpenAI-compatible LLM.
+# No Ollama container is involved.
+#
+#   1. cp .env.example .env   and fill in LLM_API_BASE_URL / LLM_API_KEY / LLM_API_MODEL
+#   2. docker compose up --build
+#      API: http://localhost:8000/health      UI: http://localhost:8501
+#
+# Other ways to run the same stack:
+#   Ollama inside Docker (slow on CPU):
+#       docker compose -f docker-compose.yml -f docker-compose.ollama.yml up --build
+#   Ollama already running on your PC: put these in .env and use the command in step 2
+#       LLM_PROVIDER=ollama
+#       OLLAMA_BASE_URL=http://host.docker.internal:11434
+#
+# If LLM_PROVIDER=openai_compatible and any of the three LLM_API_* values is
+# empty, the api container stops at startup and says which one is missing
+# (docker compose logs api).
 
 services:
-
-  airtel-rag:
+  api:
     build: .
-
     ports:
       - "8000:8000"
-      - "8501:8501"
-
-    volumes:
-      - ./chat_history.json:/app/chat_history.json
-      - ./vector_store:/app/vector_store
-
+    env_file:
+      - path: .env
+        required: false
     environment:
-      - PYTHONUNBUFFERED=1
+      # .env is also read by Compose for this ${...} substitution.
+      LLM_PROVIDER: ${LLM_PROVIDER:-openai_compatible}
+    extra_hosts:
+      # lets the container reach an Ollama running on the host (Linux needs this line)
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./logs:/app/logs
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 60s
+
+  ui:
+    build: .
+    command: ["streamlit", "run", "frontend/app.py", "--server.address", "0.0.0.0", "--server.port", "8501"]
+    ports:
+      - "8501:8501"
+    environment:
+      BACKEND_URL: http://api:8000
+      CHAT_FILE: /data/chat_history.json
+    volumes:
+      - chat_data:/data
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  chat_data:
