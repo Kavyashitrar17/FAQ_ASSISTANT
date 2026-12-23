@@ -4,6 +4,15 @@ A retrieval-augmented chatbot that answers customer-support questions about Airt
 
 > The FAQ content is a project knowledge base, not official Airtel documentation. This project is not affiliated with Bharti Airtel.
 
+<!-- Demo: add a 60-90 second GIF or video here (English, Hinglish, follow-up, out-of-scope refusal). -->
+
+**At a glance**
+
+- **Stack:** Python, FastAPI, Streamlit, FAISS, BM25, sentence-transformers cross-encoder, Ollama (llama3.2:3b) or any OpenAI-compatible API.
+- **Retrieval quality on a held-out test set** (56 unseen queries, no service hint): the correct FAQ is in the top 3 for **78.6%** of queries (95% interval 66% to 87%), up from 67.9% without the reranker.
+- **Honest evaluation:** an [audit](eval/AUDIT.md) of my first benchmark showed its 98% score was inflated, so I rebuilt the evaluation from scratch (details below).
+- **Tested:** 73 model-free pytest tests, run by GitHub Actions on every push.
+
 ## What it does
 
 - **Hybrid retrieval:** FAISS (sentence-transformers) and BM25, fused with Reciprocal Rank Fusion, then reranked by a cross-encoder.
@@ -68,7 +77,7 @@ LLM_API_MODEL=<model name at that provider>
 
 ### 3. Docker
 
-Status: the compose files are validated with `docker compose config` and checked by `testing/test_deployment_config.py`, but **the image has not yet been built and started end to end** by the author. Treat it as untested until you have run the checklist in `APPLY.md` once.
+Status: the compose files are checked by `testing/test_deployment_config.py`, but the image has not yet been built and run end to end. The local setup above is the tested way to run the project.
 
 **a) Hosted LLM (default).** No Ollama container.
 
@@ -144,7 +153,36 @@ Development set (`eval/golden.csv`, 39 scored queries, no service filter, run on
 | Hybrid RRF | 66.7% | 76.9% | 0.710 |
 | Hybrid RRF + rerank | 64.1% | 87.2% | 0.748 |
 
-With 39 queries the 95% interval for Recall@3 is about ±10 points, so the differences between rows are within noise. Hinglish is the weakest category (75% Recall@3 with the reranker). Held-out, refusal and latency results are added to `eval/results/` as they are measured; see `eval/AUDIT.md` for method, caveats and the history of the first (invalid) benchmark.
+With 39 queries the 95% interval for Recall@3 is about ±10 points, so the differences between rows are within noise. Hinglish is the weakest category (75% Recall@3 with the reranker).
+
+Held-out test set (`eval/heldout.csv`, 56 scored queries, no service filter, run once on 2026-12-23, `eval/results/heldout.json`):
+
+| Configuration | Recall@1 | Recall@3 | MRR@5 | 95% CI for Recall@3 |
+|---|---|---|---|---|
+| FAISS only | 48.2% | 71.4% | 0.607 | 59% to 82% |
+| BM25 only | 51.8% | 71.4% | 0.618 | 59% to 82% |
+| Hybrid RRF | 64.3% | 67.9% | 0.695 | 55% to 79% |
+| Hybrid RRF + rerank | 48.2% | **78.6%** | 0.634 | 66% to 87% |
+
+By category with the reranker: English 100%, problem descriptions 87.5%, Hinglish 73.9%, typos 55.6%. The scores are lower than on the development set, as expected for unseen queries. The reranker puts the right FAQ in the top 3 more often but in first place less often than plain RRF. That matters less here because the LLM receives the top 5 results, but it is worth investigating.
+
+Refusal and latency results have not been measured yet (`eval/refusal_check.py` and `eval/latency_benchmark.py` need the API running). See `eval/AUDIT.md` for method, caveats and the history of the first (invalid) benchmark.
+
+## What I learned
+
+- **Check the benchmark before trusting the number.** My first evaluation reported 98% top-3 accuracy. Auditing it showed the test queries were generated from the FAQ text itself, the correct service was given to the search for free, and the reranker was never tested. A plain keyword search scored about the same. I rebuilt the evaluation with hand-written queries (Hinglish, typos, vague and off-topic questions), no service hint, confidence intervals and a separate held-out set. The honest number is lower, but it means something.
+- **Keyword and meaning-based search fail differently.** FAISS handles paraphrases; BM25 handles exact terms like "OTP" or "KYC". Combining them with Reciprocal Rank Fusion is simple and needs no tuning.
+- **A reranker trades speed for accuracy.** The cross-encoder reads the query and each candidate together, so it is more accurate than comparing embeddings but too slow to run over all 340 FAQs. It only re-sorts the few results that the first search returns.
+- **Small test sets have wide error bars.** With 39 to 56 queries, a few points of difference between configurations is noise.
+- **Retrieval models trained on English struggle with Hinglish and typos.** These are the weakest categories in every run.
+- **Refusing is part of answering.** Search always returns its closest match, even for "how to make paneer butter masala" (it returns an FAQ about linking Aadhaar to a SIM). Without a scope check, the LLM would be handed unrelated FAQs as context.
+
+## Future work
+
+- A multilingual embedding model to improve Hinglish retrieval.
+- Spelling correction or character-level matching for typo-heavy queries.
+- Measuring refusal accuracy and latency, and scoring answer quality, not only retrieval.
+- Building and running the Docker image end to end.
 
 ## Known limitations
 
