@@ -1,0 +1,3213 @@
+{
+  "header": {
+    "Run time": "2026-12-23 21:55:17",
+    "Git commit": "e2181be",
+    "Golden file": "heldout.csv (sha256 69fc48c54f08, 90 rows)",
+    "FAQ questions in data": 340,
+    "Embedding model": "sentence-transformers/all-MiniLM-L6-v2",
+    "Reranker model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+    "semantic/bm25 top_k": "10/10",
+    "Similarity threshold": 0.35,
+    "Reranker calls": 90
+  },
+  "invalid_rows": [],
+  "configs": [
+    "FAISS only",
+    "BM25 only",
+    "Hybrid RRF",
+    "Hybrid RRF + rerank"
+  ],
+  "depth": 5,
+  "n_scored": 56,
+  "n_out_of_scope": 34,
+  "summary": {
+    "FAISS only": {
+      "n": 56,
+      "recall@1": 0.48214285714285715,
+      "recall@3": 0.7142857142857143,
+      "mrr@5": 0.6071428571428571,
+      "recall@3_ci95": [
+        0.5852450091364125,
+        0.8158137860829667
+      ]
+    },
+    "BM25 only": {
+      "n": 56,
+      "recall@1": 0.5178571428571429,
+      "recall@3": 0.7142857142857143,
+      "mrr@5": 0.6175595238095237,
+      "recall@3_ci95": [
+        0.5852450091364125,
+        0.8158137860829667
+      ]
+    },
+    "Hybrid RRF": {
+      "n": 56,
+      "recall@1": 0.6428571428571429,
+      "recall@3": 0.6785714285714286,
+      "mrr@5": 0.6952380952380953,
+      "recall@3_ci95": [
+        0.548223941560039,
+        0.785991721122777
+      ]
+    },
+    "Hybrid RRF + rerank": {
+      "n": 56,
+      "recall@1": 0.48214285714285715,
+      "recall@3": 0.7857142857142857,
+      "mrr@5": 0.6342261904761904,
+      "recall@3_ci95": [
+        0.6618028634399505,
+        0.8729421968525549
+      ]
+    }
+  },
+  "by_category": {
+    "competitor-switch": {
+      "FAISS only": {
+        "n": 1,
+        "recall@3": 1.0
+      },
+      "BM25 only": {
+        "n": 1,
+        "recall@3": 0.0
+      },
+      "Hybrid RRF": {
+        "n": 1,
+        "recall@3": 0.0
+      },
+      "Hybrid RRF + rerank": {
+        "n": 1,
+        "recall@3": 0.0
+      }
+    },
+    "english": {
+      "FAISS only": {
+        "n": 15,
+        "recall@3": 1.0
+      },
+      "BM25 only": {
+        "n": 15,
+        "recall@3": 0.8
+      },
+      "Hybrid RRF": {
+        "n": 15,
+        "recall@3": 0.8
+      },
+      "Hybrid RRF + rerank": {
+        "n": 15,
+        "recall@3": 1.0
+      }
+    },
+    "hinglish": {
+      "FAISS only": {
+        "n": 23,
+        "recall@3": 0.5217391304347826
+      },
+      "BM25 only": {
+        "n": 23,
+        "recall@3": 0.8260869565217391
+      },
+      "Hybrid RRF": {
+        "n": 23,
+        "recall@3": 0.7391304347826086
+      },
+      "Hybrid RRF + rerank": {
+        "n": 23,
+        "recall@3": 0.7391304347826086
+      }
+    },
+    "problem": {
+      "FAISS only": {
+        "n": 8,
+        "recall@3": 1.0
+      },
+      "BM25 only": {
+        "n": 8,
+        "recall@3": 0.75
+      },
+      "Hybrid RRF": {
+        "n": 8,
+        "recall@3": 0.875
+      },
+      "Hybrid RRF + rerank": {
+        "n": 8,
+        "recall@3": 0.875
+      }
+    },
+    "typo": {
+      "FAISS only": {
+        "n": 9,
+        "recall@3": 0.4444444444444444
+      },
+      "BM25 only": {
+        "n": 9,
+        "recall@3": 0.3333333333333333
+      },
+      "Hybrid RRF": {
+        "n": 9,
+        "recall@3": 0.2222222222222222
+      },
+      "Hybrid RRF + rerank": {
+        "n": 9,
+        "recall@3": 0.5555555555555556
+      }
+    }
+  },
+  "per_query": [
+    {
+      "id": "h001",
+      "query": "my prepaid balance got deducted but no recharge pack active",
+      "category": "english",
+      "expected": [
+        "my recharge payment was deducted but the plan was not activated. what do i do?",
+        "what should i do if recharge is successful but balance is not updated?"
+      ],
+      "ranks": {
+        "FAISS only": 1,
+        "BM25 only": 1,
+        "Hybrid RRF": 1,
+        "Hybrid RRF + rerank": 1
+      },
+      "top3": {
+        "FAISS only": [
+          "my recharge payment was deducted but the plan was not activated. what do i do?",
+          "my auto-recharge failed even though my bank had sufficient balance. why?",
+          "what is the minimum recharge to keep my airtel number active?"
+        ],
+        "BM25 only": [
+          "my recharge payment was deducted but the plan was not activated. what do i do?",
+          "my airtel dth recharge was deducted but channels are not visible. what do i do?",
+          "what is the minimum recharge to keep my airtel number active?"
+        ],
+        "Hybrid RRF": [
+          "my recharge payment was deducted but the plan was not activated. what do i do?",
+          "what is the minimum recharge to keep my airtel number active?",
+          "my auto-recharge failed even though my bank had sufficient balance. why?"
+        ],
+        "Hybrid RRF + rerank": [
+          "my recharge payment was deducted but the plan was not activated. what do i do?",
+          "what is the minimum recharge to keep my airtel number active?",
+          "my auto-recharge failed even though my bank had sufficient balance. why?"
+        ]
+      }
+    },
+    {
+      "id": "h002",
+      "query": "want to switch from prepaid to postpaid",
+      "category": "english",
+      "expected": [
+        "how can i upgrade from prepaid to postpaid?"
+      ],
+      "ranks": {
+        "FAISS only": 2,
+        "BM25 only": null,
+        "Hybrid RRF": 4,
+        "Hybrid RRF + rerank": 3
+      },
+      "top3": {
+        "FAISS only": [
+          "how do i convert my airtel postpaid number to prepaid?",
+          "how can i upgrade from prepaid to postpaid?",
+          "how do i upgrade or downgrade my current airtel postpaid plan?"
+        ],
+        "BM25 only": [
+          "how do i remove an add-on that i no longer want on my postpaid plan?",
+          "how do i upgrade or downgrade my current airtel postpaid plan?",
+          "my airtel roaming data is not working after i arrived abroad. what do i do?"
+        ],
+        "Hybrid RRF": [
+          "how do i upgrade or downgrade my current airtel postpaid plan?",
+          "can i add a prepaid airtel number to my postpaid family group?",
+          "how do i convert my airtel postpaid number to prepaid?"
+        ],
+        "Hybrid RRF + rerank": [
+          "how do i convert my airtel postpaid number to prepaid?",
+          "can i add a prepaid airtel number to my postpaid family group?",
+          "how can i upgrade from prepaid to postpaid?"
+        ]
+      }
+    },
+    {
+      "id": "h003",
+      "query": "wifi keeps disconnecting every few minutes",
+      "category": "english",
+      "expected": [
+        "my airtel broadband keeps disconnecting every few minutes. why?"
+      ],
+      "ranks": {
+        "FAISS only": 1,
+        "BM25 only": 1,
+        "Hybrid RRF": 1,
+        "Hybrid RRF + rerank": 1
+      },
+      "top3": {
+        "FAISS only": [
+          "my airtel broadband keeps disconnecting every few minutes. why?",
+          "my airtel router is overheating. is this normal and what should i do?",
+          "my airtel broadband speed is much slower than what my plan promises. why?"
+        ],
+        "BM25 only": [
+          "my airtel broadband keeps disconnecting every few minutes. why?",
+          "what should i do if recharge is successful but balance is not updated?",
+          "my recharge payment was deducted but the plan was not activated. what do i do?"
+        ],
+        "Hybrid RRF": [
+          "my airtel broadband keeps disconnecting every few minutes. why?",
+          "my airtel router is overheating. is this normal and what should i do?",
+          "what should i do if recharge is successful but balance is not updated?"
+        ],
+        "Hybrid RRF + rerank": [
+          "my airtel broadband keeps disconnecting every few minutes. why?",
+          "how do i reboot or factory reset my airtel xstream router?",
+          "my airtel broadband speed is much slower than what my plan promises. why?"
+        ]
+      }
+    },
+    {
+      "id": "h004",
+      "query": "dth set top box showing no signal",
+      "category": "english",
+      "expected": [
+        "my airtel dth screen shows 'no signal'. how do i fix it?",
+        "all my airtel dth channels disappeared after heavy rain. what should i do?"
+      ],
+      "ranks": {
+        "FAISS only": 1,
+        "BM25 only": 1,
+        "Hybrid RRF": 1,
+        "Hybrid RRF + rerank": 1
+      },
+      "top3": {
+        "FAISS only": [
+          "my airtel dth screen shows 'no signal'. how do i fix it?",
+          "the airtel dth set-top box is on but the screen is black. how do i fix it?",
+          "my airtel dth remote is not responding to the set-top box. what should i check?"
+        ],
+        "BM25 only": [
+          "my airtel dth screen shows 'no signal'. how do i fix it?",
+          "my airtel dth remote is not responding to the set-top box. what should i check?",
+          "the airtel dth set-top box is on but the screen is black. how do i fix it?"
+        ],
+        "Hybrid RRF": [
+          "my airtel dth screen shows 'no signal'. how do i fix it?",
+          "the airtel dth set-top box is on but the screen is black. how do i fix it?",
+          "my airtel dth remote is not responding to the set-top box. what should i check?"
+        ],
+        "Hybrid RRF + rerank": [
+          "my airtel dth screen shows 'no signal'. how do i fix it?",
+          "the airtel dth set-top box is on but the screen is black. how do i fix it?",
+          "my airtel dth remote is not responding to the set-top box. what should i check?"
+        ]
+      }
+    },
+    {
+      "id": "h005",
+      "query": "how much is the cheapest 5g plan",
+      "category": "not-in-faq",
+      "expected": [],
+      "ranks": {},
+      "top3": {
+        "FAISS only": [
+          "what is the monthly cost of airtel black plans?",
+          "what are the current airtel xstream fiber plans and their monthly costs?",
+          "can i downgrade my airtel broadband plan to a cheaper option?"
+        ],
+        "BM25 only": [
+          "how can i activate airtel 5g?",
+          "how do i check how much mobile data i have left on my airtel plan?",
+          "how can i check network coverage in my area?"
+        ],
+        "Hybrid RRF": [
+          "what should i do if mobile internet is slow?",
+          "what is the monthly cost of airtel black plans?",
+          "how can i activate airtel 5g?"
+        ],
+        "Hybrid RRF + rerank": [
+          "how can i activate airtel 5g?",
+          "how can i check network coverage in my area?",
+          "what should i do if mobile internet is slow?"
+        ]
+      }
+    },
+    {
+      "id": "h006",
+      "query": "need my postpaid bill copy for last month",
+      "category": "english",
+      "expected": [
+        "how do i view and download my airtel postpaid bill?"
+      ],
+      "ranks": {
+        "FAISS only": 1,
+        "BM25 only": null,
+        "Hybrid RRF": 5,
+        "Hybrid RRF + rerank": 1
+      },
+      "top3": {
+        "FAISS only": [
+          "how do i view and download my airtel postpaid bill?",
+          "how do i download a broadband invoice for a previous billing month?",
+          "how do i get a gst invoice for my airtel postpaid bill?"
+        ],
+        "BM25 only": [
+          "how do i download a broadband invoice for a previous billing month?",
+          "can i set up auto-pay for my airtel postpaid bill?",
+          "why is my airtel postpaid bill higher than usual this month?"
+        ],
+        "Hybrid RRF": [
+          "how do i download a broadband invoice for a previous billing month?",
+          "how do i receive and view my airtel black combined monthly bill?",
+          "how can i pay my airtel postpaid bill?"
+        ],
+        "Hybrid RRF + rerank": [
+          "how do i view and download my airtel postpaid bill?",
+          "can i set up auto-pay for my airtel postpaid bill?",
+          "will roaming charges appear on my next monthly bill or immediately?"
+        ]
+      }
+    },
+    {
+      "id": "h007",
+      "query": "airtel payments bank account balance not showing",
+      "category": "not-in-faq",
+      "expected": [],
+      "ranks": {},
+      "top3": {
+        "FAISS only": [
+          "what should i do if recharge is successful but balance is not updated?",
+          "how do i view my interest credit history in the airtel payments bank app?",
+          "my airtel payments bank upi id is not working. how do i troubleshoot it?"
+        ],
+        "BM25 only": [
+          "what is the minimum balance required to earn interest in airtel payments bank?",
+          "what is the maximum balance allowed in an airtel payments bank account?",
+          "can i open an airtel payments bank account if i am not an airtel mobile subscriber?"
+        ],
+        "Hybrid RRF": [
+          "my airtel payments bank upi id is not working. how do i troubleshoot it?",
+          "what should i do if recharge is successful but balance is not updated?",
+          "what is the minimum balance required to earn interest in airtel payments bank?"
+        ],
+        "Hybrid RRF + rerank": [
+          "what is the current savings account interest rate offered by airtel payments bank?",
+          "what is the maximum balance allowed in an airtel payments bank account?",
+          "what is the minimum balance required to earn interest in airtel payments bank?"
+        ]
+      }
+    },
+    {
+      "id": "h008",
+      "query": "stop spam calls on my number",
+      "category": "english",
+      "expected": [
+        "i am receiving too many spam calls on my airtel number. how do i block them?",
+        "how can i stop promotional sms and calls?",
+        "how can i activate or deactivate dnd service?"
+      ],
+      "ranks": {
+        "FAISS only": 1,
+        "BM25 only": 1,
+        "Hybrid RRF": 1,
+        "Hybrid RRF + rerank": 1
+      },
+      "top3": {
+        "FAISS only": [
+          "i am receiving too many spam calls on my airtel number. how do i block them?",
+          "how can i stop promotional sms and calls?",
+          "how do i deactivate airtel caller tune?"
+        ],
+        "BM25 only": [
+          "i am receiving too many spam calls on my airtel number. how do i block them?",
+          "how can i stop promotional sms and calls?",
+          "how do i activate a missed call alert on my airtel prepaid number?"
+        ],
+        "Hybrid RRF": [
+          "i am receiving too many spam calls on my airtel number. how do i block them?",
+          "how can i stop promotional sms and calls?",
+          "how do i activate dnd (do not disturb) on my airtel number?"
+        ],
+        "Hybrid RRF + rerank": [
+          "i am receiving too many spam calls on my airtel number. how do i block them?",
+          "how do i activate dnd (do not disturb) on my airtel number?",
+          "how can i stop promotional sms and calls?"
+        ]
+      }
+    },
+    {
+      "id": "h009",
+      "query": "international roaming pack for dubai trip",
+      "category": "english",
+      "expected": [
+        "which airtel international roaming pack is best for a 7-day trip?",
+        "how do i activate international roaming on my airtel prepaid number?",
+        "how do i add an international roaming pack to my postpaid plan?",
+        "how can i activate international roaming?"
+      ],
+      "ranks": {
+        "FAISS only": 1,
+        "BM25 only": 1,
+        "Hybrid RRF": 1,
+        "Hybrid RRF + rerank": 1
+      },
+      "top3": {
+        "FAISS only": [
+          "which airtel international roaming pack is best for a 7-day trip?",
+          "how do i add an international roaming pack to my postpaid plan?",
+          "how much does airtel charge for data usage in the usa, uk, or uae on postpaid?"
+        ],
+        "BM25 only": [
+          "which airtel international roaming pack is best for a 7-day trip?",
+          "how do i activate international roaming on my airtel postpaid number?",
+          "how much does airtel charge for data usage in the usa, uk, or uae on postpaid?"
+        ],
+        "Hybrid RRF": [
+          "which airtel international roaming pack is best for a 7-day trip?",
+          "how do i add an international roaming pack to my postpaid plan?",
+          "how much does airtel charge for data usage in the usa, uk, or uae on postpaid?"
+        ],
+        "Hybrid RRF + rerank": [
+          "which airtel international roaming pack is best for a 7-day trip?",
+          "how do i add an international roaming pack to my postpaid plan?",
+          "how do i activate international roaming on my airtel postpaid number?"
+        ]
+      }
+    },
+    {
+      "id": "h010",
+      "query": "upgrade my broadband speed to 1 gbps",
+      "category": "english",
+      "expected": [
+        "how do i upgrade my airtel broadband to a higher speed plan?"
+      ],
+      "ranks": {
+        "FAISS only": 1,
+        "BM25 only": 1,
+        "Hybrid RRF": 1,
+        "Hybrid RRF + rerank": 1
+      },
+      "top3": {
+        "FAISS only": [
+          "how do i upgrade my airtel broadband to a higher speed plan?",
+          "what speed will i get after exhausting my postpaid data allowance?",
+          "how do i upgrade my airtel black plan to a higher tier?"
+        ],
+        "BM25 only": [
+          "how do i upgrade my airtel broadband to a higher speed plan?",
+          "how do i upgrade my airtel black plan to a higher tier?",
+          "my airtel broadband speed is much slower than what my plan promises. why?"
+        ],
+        "Hybrid RRF": [
+          "how do i upgrade my airtel broadband to a higher speed plan?",
+          "how do i upgrade my airtel black plan to a higher tier?",
+          "my airtel broadband speed is much slower than what my plan promises. why?"
+        ],
+        "Hybrid RRF + rerank": [
+          "how do i upgrade my airtel broadband to a higher speed plan?",
+          "how long does a broadband plan change take to come into effect?",
+          "does airtel throttle broadband speed after i exceed a data limit?"
+        ]
+      }
+    },
+    {
+      "id": "h011",
+      "query": "add another connection to my airtel black plan",
+      "category": "english",
+      "expected": [
+        "how do i add a new airtel mobile number to my existing airtel black plan?",
+        "can i add or remove services from my airtel black bundle after subscribing?"
+      ],
+      "ranks": {
+        "FAISS only": 1,
+        "BM25 only": 1,
+        "Hybrid RRF": 1,
+        "Hybrid RRF + rerank": 1
+      },
+      "top3": {
+        "FAISS only": [
+          "how do i add a new airtel mobile number to my existing airtel black plan?",
+          "how do i transfer my airtel black plan to a new address?",
+          "can i add a non-airtel service into my airtel black bundle?"
+        ],
+        "BM25 only": [
+          "how do i add a new airtel mobile number to my existing airtel black plan?",
+          "can i add a non-airtel service into my airtel black bundle?",
+          "can i transfer my airtel black subscription to another family member's name?"
+        ],
+        "Hybrid RRF": [
+          "how do i add a new airtel mobile number to my existing airtel black plan?",
+          "can i add a non-airtel service into my airtel black bundle?",
+          "can i add or remove services from my airtel black bundle after subscribing?"
+        ],
+        "Hybrid RRF + rerank": [
+          "how do i add a new airtel mobile number to my existing airtel black plan?",
+          "can i add a non-airtel service into my airtel black bundle?",
+          "will my airtel black bill increase if i add more family members?"
+        ]
+      }
+    },
+    {
+      "id": "h012",
+      "query": "recharge tv channel pack expired",
+      "category": "english",
+      "expected": [
+        "my airtel dth subscription expired. how do i renew it?",
+        "how do i recharge my airtel dth account?"
+      ],
+      "ranks": {
+        "FAISS only": 2,
+        "BM25 only": 2,
+        "Hybrid RRF": 1,
+        "Hybrid RRF + rerank": 1
+      },
+      "top3": {
+        "FAISS only": [
+          "my airtel dth recharge was deducted but channels are not visible. what do i do?",
+          "my airtel dth subscription expired. how do i renew it?",
+          "can i temporarily suspend specific channels without cancelling my whole plan?"
+        ],
+        "BM25 only": [
+          "how do i add or remove specific channels from my airtel dth pack?",
+          "my airtel dth subscription expired. how do i renew it?",
+          "how do i check the balance and next recharge date on my airtel dth account?"
+        ],
+        "Hybrid RRF": [
+          "my airtel dth subscription expired. how do i renew it?",
+          "how do i add or remove specific channels from my airtel dth pack?",
+          "my auto-recharge failed even though my bank had sufficient balance. why?"
+        ],
+        "Hybrid RRF + rerank": [
+          "my airtel dth subscription expired. how do i renew it?",
+          "how do i add or remove specific channels from my airtel dth pack?",
+          "can i temporarily suspend specific channels without cancelling my whole plan?"
+        ]
+      }
+    },
+    {
+      "id": "h013",
+      "query": "sim not getting network after replacing phone",
+      "category": "not-in-faq",
+      "expected": [],
+      "ranks": {},
+      "top3": {
+        "FAISS only": [
+          "one of my mobile lines under airtel black has no network. how do i fix it?",
+          "my airtel roaming is not working after i landed abroad. how do i fix it?",
+          "what should i do if my sim is lost?"
+        ],
+        "BM25 only": [
+          "what should i do if calls are dropping frequently?",
+          "my airtel roaming data is not working after i arrived abroad. what do i do?",
+          "what should i do if mobile internet is slow?"
+        ],
+        "Hybrid RRF": [
+          "my airtel roaming data is not working after i arrived abroad. what do i do?",
+          "my airtel roaming is not working after i landed abroad. how do i fix it?",
+          "what should i do if calls are dropping frequently?"
+        ],
+        "Hybrid RRF + rerank": [
+          "what should i do if calls are dropping frequently?",
+          "how do i get a replacement sim for my existing airtel number?",
+          "my airtel roaming data is not working after i arrived abroad. what do i do?"
+        ]
+      }
+    },
+    {
+      "id": "h014",
+      "query": "where can i see my data usage today",
+      "category": "english",
+      "expected": [
+        "how do i check my airtel data usage?",
+        "how do i check how much mobile data i have left on my airtel plan?",
+        "how do i check my remaining data usage in the current postpaid cycle?"
+      ],
+      "ranks": {
+        "FAISS only": 1,
+        "BM25 only": 2,
+        "Hybrid RRF": 1,
+        "Hybrid RRF + rerank": 1
+      },
+      "top3": {
+        "FAISS only": [
+          "how do i check my remaining data usage in the current postpaid cycle?",
+          "how do i check how much mobile data i have left on my airtel plan?",
+          "how do i check my airtel data usage?"
+        ],
+        "BM25 only": [
+          "can i transfer data from my allowance to a family member's sim?",
+          "how do i check my airtel data usage?",
+          "how do i check my remaining data usage in the current postpaid cycle?"
+        ],
+        "Hybrid RRF": [
+          "how do i check my remaining data usage in the current postpaid cycle?",
+          "how do i check my airtel data usage?",
+          "how do i check how much mobile data i have left on my airtel plan?"
+        ],
+        "Hybrid RRF + rerank": [
+          "how do i check my remaining data usage in the current postpaid cycle?",
+          "how do i view usage details for each sim in my family plan?",
+          "how do i check my airtel data usage?"
+        ]
+      }
+    },
+    {
+      "id": "h015",
+      "query": "port my number to airtel from another operator",
+      "category": "english",
+      "expected": [
+        "how do i port my number from another operator to airtel prepaid?",
+        "how can i port my number to airtel?"
+      ],
+      "ranks": {
+        "FAISS only": 1,
+        "BM25 only": 1,
+        "Hybrid RRF": 1,
+        "Hybrid RRF + rerank": 1
+      },
+      "top3": {
+        "FAISS only": [
+          "how can i port my number to airtel?",
+          "how do i port my number from another operator to airtel prepaid?",
+          "how do i link multiple airtel mobile numbers to a single airtel thanks login?"
+        ],
+        "BM25 only": [
+          "how do i port my number from another operator to airtel prepaid?",
+          "how can i port my number to airtel?",
+          "can i port a jio or bsnl postpaid number to airtel prepaid?"
+        ],
+        "Hybrid RRF": [
+          "how can i port my number to airtel?",
+          "how do i port my number from another operator to airtel prepaid?",
+          "can i use my own third-party router with airtel xstream fiber?"
+        ],
+        "Hybrid RRF + rerank": [
+          "how do i port my number from another operator to airtel prepaid?",
+          "how can i port my number to airtel?",
+          "can i port a jio or bsnl postpaid number to airtel prepaid?"
+        ]
+      }
+    },
+    {
+      "id": "h016",
+      "query": "change my broadband plan without paying installation again",
+      "category": "english",
+      "expected": [
+        "how do i upgrade my airtel broadband to a higher speed plan?",
+        "can i downgrade my airtel broadband plan to a cheaper option?",
+        "how long does a broadband plan change take to come into effect?"
+      ],
+      "ranks": {
+        "FAISS only": 1,
+        "BM25 only": 1,
+        "Hybrid RRF": 1,
+        "Hybrid RRF + rerank": 1
+      },
+      "top3": {
+        "FAISS only": [
+          "can i downgrade my airtel broadband plan to a cheaper option?",
+          "how do i upgrade my airtel broadband to a higher speed plan?",
+          "how do i pay my airtel broadband bill online?"
+        ],
+        "BM25 only": [
+          "how do i upgrade my airtel broadband to a higher speed plan?",
+          "can i book a new airtel broadband connection entirely online?",
+          "i booked a new airtel dth connection but no technician has arrived yet. what do i do?"
+        ],
+        "Hybrid RRF": [
+          "how do i upgrade my airtel broadband to a higher speed plan?",
+          "how long does a broadband plan change take to come into effect?",
+          "can i downgrade my airtel broadband plan to a cheaper option?"
+        ],
+        "Hybrid RRF + rerank": [
+          "how long does a broadband plan change take to come into effect?",
+          "how do i upgrade my airtel broadband to a higher speed plan?",
+          "i paid the installation fee but the technician has not visited yet. what do i do?"
+        ]
+      }
+    },
+    {
+      "id": "h017",
+      "query": "airtel thanks app keeps crashing on open",
+      "category": "not-in-faq",
+      "expected": [],
+      "ranks": {},
+      "top3": {
+        "FAISS only": [
+          "my auto-recharge failed even though my bank had sufficient balance. why?",
+          "what is the airtel thanks app?",
+          "how do i raise a complaint on the airtel thanks app?"
+        ],
+        "BM25 only": [
+          "how do i set up a guest wifi network on my airtel router?",
+          "how do i open an airtel payments bank account?",
+          "my airtel broadband keeps disconnecting every few minutes. why?"
+        ],
+        "Hybrid RRF": [
+          "how do i raise a complaint on the airtel thanks app?",
+          "my auto-recharge failed even though my bank had sufficient balance. why?",
+          "how do i set up a guest wifi network on my airtel router?"
+        ],
+        "Hybrid RRF + rerank": [
+          "how do i raise a complaint on the airtel thanks app?",
+          "why do my airtel calls keep dropping in my home area?",
+          "my broadband has been down for several hours. how do i report it?"
+        ]
+      }
+    },
+    {
+      "id": "h018",
+      "query": "does airtel black include netflix",
+      "category": "english",
+      "expected": [
+        "what ott subscriptions are included in airtel black?"
+      ],
+      "ranks": {
+        "FAISS only": 2,
+        "BM25 only": null,
+        "Hybrid RRF": 5,
+        "Hybrid RRF + rerank": 3
+      },
+      "top3": {
+        "FAISS only": [
+          "which services are bundled under airtel black?",
+          "what ott subscriptions are included in airtel black?",
+          "does airtel black offer a single bill for all bundled services?"
+        ],
+        "BM25 only": [
+          "does airtel broadband include any ott subscriptions like netflix or hotstar?",
+          "which airtel postpaid plan includes netflix, amazon prime, or hotstar?",
+          "can i include mobile, broadband, and dth all in one airtel black plan?"
+        ],
+        "Hybrid RRF": [
+          "does airtel broadband include any ott subscriptions like netflix or hotstar?",
+          "does airtel black offer a single bill for all bundled services?",
+          "which airtel postpaid plan includes netflix, amazon prime, or hotstar?"
+        ],
+        "Hybrid RRF + rerank": [
+          "which airtel postpaid plan includes netflix, amazon prime, or hotstar?",
+          "does airtel broadband include any ott subscriptions like netflix or hotstar?",
+          "what ott subscriptions are included in airtel black?"
+        ]
+      }
+    },
+    {
+      "id": "h019",
+      "query": "unable to add money to my payments bank wallet",
+      "category": "english",
+      "expected": [
+        "how do i add money to my airtel payments bank account?",
+        "how do i load money into airtel payments bank from a debit or credit card?"
+      ],
+      "ranks": {
+        "FAISS only": 1,
+        "BM25 only": 1,
+        "Hybrid RRF": 1,
+        "Hybrid RRF + rerank": 1
+      },
+      "top3": {
+        "FAISS only": [
+          "how do i add money to my airtel payments bank account?",
+          "my airtel payments bank upi id is not working. how do i troubleshoot it?",
+          "how do i load money into airtel payments bank from a debit or credit card?"
+        ],
+        "BM25 only": [
+          "how do i add money to my airtel payments bank account?",
+          "is the money in my airtel payments bank account insured under dicgc?",
+          "what is airtel payments bank?"
+        ],
+        "Hybrid RRF": [
+          "how do i add money to my airtel payments bank account?",
+          "my airtel payments bank upi payment failed but money was deducted. what do i do?",
+          "how do i load money into airtel payments bank from a debit or credit card?"
+        ],
+        "Hybrid RRF + rerank": [
+          "how do i add money to my airtel payments bank account?",
+          "how do i load money into airtel payments bank from a debit or credit card?",
+          "is the money in my airtel payments bank account insured under dicgc?"
+        ]
+      }
+    },
+    {
+      "id": "h020",
+      "query": "mera recharge ho gaya par balance nahi aaya",
+      "category": "hinglish",
+      "expected": [
+        "what should i do if recharge is successful but balance is not updated?",
+        "my recharge payment was deducted but the plan was not activated. what do i do?"
+      ],
+      "ranks": {
+        "FAISS only": 4,
+        "BM25 only": 1,
+        "Hybrid RRF": 3,
+        "Hybrid RRF + rerank": 5
+      },
+      "top3": {
+        "FAISS only": [
+          "how can i recharge my airtel prepaid number?",
+          "my auto-recharge failed even though my bank had sufficient balance. why?",
+          "how do i check my airtel balance?"
+        ],
+        "BM25 only": [
+          "what should i do if recharge is successful but balance is not updated?",
+          "my auto-recharge failed even though my bank had sufficient balance. why?",
+          "how do i check my airtel balance?"
+        ],
+        "Hybrid RRF": [
+          "my auto-recharge failed even though my bank had sufficient balance. why?",
+          "how can i recharge my airtel prepaid number?",
+          "what should i do if recharge is successful but balance is not updated?"
+        ],
+        "Hybrid RRF + rerank": [
+          "how can i recharge my airtel prepaid number?",
+          "what are airtel prepaid unlimited plans?",
+          "what is the difference between smart recharge and full talktime plans?"
+        ]
+      }
+    },
+    {
+      "id": "h021",
+      "query": "bhai net bahut slow chal raha hai kya hua",
+      "category": "hinglish",
+      "expected": [
+        "what should i do if mobile internet is slow?",
+        "my airtel internet is slow even though i have data balance remaining. why?"
+      ],
+      "ranks": {
+        "FAISS only": 1,
+        "BM25 only": 1,
+        "Hybrid RRF": 1,
+        "Hybrid RRF + rerank": 2
+      },
+      "top3": {
+        "FAISS only": [
+          "what should i do if mobile internet is slow?",
+          "my airtel internet is slow even though i have data balance remaining. why?",
+          "my postpaid internet is slow even though i have not exceeded my data limit. why?"
+        ],
+        "BM25 only": [
+          "what should i do if mobile internet is slow?",
+          "does airtel postpaid support payment via upi or net banking?",
+          "my postpaid internet is slow even though i have not exceeded my data limit. why?"
+        ],
+        "Hybrid RRF": [
+          "what should i do if mobile internet is slow?",
+          "my postpaid internet is slow even though i have not exceeded my data limit. why?",
+          "restarting the router does not fix my slow internet. what is the next step?"
+        ],
+        "Hybrid RRF + rerank": [
+          "my postpaid internet is slow even though i have not exceeded my data limit. why?",
+          "my airtel internet is slow even though i have data balance remaining. why?",
+          "my internet is slow only during evenings. is this a network congestion issue?"
+        ]
+      }
+    },
+    {
+      "id": "h022",
+      "query": "postpaid ka bill zyada aa gaya is baar",
+      "category": "hinglish",
+      "expected": [
+        "why is my airtel postpaid bill higher than usual this month?"
+      ],
+      "ranks": {
+        "FAISS only": null,
+        "BM25 only": 4,
+        "Hybrid RRF": null,
+        "Hybrid RRF + rerank": 4
+      },
+      "top3": {
+        "FAISS only": [
+          "what documents are needed to take over an existing airtel postpaid account?",
+          "does airtel postpaid support payment via upi or net banking?",
+          "can i use airtel payments bank upi for payments on swiggy, zomato, or amazon?"
+        ],
+        "BM25 only": [
+          "how can i pay my airtel postpaid bill?",
+          "how do i pay my airtel postpaid bill online?",
+          "can i get a single bill for all family sims on my airtel postpaid account?"
+        ],
+        "Hybrid RRF": [
+          "what happens to a family member's sim if the primary account holder's bill is unpaid?",
+          "how can i pay my airtel postpaid bill?",
+          "what documents are needed to take over an existing airtel postpaid account?"
+        ],
+        "Hybrid RRF + rerank": [
+          "what documents are needed to take over an existing airtel postpaid account?",
+          "can i get a single bill for all family sims on my airtel postpaid account?",
+          "how do i view and download my airtel postpaid bill?"
+        ]
+      }
+    },
+    {
+      "id": "h023",
+      "query": "wifi ka router band ho gaya hai light nahi jal rahi",
+      "category": "hinglish",
+      "expected": [
+        "my airtel router power light is red or orange. what does that mean?",
+        "what should i do if broadband is not working?"
+      ],
+      "ranks": {
+        "FAISS only": null,
+        "BM25 only": 1,
+        "Hybrid RRF": null,
+        "Hybrid RRF + rerank": 2
+      },
+      "top3": {
+        "FAISS only": [
+          "does airtel provide a router with the broadband connection or do i buy my own?",
+          "how do i connect a device using a wired ethernet cable to my airtel router?",
+          "restarting the router does not fix my slow internet. what is the next step?"
+        ],
+        "BM25 only": [
+          "my airtel router power light is red or orange. what does that mean?",
+          "my wifi speed is slow but wired ethernet speed is fine. what should i check?",
+          "how do i change the wifi name and password on my airtel router?"
+        ],
+        "Hybrid RRF": [
+          "how do i set up a guest wifi network on my airtel router?",
+          "can i use my own third-party router with airtel xstream fiber?",
+          "how do i connect a device using a wired ethernet cable to my airtel router?"
+        ],
+        "Hybrid RRF + rerank": [
+          "my wifi speed is slow but wired ethernet speed is fine. what should i check?",
+          "my airtel router power light is red or orange. what does that mean?",
+          "how do i connect a device using a wired ethernet cable to my airtel router?"
+        ]
+      }
+    },
+    {
+      "id": "h024",
+      "query": "dth pe sab channels aana band ho gaye",
+      "category": "hinglish",
+      "expected": [
+        "my airtel dth screen shows 'no signal'. how do i fix it?",
+        "all my airtel dth channels disappeared after heavy rain. what should i do?",
+        "my airtel dth recharge was deducted but channels are not visible. what do i do?",
+        "my airtel dth subscription expired. how do i renew it?"
+      ],
+      "ranks": {
+        "FAISS only": null,
+        "BM25 only": null,
+        "Hybrid RRF": null,
+        "Hybrid RRF + rerank": null
+      },
+      "top3": {
+        "FAISS only": [
+          "how do i get regional language channels added to my airtel dth?",
+          "how do i view the full list of channels available in my current airtel dth pack?",
+          "what is the trai rule about channel selection for dth and how does it affect me?"
+        ],
+        "BM25 only": [
+          "my airtel dth shows signal on some channels but not all. why?",
+          "can i add premium channels like hbo or sony liv to my airtel dth pack?",
+          "can i temporarily suspend specific channels without cancelling my whole plan?"
+        ],
+        "Hybrid RRF": [
+          "my airtel dth shows signal on some channels but not all. why?",
+          "how do i view the full list of channels available in my current airtel dth pack?",
+          "can i add premium channels like hbo or sony liv to my airtel dth pack?"
+        ],
+        "Hybrid RRF + rerank": [
+          "how do i get regional language channels added to my airtel dth?",
+          "does airtel dth offer sports-only or news-only channel packs?",
+          "can i add premium channels like hbo or sony liv to my airtel dth pack?"
+        ]
+      }
+    },
+    {
+      "id": "h025",
+      "query": "mujhe apna number airtel mein port karwana hai",
+      "category": "hinglish",
+      "expected": [
+        "how do i port my number from another operator to airtel prepaid?",
+        "how can i port my number to airtel?"
+      ],
+      "ranks": {
+        "FAISS only": 1,
+        "BM25 only": 1,
+        "Hybrid RRF": 1,
+        "Hybrid RRF + rerank": 1
+      },
+      "top3": {
+        "FAISS only": [
+          "how can i port my number to airtel?",
+          "how do i port my number from another operator to airtel prepaid?",
+          "what sms do i send to generate my mnp porting code?"
+        ],
+        "BM25 only": [
+          "how can i port my number to airtel?",
+          "how do i port my number from another operator to airtel prepaid?",
+          "can i port a jio or bsnl postpaid number to airtel prepaid?"
+        ],
+        "Hybrid RRF": [
+          "how can i port my number to airtel?",
+          "how do i port my number from another operator to airtel prepaid?",
+          "what sms do i send to generate my mnp porting code?"
+        ],
+        "Hybrid RRF + rerank": [
+          "how can i port my number to airtel?",
+          "what is airtel?",
+          "how do i port my number from another operator to airtel prepaid?"
+        ]
+      }
+    },
+    {
+      "id": "h026",
+      "query": "mera sim block ho gaya hai kaise chalu karu",
+      "category": "not-in-faq",
+      "expected": [],
+      "ranks": {},
+      "top3": {
+        "FAISS only": [
+          "my airtel sim is lost or stolen. how do i block it immediately?",
+          "my porting request to airtel was rejected. what are the common reasons?",
+          "how do i deactivate international roaming when i return to india?"
+        ],
+        "BM25 only": [
+          "my airtel sim is lost or stolen. how do i block it immediately?",
+          "what should i do if my sim is lost?",
+          "i lost my phone linked to airtel payments bank. how do i secure my account?"
+        ],
+        "Hybrid RRF": [
+          "my airtel sim is lost or stolen. how do i block it immediately?",
+          "my porting request to airtel was rejected. what are the common reasons?",
+          "what should i do if my sim is lost?"
+        ],
+        "Hybrid RRF + rerank": [
+          "my airtel sim is lost or stolen. how do i block it immediately?",
+          "what should i do if my sim is lost?",
+          "my porting request to airtel was rejected. what are the common reasons?"
+        ]
+      }
+    },
+    {
+      "id": "h027",
+      "query": "payments bank se paise kat gaye par transfer nahi hua",
+      "category": "hinglish",
+      "expected": [
+        "my airtel payments bank upi payment failed but money was deducted. what do i do?",
+        "how do i transfer money from my airtel payments bank account to another bank account?"
+      ],
+      "ranks": {
+        "FAISS only": 1,
+        "BM25 only": 1,
+        "Hybrid RRF": 1,
+        "Hybrid RRF + rerank": 5
+      },
+      "top3": {
+        "FAISS only": [
+          "how do i transfer money from my airtel payments bank account to another bank account?",
+          "how do i scan a qr code and pay using airtel payments bank?",
+          "how do i set up upi on the airtel thanks app using airtel payments bank?"
+        ],
+        "BM25 only": [
+          "how do i transfer money from my airtel payments bank account to another bank account?",
+          "what is airtel payments bank?",
+          "how long does a fund transfer from airtel payments bank to another bank take?"
+        ],
+        "Hybrid RRF": [
+          "how do i transfer money from my airtel payments bank account to another bank account?",
+          "how do i set up or collect a payment request using airtel payments bank upi?",
+          "how do i scan a qr code and pay using airtel payments bank?"
+        ],
+        "Hybrid RRF + rerank": [
+          "what is airtel payments bank?",
+          "what are the charges for transferring money out of airtel payments bank?",
+          "how long does a fund transfer from airtel payments bank to another bank take?"
+        ]
+      }
+    },
+    {
+      "id": "h028",
+      "query": "meri validity kab khatam hogi",
+      "category": "hinglish",
+      "expected": [
+        "how do i check airtel validity?",
+        "how do i check the balance and validity on my airtel prepaid number?"
+      ],
+      "ranks": {
+        "FAISS only": 2,
+        "BM25 only": 1,
+        "Hybrid RRF": 1,
+        "Hybrid RRF + rerank": 2
+      },
+      "top3": {
+        "FAISS only": [
+          "how do i check the kyc status of my airtel payments bank account?",
+          "how do i check airtel validity?",
+          "my airtel payments bank account is frozen due to pending kyc. how do i unfreeze it?"
+        ],
+        "BM25 only": [
+          "how do i check airtel validity?",
+          "will my balance and plan validity be preserved on a replacement sim?",
+          "how do i check the balance and validity on my airtel prepaid number?"
+        ],
+        "Hybrid RRF": [
+          "how do i check airtel validity?",
+          "how do i check the balance and validity on my airtel prepaid number?",
+          "how do i check the kyc status of my airtel payments bank account?"
+        ],
+        "Hybrid RRF + rerank": [
+          "is there an annual airtel prepaid plan valid for a full year?",
+          "how do i check airtel validity?",
+          "what is the minimum recharge to keep my airtel number active?"
+        ]
+      }
+    },
+    {
+      "id": "h029",
+      "query": "airtel black ka plan kitne ka padega",
+      "category": "hinglish",
+      "expected": [
+        "what is the monthly cost of airtel black plans?"
+      ],
+      "ranks": {
+        "FAISS only": null,
+        "BM25 only": null,
+        "Hybrid RRF": null,
+        "Hybrid RRF + rerank": null
+      },
+      "top3": {
+        "FAISS only": [
+          "what is airtel black and how is it different from regular airtel plans?",
+          "is there a contract period or lock-in for airtel black subscribers?",
+          "one of my mobile lines under airtel black has no network. how do i fix it?"
+        ],
+        "BM25 only": [
+          "which services are bundled under airtel black?",
+          "how many family members can be included under one airtel black plan?",
+          "is there a contract period or lock-in for airtel black subscribers?"
+        ],
+        "Hybrid RRF": [
+          "is there a contract period or lock-in for airtel black subscribers?",
+          "which services are bundled under airtel black?",
+          "what is airtel black and how is it different from regular airtel plans?"
+        ],
+        "Hybrid RRF + rerank": [
+          "what is airtel black and how is it different from regular airtel plans?",
+          "which services are bundled under airtel black?",
+          "what ott subscriptions are included in airtel black?"
+        ]
+      }
+    },
+    {
+      "id": "h030",
+      "query": "roaming on karna hai bahar jaa raha hu",
+      "category": "hinglish",
+      "expected": [
+        "how can i activate international roaming?",
+        "how do i activate international roaming on my airtel prepaid number?",
+        "how do i activate international roaming on my airtel postpaid number?"
+      ],
+      "ranks": {
+        "FAISS only": 2,
+        "BM25 only": 1,
+        "Hybrid RRF": 1,
+        "Hybrid RRF + rerank": 1
+      },
+      "top3": {
+        "FAISS only": [
+          "how do i deactivate international roaming when i return to india?",
+          "how do i activate international roaming on my airtel prepaid number?",
+          "how do i activate international roaming on my airtel postpaid number?"
+        ],
+        "BM25 only": [
+          "how do i activate international roaming on my airtel postpaid number?",
+          "how can i activate international roaming?",
+          "how much does airtel charge for data usage in the usa, uk, or uae on postpaid?"
+        ],
+        "Hybrid RRF": [
+          "how do i activate international roaming on my airtel postpaid number?",
+          "how can i activate international roaming?",
+          "how do i deactivate international roaming when i return to india?"
+        ],
+        "Hybrid RRF + rerank": [
+          "how do i activate international roaming on my airtel postpaid number?",
+          "how do i activate international roaming on my airtel prepaid number?",
+          "which airtel international roaming pack is best for a 7-day trip?"
+        ]
+      }
+    },
+    {
+      "id": "h031",
+      "query": "ye roz roz spam call aa rahe hai band karwao",
+      "category": "hinglish",
+      "expected": [
+        "i am receiving too many spam calls on my airtel number. how do i block them?",
+        "how can i stop promotional sms and calls?"
+      ],
+      "ranks": {
+        "FAISS only": 1,
+        "BM25 only": 1,
+        "Hybrid RRF": 1,
+        "Hybrid RRF + rerank": 1
+      },
+      "top3": {
+        "FAISS only": [
+          "i am receiving too many spam calls on my airtel number. how do i block them?",
+          "my porting request to airtel was rejected. what are the common reasons?",
+          "how do i get regional language channels added to my airtel dth?"
+        ],
+        "BM25 only": [
+          "i am receiving too many spam calls on my airtel number. how do i block them?",
+          "my wifi speed is slow but wired ethernet speed is fine. what should i check?",
+          "how can i activate missed call alerts?"
+        ],
+        "Hybrid RRF": [
+          "i am receiving too many spam calls on my airtel number. how do i block them?",
+          "my porting request to airtel was rejected. what are the common reasons?",
+          "my wifi speed is slow but wired ethernet speed is fine. what should i check?"
+        ],
+        "Hybrid RRF + rerank": [
+          "i am receiving too many spam calls on my airtel number. how do i block them?",
+          "are calls truly unlimited on airtel postpaid or is there a fair usage limit?",
+          "how do i raise a formal complaint about my airtel dth service?"
+        ]
+      }
+    },
+    {
+      "id": "h032",
+      "query": "broadband ka technician kab aayega abhi tak nahi aaya",
+      "category": "hinglish",
+      "expected": [
+        "i paid the installation fee but the technician has not visited yet. what do i do?",
+        "how do i track the status of my new airtel broadband connection request?"
+      ],
+      "ranks": {
+        "FAISS only": 4,
+        "BM25 only": 3,
+        "Hybrid RRF": 1,
+        "Hybrid RRF + rerank": 3
+      },
+      "top3": {
+        "FAISS only": [
+          "what documents are required to apply for a new airtel broadband connection?",
+          "what should i do if broadband is not working?",
+          "how do i report an airtel dth signal problem and request a technician visit?"
+        ],
+        "BM25 only": [
+          "how long does it take to get an airtel broadband connection installed?",
+          "can i get a home visit for any airtel black service issue?",
+          "i paid the installation fee but the technician has not visited yet. what do i do?"
+        ],
+        "Hybrid RRF": [
+          "i paid the installation fee but the technician has not visited yet. what do i do?",
+          "my broadband under airtel black is not working. who do i contact?",
+          "can i choose a preferred date and time slot for the technician's visit?"
+        ],
+        "Hybrid RRF + rerank": [
+          "can i choose a preferred date and time slot for the technician's visit?",
+          "how long does it take to get an airtel broadband connection installed?",
+          "i paid the installation fee but the technician has not visited yet. what do i do?"
+        ]
+      }
+    },
+    {
+      "id": "h033",
+      "query": "dth recharge online karna hai kaise hoga",
+      "category": "hinglish",
+      "expected": [
+        "how do i recharge my airtel dth account?",
+        "can i pay for airtel dth via upi or credit card?"
+      ],
+      "ranks": {
+        "FAISS only": 1,
+        "BM25 only": 1,
+        "Hybrid RRF": 1,
+        "Hybrid RRF + rerank": 1
+      },
+      "top3": {
+        "FAISS only": [
+          "how do i recharge my airtel dth account?",
+          "can i recharge my airtel dth from outside india?",
+          "how do i check the balance and next recharge date on my airtel dth account?"
+        ],
+        "BM25 only": [
+          "how do i recharge my airtel dth account?",
+          "my airtel dth subscription expired. how do i renew it?",
+          "can i book a new airtel dth connection online?"
+        ],
+        "Hybrid RRF": [
+          "how do i recharge my airtel dth account?",
+          "can i recharge my airtel dth from outside india?",
+          "my airtel dth subscription expired. how do i renew it?"
+        ],
+        "Hybrid RRF + rerank": [
+          "how do i recharge my airtel dth account?",
+          "can i recharge my airtel dth from outside india?",
+          "my airtel dth subscription expired. how do i renew it?"
+        ]
+      }
+    },
+    {
+      "id": "h034",
+      "query": "mere number pe 5g nahi aa raha hai",
+      "category": "hinglish",
+      "expected": [
+        "how can i activate airtel 5g?"
+      ],
+      "ranks": {
+        "FAISS only": 1,
+        "BM25 only": 1,
+        "Hybrid RRF": 1,
+        "Hybrid RRF + rerank": 1
+      },
+      "top3": {
+        "FAISS only": [
+          "how can i activate airtel 5g?",
+          "what should i do if mobile internet is slow?",
+          "is airtel dth hd or 4k available in my city?"
+        ],
+        "BM25 only": [
+          "how can i activate airtel 5g?",
+          "how can i check network coverage in my area?",
+          "how do i report network issues?"
+        ],
+        "Hybrid RRF": [
+          "how can i activate airtel 5g?",
+          "what should i do if mobile internet is slow?",
+          "how do i port my number from another operator to airtel prepaid?"
+        ],
+        "Hybrid RRF + rerank": [
+          "how can i activate airtel 5g?",
+          "what should i do if mobile internet is slow?",
+          "how do i report network issues?"
+        ]
+      }
+    },
+    {
+      "id": "h035",
+      "query": "postpaid se prepaid mein convert karna hai",
+      "category": "hinglish",
+      "expected": [
+        "how do i convert my airtel postpaid number to prepaid?"
+      ],
+      "ranks": {
+        "FAISS only": 2,
+        "BM25 only": 1,
+        "Hybrid RRF": 1,
+        "Hybrid RRF + rerank": 1
+      },
+      "top3": {
+        "FAISS only": [
+          "how can i upgrade from prepaid to postpaid?",
+          "how do i convert my airtel postpaid number to prepaid?",
+          "can i add a prepaid airtel number to my postpaid family group?"
+        ],
+        "BM25 only": [
+          "how do i convert my airtel postpaid number to prepaid?",
+          "can i convert my existing airtel postpaid and broadband into airtel black?",
+          "can i add a prepaid airtel number to my postpaid family group?"
+        ],
+        "Hybrid RRF": [
+          "how do i convert my airtel postpaid number to prepaid?",
+          "how can i upgrade from prepaid to postpaid?",
+          "can i add a prepaid airtel number to my postpaid family group?"
+        ],
+        "Hybrid RRF + rerank": [
+          "how do i convert my airtel postpaid number to prepaid?",
+          "can i add a prepaid airtel number to my postpaid family group?",
+          "how can i upgrade from prepaid to postpaid?"
+        ]
+      }
+    },
+    {
+      "id": "h036",
+      "query": "unlimited calling wala sasta plan batao",
+      "category": "hinglish",
+      "expected": [
+        "what are airtel prepaid unlimited plans?"
+      ],
+      "ranks": {
+        "FAISS only": null,
+        "BM25 only": 3,
+        "Hybrid RRF": 4,
+        "Hybrid RRF + rerank": 2
+      },
+      "top3": {
+        "FAISS only": [
+          "are calls truly unlimited on airtel postpaid or is there a fair usage limit?",
+          "is there an annual airtel prepaid plan valid for a full year?",
+          "what is the airtel infinity postpaid plan and what does it include?"
+        ],
+        "BM25 only": [
+          "are calls truly unlimited on airtel postpaid or is there a fair usage limit?",
+          "what is the airtel infinity postpaid plan and what does it include?",
+          "what are airtel prepaid unlimited plans?"
+        ],
+        "Hybrid RRF": [
+          "are calls truly unlimited on airtel postpaid or is there a fair usage limit?",
+          "what is the airtel infinity postpaid plan and what does it include?",
+          "is there an annual airtel prepaid plan valid for a full year?"
+        ],
+        "Hybrid RRF + rerank": [
+          "are calls truly unlimited on airtel postpaid or is there a fair usage limit?",
+          "what are airtel prepaid unlimited plans?",
+          "what is the airtel infinity postpaid plan and what does it include?"
+        ]
+      }
+    },
+    {
+      "id": "h037",
+      "query": "wifi password change karna hai kaise karun",
+      "category": "hinglish",
+      "expected": [
+        "how do i change the wifi name and password on my airtel router?",
+        "how do i reset airtel wi-fi router password?"
+      ],
+      "ranks": {
+        "FAISS only": 1,
+        "BM25 only": 1,
+        "Hybrid RRF": 1,
+        "Hybrid RRF + rerank": 1
+      },
+      "top3": {
+        "FAISS only": [
+          "how do i reset airtel wi-fi router password?",
+          "how do i change the wifi name and password on my airtel router?",
+          "what is the default username and password for my airtel router?"
+        ],
+        "BM25 only": [
+          "how do i change the wifi name and password on my airtel router?",
+          "how do i reset airtel wi-fi router password?",
+          "what is the default username and password for my airtel router?"
+        ],
+        "Hybrid RRF": [
+          "how do i reset airtel wi-fi router password?",
+          "how do i change the wifi name and password on my airtel router?",
+          "what is the default username and password for my airtel router?"
+        ],
+        "Hybrid RRF + rerank": [
+          "how do i change the wifi name and password on my airtel router?",
+          "how do i reset airtel wi-fi router password?",
+          "what is the default username and password for my airtel router?"
+        ]
+      }
+    },
+    {
+      "id": "h038",
+      "query": "main ghar shift kar raha hu broadband bhi transfer karwana hai",
+      "category": "hinglish",
+      "expected": [
+        "can i shift my airtel broadband connection to a new address in the same city?",
+        "how do i apply for a broadband relocation and how long does it take?"
+      ],
+      "ranks": {
+        "FAISS only": 2,
+        "BM25 only": 2,
+        "Hybrid RRF": 1,
+        "Hybrid RRF + rerank": 2
+      },
+      "top3": {
+        "FAISS only": [
+          "how do i transfer my airtel black plan to a new address?",
+          "can i shift my airtel broadband connection to a new address in the same city?",
+          "how do i upgrade my airtel broadband to a higher speed plan?"
+        ],
+        "BM25 only": [
+          "can i transfer my airtel broadband connection to another person's name?",
+          "can i shift my airtel broadband connection to a new address in the same city?",
+          "is there a charge for relocating my airtel xstream fiber connection?"
+        ],
+        "Hybrid RRF": [
+          "can i shift my airtel broadband connection to a new address in the same city?",
+          "how do i transfer my airtel black plan to a new address?",
+          "how do i transfer money from my airtel payments bank account to another bank account?"
+        ],
+        "Hybrid RRF + rerank": [
+          "can i transfer my airtel broadband connection to another person's name?",
+          "can i shift my airtel broadband connection to a new address in the same city?",
+          "is there a charge for relocating my airtel xstream fiber connection?"
+        ]
+      }
+    },
+    {
+      "id": "h039",
+      "query": "customer care se baat karni hai number kya hai",
+      "category": "hinglish",
+      "expected": [
+        "how can i contact airtel customer care?",
+        "what is airtel's customer care number for prepaid queries?"
+      ],
+      "ranks": {
+        "FAISS only": 2,
+        "BM25 only": 2,
+        "Hybrid RRF": 1,
+        "Hybrid RRF + rerank": 2
+      },
+      "top3": {
+        "FAISS only": [
+          "what is the customer care number for airtel dth support?",
+          "what is airtel's customer care number for prepaid queries?",
+          "how can i contact airtel customer care?"
+        ],
+        "BM25 only": [
+          "how can i track my airtel complaint status?",
+          "how can i contact airtel customer care?",
+          "what should i do if my sim is lost?"
+        ],
+        "Hybrid RRF": [
+          "how can i contact airtel customer care?",
+          "what is airtel's customer care number for prepaid queries?",
+          "what is the customer care number for airtel dth support?"
+        ],
+        "Hybrid RRF + rerank": [
+          "what is the customer care number for airtel dth support?",
+          "how can i contact airtel customer care?",
+          "what is airtel's customer care number for prepaid queries?"
+        ]
+      }
+    },
+    {
+      "id": "h040",
+      "query": "mera data pack ek din mein khatam ho gaya",
+      "category": "hinglish",
+      "expected": [
+        "how do i buy a data add-on before my plan renews?",
+        "what speed will i get after my daily high-speed data is exhausted?"
+      ],
+      "ranks": {
+        "FAISS only": 4,
+        "BM25 only": 3,
+        "Hybrid RRF": 1,
+        "Hybrid RRF + rerank": 1
+      },
+      "top3": {
+        "FAISS only": [
+          "what documents are required to apply for a new airtel broadband connection?",
+          "what documents are needed to take over an existing airtel postpaid account?",
+          "is airtel dth hd or 4k available in my city?"
+        ],
+        "BM25 only": [
+          "how much does airtel charge for data usage in the usa, uk, or uae on postpaid?",
+          "which airtel international roaming pack is best for a 7-day trip?",
+          "how do i buy a data add-on before my plan renews?"
+        ],
+        "Hybrid RRF": [
+          "how do i buy a data add-on before my plan renews?",
+          "what documents are required to apply for a new airtel broadband connection?",
+          "how much does airtel charge for data usage in the usa, uk, or uae on postpaid?"
+        ],
+        "Hybrid RRF + rerank": [
+          "how do i buy a data add-on before my plan renews?",
+          "which airtel international roaming pack is best for a 7-day trip?",
+          "how do i activate international roaming on my airtel prepaid number?"
+        ]
+      }
+    },
+    {
+      "id": "h041",
+      "query": "payments bank ka account band karna hai",
+      "category": "hinglish",
+      "expected": [
+        "how do i close my airtel payments bank account permanently?"
+      ],
+      "ranks": {
+        "FAISS only": null,
+        "BM25 only": null,
+        "Hybrid RRF": null,
+        "Hybrid RRF + rerank": null
+      },
+      "top3": {
+        "FAISS only": [
+          "does airtel payments bank provide a passbook or account statement?",
+          "how do i open an airtel payments bank account?",
+          "can i open an airtel payments bank account if i am not an airtel mobile subscriber?"
+        ],
+        "BM25 only": [
+          "what is airtel payments bank?",
+          "what is the maximum balance allowed in an airtel payments bank account?",
+          "how do i open an airtel payments bank account?"
+        ],
+        "Hybrid RRF": [
+          "how do i open an airtel payments bank account?",
+          "can i open an airtel payments bank account if i am not an airtel mobile subscriber?",
+          "does airtel payments bank provide a passbook or account statement?"
+        ],
+        "Hybrid RRF + rerank": [
+          "is airtel payments bank a rbi-licensed bank?",
+          "can i open an airtel payments bank account if i am not an airtel mobile subscriber?",
+          "how do i open an airtel payments bank account?"
+        ]
+      }
+    },
+    {
+      "id": "h042",
+      "query": "set top box ka remote kharab ho gaya hai",
+      "category": "hinglish",
+      "expected": [
+        "my airtel dth remote is not responding to the set-top box. what should i check?"
+      ],
+      "ranks": {
+        "FAISS only": null,
+        "BM25 only": 1,
+        "Hybrid RRF": 1,
+        "Hybrid RRF + rerank": 2
+      },
+      "top3": {
+        "FAISS only": [
+          "how do i get regional language channels added to my airtel dth?",
+          "my airtel dth set-top box is damaged or not working. how do i get it replaced?",
+          "is airtel dth hd or 4k available in my city?"
+        ],
+        "BM25 only": [
+          "my airtel dth remote is not responding to the set-top box. what should i check?",
+          "the airtel dth set-top box is on but the screen is black. how do i fix it?",
+          "does airtel dth provide the dish antenna and set-top box, or do i buy them separately?"
+        ],
+        "Hybrid RRF": [
+          "my airtel dth remote is not responding to the set-top box. what should i check?",
+          "the airtel dth set-top box is on but the screen is black. how do i fix it?",
+          "my airtel dth set-top box is damaged or not working. how do i get it replaced?"
+        ],
+        "Hybrid RRF + rerank": [
+          "the airtel dth set-top box is on but the screen is black. how do i fix it?",
+          "my airtel dth remote is not responding to the set-top box. what should i check?",
+          "does airtel dth provide the dish antenna and set-top box, or do i buy them separately?"
+        ]
+      }
+    },
+    {
+      "id": "h043",
+      "query": "black mein sab bill ek saath aayega kya",
+      "category": "hinglish",
+      "expected": [
+        "does airtel black offer a single bill for all bundled services?",
+        "how do i receive and view my airtel black combined monthly bill?"
+      ],
+      "ranks": {
+        "FAISS only": null,
+        "BM25 only": 1,
+        "Hybrid RRF": 2,
+        "Hybrid RRF + rerank": 3
+      },
+      "top3": {
+        "FAISS only": [
+          "what are the eligibility criteria to subscribe to airtel black?",
+          "my airtel payments bank upi id is not working. how do i troubleshoot it?",
+          "what is airtel black?"
+        ],
+        "BM25 only": [
+          "does airtel black offer a single bill for all bundled services?",
+          "what is airtel black?",
+          "how are charges split between mobile, broadband, and dth on my airtel black bill?"
+        ],
+        "Hybrid RRF": [
+          "what is airtel black?",
+          "does airtel black offer a single bill for all bundled services?",
+          "how do i pay my airtel black bill online?"
+        ],
+        "Hybrid RRF + rerank": [
+          "how are charges split between mobile, broadband, and dth on my airtel black bill?",
+          "why is my airtel black bill different from the plan amount i signed up for?",
+          "does airtel black offer a single bill for all bundled services?"
+        ]
+      }
+    },
+    {
+      "id": "h044",
+      "query": "recharg nt done but money dedcuted",
+      "category": "typo",
+      "expected": [
+        "my recharge payment was deducted but the plan was not activated. what do i do?",
+        "what should i do if recharge is successful but balance is not updated?"
+      ],
+      "ranks": {
+        "FAISS only": 1,
+        "BM25 only": 4,
+        "Hybrid RRF": 1,
+        "Hybrid RRF + rerank": 1
+      },
+      "top3": {
+        "FAISS only": [
+          "my recharge payment was deducted but the plan was not activated. what do i do?",
+          "i recharged the wrong number by mistake. can i get a refund?",
+          "my auto-recharge failed even though my bank had sufficient balance. why?"
+        ],
+        "BM25 only": [
+          "my airtel payments bank upi payment failed but money was deducted. what do i do?",
+          "how long does a refund take for a failed airtel recharge?",
+          "can i share my postpaid data with family members on the same account?"
+        ],
+        "Hybrid RRF": [
+          "my recharge payment was deducted but the plan was not activated. what do i do?",
+          "how long does a refund take for a failed airtel recharge?",
+          "my airtel payments bank upi payment failed but money was deducted. what do i do?"
+        ],
+        "Hybrid RRF + rerank": [
+          "my recharge payment was deducted but the plan was not activated. what do i do?",
+          "how long does a refund take for a failed airtel recharge?",
+          "my airtel dth recharge was deducted but channels are not visible. what do i do?"
+        ]
+      }
+    },
+    {
+      "id": "h045",
+      "query": "wifi nt wrking since morning plz fix",
+      "category": "typo",
+      "expected": [
+        "what should i do if broadband is not working?",
+        "my broadband has been down for several hours. how do i report it?"
+      ],
+      "ranks": {
+        "FAISS only": 3,
+        "BM25 only": null,
+        "Hybrid RRF": 4,
+        "Hybrid RRF + rerank": 5
+      },
+      "top3": {
+        "FAISS only": [
+          "restarting the router does not fix my slow internet. what is the next step?",
+          "my airtel router is overheating. is this normal and what should i do?",
+          "my broadband has been down for several hours. how do i report it?"
+        ],
+        "BM25 only": [
+          "my wifi speed is slow but wired ethernet speed is fine. what should i check?",
+          "restarting the router does not fix my slow internet. what is the next step?",
+          "which prepaid plan includes free amazon prime or disney+ hotstar?"
+        ],
+        "Hybrid RRF": [
+          "restarting the router does not fix my slow internet. what is the next step?",
+          "my wifi speed is slow but wired ethernet speed is fine. what should i check?",
+          "my airtel router is overheating. is this normal and what should i do?"
+        ],
+        "Hybrid RRF + rerank": [
+          "restarting the router does not fix my slow internet. what is the next step?",
+          "my wifi speed is slow but wired ethernet speed is fine. what should i check?",
+          "my internet is slow only during evenings. is this a network congestion issue?"
+        ]
+      }
+    },
+    {
+      "id": "h046",
+      "query": "my postpiad bil is wrong",
+      "category": "typo",
+      "expected": [
+        "how do i dispute an incorrect charge on my airtel postpaid bill?",
+        "why is my airtel postpaid bill higher than usual this month?"
+      ],
+      "ranks": {
+        "FAISS only": 2,
+        "BM25 only": null,
+        "Hybrid RRF": 4,
+        "Hybrid RRF + rerank": 2
+      },
+      "top3": {
+        "FAISS only": [
+          "who is airtel's appellate authority and how do i escalate a postpaid complaint?",
+          "how do i dispute an incorrect charge on my airtel postpaid bill?",
+          "how can i upgrade from prepaid to postpaid?"
+        ],
+        "BM25 only": [
+          "i recharged the wrong number by mistake. can i get a refund?",
+          "i sent money to the wrong upi id through airtel payments bank. how do i reverse it?",
+          "my dth signal is lost under my airtel black plan. how do i get support?"
+        ],
+        "Hybrid RRF": [
+          "i sent money to the wrong upi id through airtel payments bank. how do i reverse it?",
+          "who is airtel's appellate authority and how do i escalate a postpaid complaint?",
+          "i recharged the wrong number by mistake. can i get a refund?"
+        ],
+        "Hybrid RRF + rerank": [
+          "my postpaid internet is slow even though i have not exceeded my data limit. why?",
+          "how do i dispute an incorrect charge on my airtel postpaid bill?",
+          "i recharged the wrong number by mistake. can i get a refund?"
+        ]
+      }
+    },
+    {
+      "id": "h047",
+      "query": "dth chanel list updte kro",
+      "category": "typo",
+      "expected": [
+        "how do i view the full list of channels available in my current airtel dth pack?"
+      ],
+      "ranks": {
+        "FAISS only": 1,
+        "BM25 only": 1,
+        "Hybrid RRF": 1,
+        "Hybrid RRF + rerank": 2
+      },
+      "top3": {
+        "FAISS only": [
+          "how do i view the full list of channels available in my current airtel dth pack?",
+          "how do i get regional language channels added to my airtel dth?",
+          "what is the trai rule about channel selection for dth and how does it affect me?"
+        ],
+        "BM25 only": [
+          "how do i view the full list of channels available in my current airtel dth pack?",
+          "how do i upgrade or downgrade my current airtel postpaid plan?",
+          "i am receiving too many spam calls on my airtel number. how do i block them?"
+        ],
+        "Hybrid RRF": [
+          "how do i view the full list of channels available in my current airtel dth pack?",
+          "how do i get regional language channels added to my airtel dth?",
+          "how do i upgrade or downgrade my current airtel postpaid plan?"
+        ],
+        "Hybrid RRF + rerank": [
+          "can i pay for airtel dth via upi or credit card?",
+          "how do i view the full list of channels available in my current airtel dth pack?",
+          "how do i register my airtel dth account on the airtel thanks app?"
+        ]
+      }
+    },
+    {
+      "id": "h048",
+      "query": "netwrk issue in my area pls help",
+      "category": "typo",
+      "expected": [
+        "how do i report network issues?",
+        "how can i check network coverage in my area?",
+        "why do my airtel calls keep dropping in my home area?"
+      ],
+      "ranks": {
+        "FAISS only": null,
+        "BM25 only": 2,
+        "Hybrid RRF": 4,
+        "Hybrid RRF + rerank": null
+      },
+      "top3": {
+        "FAISS only": [
+          "my wifi speed is slow but wired ethernet speed is fine. what should i check?",
+          "which cable connects the dish to the set-top box and how do i check if it is damaged?",
+          "all my airtel dth channels disappeared after heavy rain. what should i do?"
+        ],
+        "BM25 only": [
+          "how do i report a persistent call drop issue to airtel?",
+          "how can i check network coverage in my area?",
+          "why do my airtel calls keep dropping in my home area?"
+        ],
+        "Hybrid RRF": [
+          "my wifi speed is slow but wired ethernet speed is fine. what should i check?",
+          "how do i report a persistent call drop issue to airtel?",
+          "which cable connects the dish to the set-top box and how do i check if it is damaged?"
+        ],
+        "Hybrid RRF + rerank": [
+          "how do i check if there is a planned airtel network outage in my area?",
+          "my broadband under airtel black is not working. who do i contact?",
+          "how do i report a persistent call drop issue to airtel?"
+        ]
+      }
+    },
+    {
+      "id": "h049",
+      "query": "wnt 2 chnge plan 2 299",
+      "category": "not-in-faq",
+      "expected": [],
+      "ranks": {},
+      "top3": {
+        "FAISS only": [
+          "what is the airtel infinity postpaid plan and what does it include?",
+          "is there a contract period or lock-in for airtel black subscribers?",
+          "how do i check my remaining free sms balance on airtel?"
+        ],
+        "BM25 only": [
+          "how can i activate international roaming?",
+          "how can i port my number to airtel?",
+          "how many sims can i add under one airtel postpaid family plan?"
+        ],
+        "Hybrid RRF": [
+          "what is the airtel infinity postpaid plan and what does it include?",
+          "how can i activate international roaming?",
+          "is there a contract period or lock-in for airtel black subscribers?"
+        ],
+        "Hybrid RRF + rerank": [
+          "what is the airtel infinity postpaid plan and what does it include?",
+          "how do i upgrade my airtel black plan to a higher tier?",
+          "how many sims can i add under one airtel postpaid family plan?"
+        ]
+      }
+    },
+    {
+      "id": "h050",
+      "query": "airtl payments bnk acount login problm",
+      "category": "typo",
+      "expected": [
+        "how do i reset my airtel payments bank mpin?",
+        "my airtel payments bank upi id is not working. how do i troubleshoot it?"
+      ],
+      "ranks": {
+        "FAISS only": null,
+        "BM25 only": 2,
+        "Hybrid RRF": 5,
+        "Hybrid RRF + rerank": 1
+      },
+      "top3": {
+        "FAISS only": [
+          "my airtel payments bank account is frozen due to pending kyc. how do i unfreeze it?",
+          "how do i download an account statement from airtel payments bank?",
+          "how do i open an airtel payments bank account?"
+        ],
+        "BM25 only": [
+          "how do i link multiple airtel mobile numbers to a single airtel thanks login?",
+          "how do i reset my airtel payments bank mpin?",
+          "how do i reset airtel wi-fi router password?"
+        ],
+        "Hybrid RRF": [
+          "how do i open an airtel payments bank account?",
+          "my airtel payments bank account is frozen due to pending kyc. how do i unfreeze it?",
+          "how do i link multiple airtel mobile numbers to a single airtel thanks login?"
+        ],
+        "Hybrid RRF + rerank": [
+          "how do i reset my airtel payments bank mpin?",
+          "can i open an airtel payments bank account if i am not an airtel mobile subscriber?",
+          "how do i download an account statement from airtel payments bank?"
+        ]
+      }
+    },
+    {
+      "id": "h051",
+      "query": "brodband instalation date kab hai",
+      "category": "typo",
+      "expected": [
+        "can i choose a preferred date and time slot for the technician's visit?",
+        "how do i track the status of my new airtel broadband connection request?",
+        "how long does it take to get an airtel broadband connection installed?"
+      ],
+      "ranks": {
+        "FAISS only": null,
+        "BM25 only": null,
+        "Hybrid RRF": null,
+        "Hybrid RRF + rerank": null
+      },
+      "top3": {
+        "FAISS only": [
+          "how do i complete full kyc for my airtel payments bank account?",
+          "how do i check the kyc status of my airtel payments bank account?",
+          "how can i upgrade from prepaid to postpaid?"
+        ],
+        "BM25 only": [
+          "what happens if i miss my airtel postpaid bill due date?",
+          "how many days after the due date will my airtel postpaid connection be suspended?",
+          "what happens if i miss my airtel broadband bill due date?"
+        ],
+        "Hybrid RRF": [
+          "how do i complete full kyc for my airtel payments bank account?",
+          "what happens if i miss my airtel postpaid bill due date?",
+          "how do i check the kyc status of my airtel payments bank account?"
+        ],
+        "Hybrid RRF + rerank": [
+          "what happens if i miss my airtel black bill due date?",
+          "what happens if i miss my airtel broadband bill due date?",
+          "how many days after the due date will my airtel postpaid connection be suspended?"
+        ]
+      }
+    },
+    {
+      "id": "h052",
+      "query": "blck plan offrs kya hai",
+      "category": "typo",
+      "expected": [
+        "which services are bundled under airtel black?",
+        "what ott subscriptions are included in airtel black?"
+      ],
+      "ranks": {
+        "FAISS only": null,
+        "BM25 only": null,
+        "Hybrid RRF": null,
+        "Hybrid RRF + rerank": null
+      },
+      "top3": {
+        "FAISS only": [
+          "my airtel payments bank account is frozen due to pending kyc. how do i unfreeze it?",
+          "how do i complete full kyc for my airtel payments bank account?",
+          "how can i upgrade from prepaid to postpaid?"
+        ],
+        "BM25 only": [
+          "how do i upgrade or downgrade my current airtel postpaid plan?",
+          "how many sims can i add under one airtel postpaid family plan?",
+          "will i be charged a proration fee when i change my plan mid-cycle?"
+        ],
+        "Hybrid RRF": [
+          "how can i upgrade from prepaid to postpaid?",
+          "my airtel payments bank account is frozen due to pending kyc. how do i unfreeze it?",
+          "how do i upgrade or downgrade my current airtel postpaid plan?"
+        ],
+        "Hybrid RRF + rerank": [
+          "my airtel payments bank account is frozen due to pending kyc. how do i unfreeze it?",
+          "how do i complete full kyc for my airtel payments bank account?",
+          "how do i check the kyc status of my airtel payments bank account?"
+        ]
+      }
+    },
+    {
+      "id": "h053",
+      "query": "sim actvation pending since 2 days",
+      "category": "typo",
+      "expected": [
+        "how long does it take for a replaced airtel sim to become active?"
+      ],
+      "ranks": {
+        "FAISS only": 4,
+        "BM25 only": null,
+        "Hybrid RRF": null,
+        "Hybrid RRF + rerank": 3
+      },
+      "top3": {
+        "FAISS only": [
+          "i raised a complaint for my airtel black service but it has not been resolved. how do i escalate?",
+          "how do i escalate an unresolved airtel complaint to the appellate authority?",
+          "my recharge payment was deducted but the plan was not activated. what do i do?"
+        ],
+        "BM25 only": [
+          "how can i port my number to airtel?",
+          "how can i change my airtel sim card?",
+          "what should i do if my sim is lost?"
+        ],
+        "Hybrid RRF": [
+          "what should i do if my sim is lost?",
+          "how do i activate esim on airtel?",
+          "my airtel payments bank upi id is not working. how do i troubleshoot it?"
+        ],
+        "Hybrid RRF + rerank": [
+          "my porting request to airtel was rejected. what are the common reasons?",
+          "how many days does mnp porting to airtel take?",
+          "how long does it take for a replaced airtel sim to become active?"
+        ]
+      }
+    },
+    {
+      "id": "h054",
+      "query": "not working",
+      "category": "too-vague",
+      "expected": [],
+      "ranks": {},
+      "top3": {
+        "FAISS only": [
+          "my airtel payments bank upi id is not working. how do i troubleshoot it?",
+          "my broadband under airtel black is not working. who do i contact?",
+          "one of my mobile lines under airtel black has no network. how do i fix it?"
+        ],
+        "BM25 only": [
+          "what should i do if broadband is not working?",
+          "my airtel payments bank upi id is not working. how do i troubleshoot it?",
+          "my broadband under airtel black is not working. who do i contact?"
+        ],
+        "Hybrid RRF": [
+          "my airtel payments bank upi id is not working. how do i troubleshoot it?",
+          "my broadband under airtel black is not working. who do i contact?",
+          "what should i do if broadband is not working?"
+        ],
+        "Hybrid RRF + rerank": [
+          "what should i do if broadband is not working?",
+          "my airtel roaming is not working after i landed abroad. how do i fix it?",
+          "my airtel roaming data is not working after i arrived abroad. what do i do?"
+        ]
+      }
+    },
+    {
+      "id": "h055",
+      "query": "plan details",
+      "category": "too-vague",
+      "expected": [],
+      "ranks": {},
+      "top3": {
+        "FAISS only": [
+          "what is the airtel infinity postpaid plan and what does it include?",
+          "what postpaid plans does airtel currently offer?",
+          "what are the current airtel xstream fiber plans and their monthly costs?"
+        ],
+        "BM25 only": [
+          "what are airtel prepaid unlimited plans?",
+          "how do i check my airtel balance?",
+          "why is my airtel black bill different from the plan amount i signed up for?"
+        ],
+        "Hybrid RRF": [
+          "what is the airtel infinity postpaid plan and what does it include?",
+          "what are airtel prepaid unlimited plans?",
+          "what postpaid plans does airtel currently offer?"
+        ],
+        "Hybrid RRF + rerank": [
+          "what are airtel prepaid unlimited plans?",
+          "what is the airtel infinity postpaid plan and what does it include?",
+          "does unused daily data roll over to the next day on airtel prepaid?"
+        ]
+      }
+    },
+    {
+      "id": "h056",
+      "query": "bill issue",
+      "category": "too-vague",
+      "expected": [],
+      "ranks": {},
+      "top3": {
+        "FAISS only": [
+          "how do i dispute an incorrect charge on my airtel black bill?",
+          "how do i dispute an incorrect charge on my airtel postpaid bill?",
+          "why is my airtel postpaid bill higher than usual this month?"
+        ],
+        "BM25 only": [
+          "can i get a home visit for any airtel black service issue?",
+          "what should i do if calls are dropping frequently?",
+          "how do i report a persistent call drop issue to airtel?"
+        ],
+        "Hybrid RRF": [
+          "how do i raise a complaint on the airtel thanks app?",
+          "what happens to a family member's sim if the primary account holder's bill is unpaid?",
+          "how do i dispute an incorrect charge on my airtel black bill?"
+        ],
+        "Hybrid RRF + rerank": [
+          "can i get a bill credit if my airtel broadband is down for more than 24 hours?",
+          "why is my airtel postpaid bill higher than usual this month?",
+          "how do i dispute an incorrect charge on my airtel black bill?"
+        ]
+      }
+    },
+    {
+      "id": "h057",
+      "query": "slow speed",
+      "category": "too-vague",
+      "expected": [],
+      "ranks": {},
+      "top3": {
+        "FAISS only": [
+          "restarting the router does not fix my slow internet. what is the next step?",
+          "how do i run a speed test to check my actual airtel broadband speed?",
+          "my airtel broadband speed is much slower than what my plan promises. why?"
+        ],
+        "BM25 only": [
+          "restarting the router does not fix my slow internet. what is the next step?",
+          "my wifi speed is slow but wired ethernet speed is fine. what should i check?",
+          "my internet is slow only during evenings. is this a network congestion issue?"
+        ],
+        "Hybrid RRF": [
+          "restarting the router does not fix my slow internet. what is the next step?",
+          "my wifi speed is slow but wired ethernet speed is fine. what should i check?",
+          "my internet is slow only during evenings. is this a network congestion issue?"
+        ],
+        "Hybrid RRF + rerank": [
+          "my postpaid internet is slow even though i have not exceeded my data limit. why?",
+          "my airtel internet is slow even though i have data balance remaining. why?",
+          "my wifi speed is slow but wired ethernet speed is fine. what should i check?"
+        ]
+      }
+    },
+    {
+      "id": "h058",
+      "query": "channel missing",
+      "category": "too-vague",
+      "expected": [],
+      "ranks": {},
+      "top3": {
+        "FAISS only": [
+          "my airtel dth shows signal on some channels but not all. why?",
+          "all my airtel dth channels disappeared after heavy rain. what should i do?",
+          "my airtel dth recharge was deducted but channels are not visible. what do i do?"
+        ],
+        "BM25 only": [
+          "my airtel dth shows signal on some channels but not all. why?",
+          "how do i remove a channel i no longer want from my airtel dth subscription?",
+          "how do i add a new channel to my existing airtel dth pack?"
+        ],
+        "Hybrid RRF": [
+          "my airtel dth shows signal on some channels but not all. why?",
+          "how long does it take for a newly added channel to become visible on my dth?",
+          "how do i add a new channel to my existing airtel dth pack?"
+        ],
+        "Hybrid RRF + rerank": [
+          "my airtel dth shows signal on some channels but not all. why?",
+          "all my airtel dth channels disappeared after heavy rain. what should i do?",
+          "how do i remove a channel i no longer want from my airtel dth subscription?"
+        ]
+      }
+    },
+    {
+      "id": "h059",
+      "query": "money deducted",
+      "category": "too-vague",
+      "expected": [],
+      "ranks": {},
+      "top3": {
+        "FAISS only": [
+          "my recharge payment was deducted but the plan was not activated. what do i do?",
+          "how do i load money into airtel payments bank from a debit or credit card?",
+          "can i use my airtel payments bank account for income tax refunds?"
+        ],
+        "BM25 only": [
+          "my airtel payments bank upi payment failed but money was deducted. what do i do?",
+          "my recharge payment was deducted but the plan was not activated. what do i do?",
+          "how do i add money to my airtel payments bank account?"
+        ],
+        "Hybrid RRF": [
+          "my recharge payment was deducted but the plan was not activated. what do i do?",
+          "my airtel payments bank upi payment failed but money was deducted. what do i do?",
+          "how do i load money into airtel payments bank from a debit or credit card?"
+        ],
+        "Hybrid RRF + rerank": [
+          "my airtel payments bank upi payment failed but money was deducted. what do i do?",
+          "my recharge payment was deducted but the plan was not activated. what do i do?",
+          "my airtel dth recharge was deducted but channels are not visible. what do i do?"
+        ]
+      }
+    },
+    {
+      "id": "h060",
+      "query": "help me",
+      "category": "too-vague",
+      "expected": [],
+      "ranks": {},
+      "top3": {
+        "FAISS only": [
+          "how do i reach airtel black dedicated customer support?",
+          "how do i cancel my airtel black subscription?",
+          "how can i pay my airtel postpaid bill?"
+        ],
+        "BM25 only": [
+          "other people cannot hear me clearly on calls even though i can hear them.",
+          "what is the trai rule about channel selection for dth and how does it affect me?",
+          "how can i recover forgotten airtel account password?"
+        ],
+        "Hybrid RRF": [
+          "how do i reach airtel black dedicated customer support?",
+          "other people cannot hear me clearly on calls even though i can hear them.",
+          "how do i cancel my airtel black subscription?"
+        ],
+        "Hybrid RRF + rerank": [
+          "how do i raise a complaint on the airtel thanks app?",
+          "my broadband under airtel black is not working. who do i contact?",
+          "other people cannot hear me clearly on calls even though i can hear them."
+        ]
+      }
+    },
+    {
+      "id": "h061",
+      "query": "bundle offer",
+      "category": "too-vague",
+      "expected": [],
+      "ranks": {},
+      "top3": {
+        "FAISS only": [
+          "which services are bundled under airtel black?",
+          "what ott subscriptions are included in airtel black?",
+          "does airtel black offer a single bill for all bundled services?"
+        ],
+        "BM25 only": [
+          "is there an annual airtel prepaid plan valid for a full year?",
+          "is there a one-time setup or activation fee for airtel black?",
+          "does airtel postpaid offer any free roaming days as part of the plan?"
+        ],
+        "Hybrid RRF": [
+          "which services are bundled under airtel black?",
+          "can i add or remove services from my airtel black bundle after subscribing?",
+          "is there a one-time setup or activation fee for airtel black?"
+        ],
+        "Hybrid RRF + rerank": [
+          "does airtel black offer a single bill for all bundled services?",
+          "which services are bundled under airtel black?",
+          "can i add a non-airtel service into my airtel black bundle?"
+        ]
+      }
+    },
+    {
+      "id": "h062",
+      "query": "recharge problem",
+      "category": "too-vague",
+      "expected": [],
+      "ranks": {},
+      "top3": {
+        "FAISS only": [
+          "my auto-recharge failed even though my bank had sufficient balance. why?",
+          "my recharge payment was deducted but the plan was not activated. what do i do?",
+          "what should i do if recharge is successful but balance is not updated?"
+        ],
+        "BM25 only": [
+          "how do i report an airtel dth signal problem and request a technician visit?",
+          "what should i do if calls are dropping frequently?",
+          "how can i recharge my airtel prepaid number?"
+        ],
+        "Hybrid RRF": [
+          "my auto-recharge failed even though my bank had sufficient balance. why?",
+          "how can i recharge my airtel prepaid number?",
+          "how long does a refund take for a failed airtel recharge?"
+        ],
+        "Hybrid RRF + rerank": [
+          "my auto-recharge failed even though my bank had sufficient balance. why?",
+          "my recharge payment was deducted but the plan was not activated. what do i do?",
+          "i recharged the wrong number by mistake. can i get a refund?"
+        ]
+      }
+    },
+    {
+      "id": "h063",
+      "query": "I recharged with 399 yesterday through phonepe, money got cut but plan still shows expired and I cannot call",
+      "category": "problem",
+      "expected": [
+        "my recharge payment was deducted but the plan was not activated. what do i do?",
+        "what should i do if recharge is successful but balance is not updated?"
+      ],
+      "ranks": {
+        "FAISS only": 1,
+        "BM25 only": 1,
+        "Hybrid RRF": 1,
+        "Hybrid RRF + rerank": 1
+      },
+      "top3": {
+        "FAISS only": [
+          "my recharge payment was deducted but the plan was not activated. what do i do?",
+          "my airtel dth recharge was deducted but channels are not visible. what do i do?",
+          "i recharged the wrong number by mistake. can i get a refund?"
+        ],
+        "BM25 only": [
+          "my recharge payment was deducted but the plan was not activated. what do i do?",
+          "what should i do if recharge is successful but balance is not updated?",
+          "i sent money to the wrong upi id through airtel payments bank. how do i reverse it?"
+        ],
+        "Hybrid RRF": [
+          "my recharge payment was deducted but the plan was not activated. what do i do?",
+          "my airtel dth recharge was deducted but channels are not visible. what do i do?",
+          "what should i do if recharge is successful but balance is not updated?"
+        ],
+        "Hybrid RRF + rerank": [
+          "my recharge payment was deducted but the plan was not activated. what do i do?",
+          "i recharged the wrong number by mistake. can i get a refund?",
+          "my auto-recharge failed even though my bank had sufficient balance. why?"
+        ]
+      }
+    },
+    {
+      "id": "h064",
+      "query": "my postpaid bill this month is 1450 though my plan is 599, no roaming or extras used",
+      "category": "problem",
+      "expected": [
+        "why is my airtel postpaid bill higher than usual this month?",
+        "how do i dispute an incorrect charge on my airtel postpaid bill?"
+      ],
+      "ranks": {
+        "FAISS only": 1,
+        "BM25 only": 1,
+        "Hybrid RRF": 1,
+        "Hybrid RRF + rerank": 1
+      },
+      "top3": {
+        "FAISS only": [
+          "why is my airtel postpaid bill higher than usual this month?",
+          "will roaming charges appear on my next monthly bill or immediately?",
+          "what speed will i get after exhausting my postpaid data allowance?"
+        ],
+        "BM25 only": [
+          "why is my airtel postpaid bill higher than usual this month?",
+          "will roaming charges appear on my next monthly bill or immediately?",
+          "my postpaid internet is slow even though i have not exceeded my data limit. why?"
+        ],
+        "Hybrid RRF": [
+          "why is my airtel postpaid bill higher than usual this month?",
+          "will roaming charges appear on my next monthly bill or immediately?",
+          "my postpaid internet is slow even though i have not exceeded my data limit. why?"
+        ],
+        "Hybrid RRF + rerank": [
+          "why is my airtel postpaid bill higher than usual this month?",
+          "will roaming charges appear on my next monthly bill or immediately?",
+          "can i get a single bill for all family sims on my airtel postpaid account?"
+        ]
+      }
+    },
+    {
+      "id": "h065",
+      "query": "fibre was installed last week but speed is only 20 mbps while I paid for 100",
+      "category": "problem",
+      "expected": [
+        "my airtel broadband speed is much slower than what my plan promises. why?"
+      ],
+      "ranks": {
+        "FAISS only": 3,
+        "BM25 only": null,
+        "Hybrid RRF": null,
+        "Hybrid RRF + rerank": null
+      },
+      "top3": {
+        "FAISS only": [
+          "my wifi speed is slow but wired ethernet speed is fine. what should i check?",
+          "restarting the router does not fix my slow internet. what is the next step?",
+          "my airtel broadband speed is much slower than what my plan promises. why?"
+        ],
+        "BM25 only": [
+          "what speed will i get after my daily high-speed data is exhausted?",
+          "my recharge payment was deducted but the plan was not activated. what do i do?",
+          "my airtel dth recharge was deducted but channels are not visible. what do i do?"
+        ],
+        "Hybrid RRF": [
+          "my wifi speed is slow but wired ethernet speed is fine. what should i check?",
+          "how do i run a speed test to check my actual airtel broadband speed?",
+          "i paid the installation fee but the technician has not visited yet. what do i do?"
+        ],
+        "Hybrid RRF + rerank": [
+          "my wifi speed is slow but wired ethernet speed is fine. what should i check?",
+          "restarting the router does not fix my slow internet. what is the next step?",
+          "my internet is slow only during evenings. is this a network congestion issue?"
+        ]
+      }
+    },
+    {
+      "id": "h066",
+      "query": "DTH recharged 2 days ago but screen still says low balance, subscriber id is correct",
+      "category": "problem",
+      "expected": [
+        "my airtel dth recharge was deducted but channels are not visible. what do i do?",
+        "how do i check the balance and next recharge date on my airtel dth account?"
+      ],
+      "ranks": {
+        "FAISS only": 1,
+        "BM25 only": 3,
+        "Hybrid RRF": 1,
+        "Hybrid RRF + rerank": 1
+      },
+      "top3": {
+        "FAISS only": [
+          "my airtel dth recharge was deducted but channels are not visible. what do i do?",
+          "how do i check the balance and next recharge date on my airtel dth account?",
+          "my airtel dth subscription expired. how do i renew it?"
+        ],
+        "BM25 only": [
+          "the airtel dth set-top box is on but the screen is black. how do i fix it?",
+          "what should i do if recharge is successful but balance is not updated?",
+          "my airtel dth recharge was deducted but channels are not visible. what do i do?"
+        ],
+        "Hybrid RRF": [
+          "my airtel dth recharge was deducted but channels are not visible. what do i do?",
+          "what should i do if recharge is successful but balance is not updated?",
+          "how do i check the balance and next recharge date on my airtel dth account?"
+        ],
+        "Hybrid RRF + rerank": [
+          "my airtel dth recharge was deducted but channels are not visible. what do i do?",
+          "how do i check the balance and next recharge date on my airtel dth account?",
+          "can i recharge my airtel dth from outside india?"
+        ]
+      }
+    },
+    {
+      "id": "h067",
+      "query": "sent 5000 from airtel payments bank to a friend but it failed and amount not refunded for 3 days",
+      "category": "problem",
+      "expected": [
+        "my airtel payments bank upi payment failed but money was deducted. what do i do?",
+        "how long does a failed upi refund take to credit back to my account?"
+      ],
+      "ranks": {
+        "FAISS only": 1,
+        "BM25 only": 1,
+        "Hybrid RRF": 1,
+        "Hybrid RRF + rerank": 1
+      },
+      "top3": {
+        "FAISS only": [
+          "my airtel payments bank upi payment failed but money was deducted. what do i do?",
+          "i sent money to the wrong upi id through airtel payments bank. how do i reverse it?",
+          "how long does a failed upi refund take to credit back to my account?"
+        ],
+        "BM25 only": [
+          "how long does a failed upi refund take to credit back to my account?",
+          "my airtel payments bank upi payment failed but money was deducted. what do i do?",
+          "how long does a refund take for a failed airtel recharge?"
+        ],
+        "Hybrid RRF": [
+          "my airtel payments bank upi payment failed but money was deducted. what do i do?",
+          "how long does a failed upi refund take to credit back to my account?",
+          "i sent money to the wrong upi id through airtel payments bank. how do i reverse it?"
+        ],
+        "Hybrid RRF + rerank": [
+          "my airtel payments bank upi payment failed but money was deducted. what do i do?",
+          "how long does a failed upi refund take to credit back to my account?",
+          "how long does a refund take for a failed airtel recharge?"
+        ]
+      }
+    },
+    {
+      "id": "h068",
+      "query": "I got a new sim after losing my phone but the old number is not receiving otp",
+      "category": "problem",
+      "expected": [
+        "what should i do if otp messages are delayed?",
+        "how do i get a replacement sim for my existing airtel number?"
+      ],
+      "ranks": {
+        "FAISS only": 2,
+        "BM25 only": 1,
+        "Hybrid RRF": 1,
+        "Hybrid RRF + rerank": 2
+      },
+      "top3": {
+        "FAISS only": [
+          "what should i do if my sim is lost?",
+          "how do i get a replacement sim for my existing airtel number?",
+          "my airtel sim is lost or stolen. how do i block it immediately?"
+        ],
+        "BM25 only": [
+          "how do i get a replacement sim for my existing airtel number?",
+          "my recharge payment was deducted but the plan was not activated. what do i do?",
+          "i raised a complaint for my airtel black service but it has not been resolved. how do i escalate?"
+        ],
+        "Hybrid RRF": [
+          "how do i get a replacement sim for my existing airtel number?",
+          "i lost my phone linked to airtel payments bank. how do i secure my account?",
+          "how can i change my airtel sim card?"
+        ],
+        "Hybrid RRF + rerank": [
+          "i lost my phone linked to airtel payments bank. how do i secure my account?",
+          "how do i get a replacement sim for my existing airtel number?",
+          "what should i do if my sim is lost?"
+        ]
+      }
+    },
+    {
+      "id": "h069",
+      "query": "shifted flats last month and asked for broadband relocation, still no one has called me",
+      "category": "problem",
+      "expected": [
+        "how do i apply for a broadband relocation and how long does it take?",
+        "can i shift my airtel broadband connection to a new address in the same city?"
+      ],
+      "ranks": {
+        "FAISS only": 1,
+        "BM25 only": 2,
+        "Hybrid RRF": 1,
+        "Hybrid RRF + rerank": 2
+      },
+      "top3": {
+        "FAISS only": [
+          "how do i apply for a broadband relocation and how long does it take?",
+          "why do my airtel calls keep dropping in my home area?",
+          "how do i transfer my airtel black plan to a new address?"
+        ],
+        "BM25 only": [
+          "how do i download a broadband invoice for a previous billing month?",
+          "can i shift my airtel broadband connection to a new address in the same city?",
+          "one of my mobile lines under airtel black has no network. how do i fix it?"
+        ],
+        "Hybrid RRF": [
+          "how do i apply for a broadband relocation and how long does it take?",
+          "can i shift my airtel broadband connection to a new address in the same city?",
+          "how do i transfer my airtel black plan to a new address?"
+        ],
+        "Hybrid RRF + rerank": [
+          "is there a charge for relocating my airtel xstream fiber connection?",
+          "can i shift my airtel broadband connection to a new address in the same city?",
+          "how do i transfer my airtel black plan to a new address?"
+        ]
+      }
+    },
+    {
+      "id": "h070",
+      "query": "airtel black bill shows separate charges for dth even though bundle should cover it",
+      "category": "problem",
+      "expected": [
+        "why is my airtel black bill different from the plan amount i signed up for?",
+        "how are charges split between mobile, broadband, and dth on my airtel black bill?",
+        "can i get an itemized breakup of each service in my airtel black bill?"
+      ],
+      "ranks": {
+        "FAISS only": 1,
+        "BM25 only": 4,
+        "Hybrid RRF": 1,
+        "Hybrid RRF + rerank": 2
+      },
+      "top3": {
+        "FAISS only": [
+          "how are charges split between mobile, broadband, and dth on my airtel black bill?",
+          "does airtel black offer a single bill for all bundled services?",
+          "what is airtel black?"
+        ],
+        "BM25 only": [
+          "how do i check what services are currently active under my airtel black plan?",
+          "what is airtel black and how is it different from regular airtel plans?",
+          "can i switch from airtel black back to separate individual service plans?"
+        ],
+        "Hybrid RRF": [
+          "how are charges split between mobile, broadband, and dth on my airtel black bill?",
+          "does airtel black offer a single bill for all bundled services?",
+          "what is airtel black and how is it different from regular airtel plans?"
+        ],
+        "Hybrid RRF + rerank": [
+          "does airtel black offer a single bill for all bundled services?",
+          "how are charges split between mobile, broadband, and dth on my airtel black bill?",
+          "can i switch from airtel black back to separate individual service plans?"
+        ]
+      }
+    },
+    {
+      "id": "h071",
+      "query": "getting calls from unknown number claiming to be airtel kyc, asked for otp, what should I do",
+      "category": "not-in-faq",
+      "expected": [],
+      "ranks": {},
+      "top3": {
+        "FAISS only": [
+          "my porting request to airtel was rejected. what are the common reasons?",
+          "i am receiving too many spam calls on my airtel number. how do i block them?",
+          "how do i complete full kyc for my airtel payments bank account?"
+        ],
+        "BM25 only": [
+          "what should i do if calls are dropping frequently?",
+          "i lost my phone linked to airtel payments bank. how do i secure my account?",
+          "what should i do if otp messages are delayed?"
+        ],
+        "Hybrid RRF": [
+          "what should i do if otp messages are delayed?",
+          "i am receiving too many spam calls on my airtel number. how do i block them?",
+          "how do i complete full kyc for my airtel payments bank account?"
+        ],
+        "Hybrid RRF + rerank": [
+          "what should i do if otp messages are delayed?",
+          "what documents are required to open an airtel payments bank account?",
+          "how do i complete full kyc for my airtel payments bank account?"
+        ]
+      }
+    },
+    {
+      "id": "h072",
+      "query": "who won the cricket match yesterday",
+      "category": "out-of-scope",
+      "expected": [],
+      "ranks": {},
+      "top3": {
+        "FAISS only": [
+          "my airtel payments bank upi payment failed but money was deducted. what do i do?",
+          "my porting request to airtel was rejected. what are the common reasons?",
+          "my airtel number shows no signal indoors. how can i improve coverage?"
+        ],
+        "BM25 only": [
+          "which airtel international roaming pack is best for a 7-day trip?",
+          "how do i add an international roaming pack to my postpaid plan?",
+          "who is airtel's appellate authority and how do i escalate a postpaid complaint?"
+        ],
+        "Hybrid RRF": [
+          "who is the banking ombudsman i can approach for unresolved airtel payments bank complaints?",
+          "my airtel payments bank upi payment failed but money was deducted. what do i do?",
+          "which airtel international roaming pack is best for a 7-day trip?"
+        ],
+        "Hybrid RRF + rerank": [
+          "how do i temporarily pause my airtel black subscription?",
+          "is airtel payments bank a rbi-licensed bank?",
+          "my broadband under airtel black is not working. who do i contact?"
+        ]
+      }
+    },
+    {
+      "id": "h073",
+      "query": "how to make paneer butter masala",
+      "category": "out-of-scope",
+      "expected": [],
+      "ranks": {},
+      "top3": {
+        "FAISS only": [
+          "how do i port my number from another operator to airtel prepaid?",
+          "how do i set up a guest wifi network on my airtel router?",
+          "how do i link my aadhaar card to my airtel prepaid sim?"
+        ],
+        "BM25 only": [
+          "how do i escalate an unresolved airtel complaint to the appellate authority?",
+          "how do i add a new channel to my existing airtel dth pack?",
+          "can i choose a specific date and time for the dth installation technician?"
+        ],
+        "Hybrid RRF": [
+          "how can i port my number to airtel?",
+          "how do i port my number from another operator to airtel prepaid?",
+          "how do i escalate an unresolved airtel complaint to the appellate authority?"
+        ],
+        "Hybrid RRF + rerank": [
+          "how do i link my aadhaar card to my airtel prepaid sim?",
+          "how do i escalate an unresolved airtel complaint to the appellate authority?",
+          "can i choose a specific date and time for the dth installation technician?"
+        ]
+      }
+    },
+    {
+      "id": "h074",
+      "query": "whats the capital of australia",
+      "category": "out-of-scope",
+      "expected": [],
+      "ranks": {},
+      "top3": {
+        "FAISS only": [
+          "how do i update the registered address on my airtel postpaid account?",
+          "is airtel payments bank a rbi-licensed bank?",
+          "can i recharge my airtel dth from outside india?"
+        ],
+        "BM25 only": [
+          "is airtel payments bank a rbi-licensed bank?",
+          "what is the cost of a new airtel dth connection including the set-top box?",
+          "what are the charges for transferring money out of airtel payments bank?"
+        ],
+        "Hybrid RRF": [
+          "is airtel payments bank a rbi-licensed bank?",
+          "how do i update the registered address on my airtel postpaid account?",
+          "what is the cost of a new airtel dth connection including the set-top box?"
+        ],
+        "Hybrid RRF + rerank": [
+          "is airtel payments bank a rbi-licensed bank?",
+          "my airtel dth screen shows 'no signal'. how do i fix it?",
+          "my internet is slow only during evenings. is this a network congestion issue?"
+        ]
+      }
+    },
+    {
+      "id": "h075",
+      "query": "tell me a joke",
+      "category": "out-of-scope",
+      "expected": [],
+      "ranks": {},
+      "top3": {
+        "FAISS only": [
+          "other people cannot hear me clearly on calls even though i can hear them.",
+          "what sms do i send to generate my mnp porting code?",
+          "my porting request to airtel was rejected. what are the common reasons?"
+        ],
+        "BM25 only": [
+          "other people cannot hear me clearly on calls even though i can hear them.",
+          "what is the trai rule about channel selection for dth and how does it affect me?",
+          "i was charged twice for the same billing cycle. how do i get a refund?"
+        ],
+        "Hybrid RRF": [
+          "other people cannot hear me clearly on calls even though i can hear them.",
+          "what sms do i send to generate my mnp porting code?",
+          "what is the trai rule about channel selection for dth and how does it affect me?"
+        ],
+        "Hybrid RRF + rerank": [
+          "other people cannot hear me clearly on calls even though i can hear them.",
+          "my airtel router power light is red or orange. what does that mean?",
+          "my dth signal is lost under my airtel black plan. how do i get support?"
+        ]
+      }
+    },
+    {
+      "id": "h076",
+      "query": "best laptop under 50000",
+      "category": "out-of-scope",
+      "expected": [],
+      "ranks": {},
+      "top3": {
+        "FAISS only": [
+          "which airtel prepaid plan gives the most data for under ₹300?",
+          "is airtel dth hd or 4k available in my city?",
+          "which airtel international roaming pack is best for a 7-day trip?"
+        ],
+        "BM25 only": [
+          "which airtel prepaid plan gives the most data for under ₹300?",
+          "which airtel international roaming pack is best for a 7-day trip?",
+          "is the money in my airtel payments bank account insured under dicgc?"
+        ],
+        "Hybrid RRF": [
+          "which airtel prepaid plan gives the most data for under ₹300?",
+          "which airtel international roaming pack is best for a 7-day trip?",
+          "is airtel dth hd or 4k available in my city?"
+        ],
+        "Hybrid RRF + rerank": [
+          "which airtel prepaid plan gives the most data for under ₹300?",
+          "which airtel international roaming pack is best for a 7-day trip?",
+          "what speed will i get after exhausting my postpaid data allowance?"
+        ]
+      }
+    },
+    {
+      "id": "h077",
+      "query": "how is the weather in delhi tomorrow",
+      "category": "out-of-scope",
+      "expected": [],
+      "ranks": {},
+      "top3": {
+        "FAISS only": [
+          "how do i improve the airtel dth signal strength in bad weather?",
+          "is airtel dth hd or 4k available in my city?",
+          "all my airtel dth channels disappeared after heavy rain. what should i do?"
+        ],
+        "BM25 only": [
+          "my airtel dth picture is pixelated or freezing. what is the cause?",
+          "how do i improve the airtel dth signal strength in bad weather?",
+          "how do i add a new airtel mobile number to my existing airtel black plan?"
+        ],
+        "Hybrid RRF": [
+          "how do i improve the airtel dth signal strength in bad weather?",
+          "my airtel dth picture is pixelated or freezing. what is the cause?",
+          "is airtel dth hd or 4k available in my city?"
+        ],
+        "Hybrid RRF + rerank": [
+          "how do i improve the airtel dth signal strength in bad weather?",
+          "my airtel dth picture is pixelated or freezing. what is the cause?",
+          "all my airtel dth channels disappeared after heavy rain. what should i do?"
+        ]
+      }
+    },
+    {
+      "id": "h078",
+      "query": "can you help me write a cover letter",
+      "category": "out-of-scope",
+      "expected": [],
+      "ranks": {},
+      "top3": {
+        "FAISS only": [
+          "how do i raise a complaint on the airtel thanks app?",
+          "how do i raise a formal complaint about my airtel dth service?",
+          "how do i raise a complaint about my airtel postpaid service?"
+        ],
+        "BM25 only": [
+          "other people cannot hear me clearly on calls even though i can hear them.",
+          "what is the trai rule about channel selection for dth and how does it affect me?",
+          "how do i raise a complaint about my airtel postpaid service?"
+        ],
+        "Hybrid RRF": [
+          "how do i raise a complaint about my airtel postpaid service?",
+          "how do i raise a formal complaint about my airtel dth service?",
+          "how do i raise a complaint on the airtel thanks app?"
+        ],
+        "Hybrid RRF + rerank": [
+          "how do i raise a formal complaint about my airtel dth service?",
+          "how do i raise a complaint about my airtel postpaid service?",
+          "how do i check the security deposit amount paid for my postpaid connection?"
+        ]
+      }
+    },
+    {
+      "id": "h079",
+      "query": "iphone 16 price in india",
+      "category": "out-of-scope",
+      "expected": [],
+      "ranks": {},
+      "top3": {
+        "FAISS only": [
+          "can i recharge my airtel dth from outside india?",
+          "how do i deactivate international roaming when i return to india?",
+          "is airtel dth hd or 4k available in my city?"
+        ],
+        "BM25 only": [
+          "what is airtel?",
+          "how do i deactivate international roaming when i return to india?",
+          "which airtel prepaid plan gives the most data for under ₹300?"
+        ],
+        "Hybrid RRF": [
+          "how do i deactivate international roaming when i return to india?",
+          "which airtel prepaid plan gives the most data for under ₹300?",
+          "can i recharge my airtel dth from outside india?"
+        ],
+        "Hybrid RRF + rerank": [
+          "what is airtel?",
+          "how do i deactivate international roaming when i return to india?",
+          "is airtel dth hd or 4k available in my city?"
+        ]
+      }
+    },
+    {
+      "id": "h080",
+      "query": "who is virat kohli",
+      "category": "out-of-scope",
+      "expected": [],
+      "ranks": {},
+      "top3": {
+        "FAISS only": [
+          "is airtel payments bank a rbi-licensed bank?",
+          "what is airtel?",
+          "how do i link my aadhaar card to my airtel prepaid sim?"
+        ],
+        "BM25 only": [
+          "who is airtel's appellate authority and how do i escalate a postpaid complaint?",
+          "my broadband under airtel black is not working. who do i contact?",
+          "who is the banking ombudsman i can approach for unresolved airtel payments bank complaints?"
+        ],
+        "Hybrid RRF": [
+          "who is the banking ombudsman i can approach for unresolved airtel payments bank complaints?",
+          "is airtel payments bank a rbi-licensed bank?",
+          "who is airtel's appellate authority and how do i escalate a postpaid complaint?"
+        ],
+        "Hybrid RRF + rerank": [
+          "what is airtel?",
+          "my airtel dth picture is pixelated or freezing. what is the cause?",
+          "what is airtel black and how is it different from regular airtel plans?"
+        ]
+      }
+    },
+    {
+      "id": "h081",
+      "query": "how to book a train ticket on irctc",
+      "category": "out-of-scope",
+      "expected": [],
+      "ranks": {},
+      "top3": {
+        "FAISS only": [
+          "can i book a new airtel dth connection online?",
+          "how do i check the kyc status of my airtel payments bank account?",
+          "how do i view my last 10 recharge transactions on airtel?"
+        ],
+        "BM25 only": [
+          "how can i book airtel xstream fiber installation?",
+          "how do i raise a complaint or escalate a broadband service issue with airtel?",
+          "can i book a new airtel dth connection online?"
+        ],
+        "Hybrid RRF": [
+          "can i book a new airtel dth connection online?",
+          "how can i book airtel xstream fiber installation?",
+          "how do i check the kyc status of my airtel payments bank account?"
+        ],
+        "Hybrid RRF + rerank": [
+          "can i book a new airtel dth connection online?",
+          "how do i raise a complaint on the airtel thanks app?",
+          "how do i raise a complaint about my airtel postpaid service?"
+        ]
+      }
+    },
+    {
+      "id": "h082",
+      "query": "hi how are you",
+      "category": "out-of-scope",
+      "expected": [],
+      "ranks": {},
+      "top3": {
+        "FAISS only": [
+          "my broadband has been down for several hours. how do i report it?",
+          "my airtel payments bank upi id is not working. how do i troubleshoot it?",
+          "how do i check the kyc status of my airtel payments bank account?"
+        ],
+        "BM25 only": [
+          "how do i check how much mobile data i have left on my airtel plan?",
+          "who is airtel's appellate authority and how do i escalate a postpaid complaint?",
+          "how do i buy a data add-on before my plan renews?"
+        ],
+        "Hybrid RRF": [
+          "my broadband has been down for several hours. how do i report it?",
+          "how do i check how much mobile data i have left on my airtel plan?",
+          "my airtel payments bank upi id is not working. how do i troubleshoot it?"
+        ],
+        "Hybrid RRF + rerank": [
+          "how do i check how much mobile data i have left on my airtel plan?",
+          "how do i check my remaining free sms balance on airtel?",
+          "how do i upgrade my airtel black plan to a higher tier?"
+        ]
+      }
+    },
+    {
+      "id": "h083",
+      "query": "recommend a good movie to watch tonight",
+      "category": "out-of-scope",
+      "expected": [],
+      "ranks": {},
+      "top3": {
+        "FAISS only": [
+          "how do i improve the airtel dth signal strength in bad weather?"
+        ],
+        "BM25 only": [
+          "what are the eligibility criteria to subscribe to airtel black?",
+          "how do i activate international roaming on my airtel postpaid number?",
+          "can i add premium channels like hbo or sony liv to my airtel dth pack?"
+        ],
+        "Hybrid RRF": [
+          "how do i improve the airtel dth signal strength in bad weather?",
+          "what are the eligibility criteria to subscribe to airtel black?",
+          "how do i activate international roaming on my airtel postpaid number?"
+        ],
+        "Hybrid RRF + rerank": [
+          "what are the eligibility criteria to subscribe to airtel black?",
+          "how do i activate international roaming on my airtel postpaid number?",
+          "can i add premium channels like hbo or sony liv to my airtel dth pack?"
+        ]
+      }
+    },
+    {
+      "id": "h084",
+      "query": "amazon order not delivered yet",
+      "category": "out-of-scope",
+      "expected": [],
+      "ranks": {},
+      "top3": {
+        "FAISS only": [
+          "i booked a new airtel dth connection but no technician has arrived yet. what do i do?",
+          "my recharge payment was deducted but the plan was not activated. what do i do?",
+          "my broadband has been down for several hours. how do i report it?"
+        ],
+        "BM25 only": [
+          "i booked a new airtel dth connection but no technician has arrived yet. what do i do?",
+          "how long does airtel dth installation take after i place the order?",
+          "is airtel xstream fiber available in my area or building?"
+        ],
+        "Hybrid RRF": [
+          "i booked a new airtel dth connection but no technician has arrived yet. what do i do?",
+          "i paid the installation fee but the technician has not visited yet. what do i do?",
+          "my recharge payment was deducted but the plan was not activated. what do i do?"
+        ],
+        "Hybrid RRF + rerank": [
+          "i booked a new airtel dth connection but no technician has arrived yet. what do i do?",
+          "can i use airtel payments bank upi for payments on swiggy, zomato, or amazon?",
+          "which prepaid plan includes free amazon prime or disney+ hotstar?"
+        ]
+      }
+    },
+    {
+      "id": "h085",
+      "query": "swiggy refund kab milega",
+      "category": "out-of-scope",
+      "expected": [],
+      "ranks": {},
+      "top3": {
+        "FAISS only": [
+          "i recharged the wrong number by mistake. can i get a refund?",
+          "i was charged twice for the same billing cycle. how do i get a refund?",
+          "will i get a refund if i cancel my airtel dth mid-subscription?"
+        ],
+        "BM25 only": [
+          "can i use airtel payments bank upi for payments on swiggy, zomato, or amazon?",
+          "how long does airtel take to refund the security deposit after deactivation?",
+          "how long does a failed upi refund take to credit back to my account?"
+        ],
+        "Hybrid RRF": [
+          "i was charged twice for the same billing cycle. how do i get a refund?",
+          "i recharged the wrong number by mistake. can i get a refund?",
+          "how long does a failed upi refund take to credit back to my account?"
+        ],
+        "Hybrid RRF + rerank": [
+          "will i get a refund for the remaining days if i cancel airtel black mid-cycle?",
+          "will i get a refund for unused days if i cancel my plan early?",
+          "will i get a refund if i cancel my airtel dth mid-subscription?"
+        ]
+      }
+    },
+    {
+      "id": "h086",
+      "query": "jio ka 5g plan kitne ka hai",
+      "category": "out-of-scope",
+      "expected": [],
+      "ranks": {},
+      "top3": {
+        "FAISS only": [
+          "what should i do if mobile internet is slow?",
+          "how can i activate airtel 5g?",
+          "my airtel roaming is not working after i landed abroad. how do i fix it?"
+        ],
+        "BM25 only": [
+          "how can i activate airtel 5g?",
+          "how can i check network coverage in my area?",
+          "can i port a jio or bsnl postpaid number to airtel prepaid?"
+        ],
+        "Hybrid RRF": [
+          "how can i activate airtel 5g?",
+          "how can i check network coverage in my area?",
+          "what should i do if mobile internet is slow?"
+        ],
+        "Hybrid RRF + rerank": [
+          "what is airtel?",
+          "how can i activate airtel 5g?",
+          "can i port a jio or bsnl postpaid number to airtel prepaid?"
+        ]
+      }
+    },
+    {
+      "id": "h087",
+      "query": "is vi cheaper than airtel",
+      "category": "out-of-scope",
+      "expected": [],
+      "ranks": {},
+      "top3": {
+        "FAISS only": [
+          "which airtel international roaming pack is best for a 7-day trip?",
+          "will i be charged for incoming calls while roaming internationally?",
+          "can i downgrade my airtel broadband plan to a cheaper option?"
+        ],
+        "BM25 only": [
+          "can i downgrade my airtel broadband plan to a cheaper option?",
+          "why is my airtel postpaid bill higher than usual this month?",
+          "can i get a bill credit if my airtel broadband is down for more than 24 hours?"
+        ],
+        "Hybrid RRF": [
+          "can i downgrade my airtel broadband plan to a cheaper option?",
+          "what is airtel black and how is it different from regular airtel plans?",
+          "which airtel international roaming pack is best for a 7-day trip?"
+        ],
+        "Hybrid RRF + rerank": [
+          "can i downgrade my airtel broadband plan to a cheaper option?",
+          "what is airtel black and how is it different from regular airtel plans?",
+          "what is the monthly cost of airtel black plans?"
+        ]
+      }
+    },
+    {
+      "id": "h088",
+      "query": "jiofiber vs airtel xstream which is better",
+      "category": "out-of-scope",
+      "expected": [],
+      "ranks": {},
+      "top3": {
+        "FAISS only": [
+          "what are the current airtel xstream fiber plans and their monthly costs?",
+          "what is airtel xstream fiber?",
+          "does airtel provide a router with the broadband connection or do i buy my own?"
+        ],
+        "BM25 only": [
+          "which services are bundled under airtel black?",
+          "what is airtel xstream fiber?",
+          "which airtel international roaming pack is best for a 7-day trip?"
+        ],
+        "Hybrid RRF": [
+          "what is airtel xstream fiber?",
+          "is airtel xstream fiber available in my area or building?",
+          "how do i apply for a new airtel xstream fiber connection at my home?"
+        ],
+        "Hybrid RRF + rerank": [
+          "what is airtel xstream fiber?",
+          "my internet is slow only during evenings. is this a network congestion issue?",
+          "can i use my own third-party router with airtel xstream fiber?"
+        ]
+      }
+    },
+    {
+      "id": "h089",
+      "query": "want to switch to jio how do i leave airtel",
+      "category": "competitor-switch",
+      "expected": [
+        "how do i permanently close or deactivate my airtel prepaid number?",
+        "how do i permanently deactivate or close my airtel postpaid connection?",
+        "how do i permanently cancel my airtel broadband connection?"
+      ],
+      "ranks": {
+        "FAISS only": 3,
+        "BM25 only": null,
+        "Hybrid RRF": 4,
+        "Hybrid RRF + rerank": null
+      },
+      "top3": {
+        "FAISS only": [
+          "how can i port my number to airtel?",
+          "can i port a jio or bsnl postpaid number to airtel prepaid?",
+          "how do i permanently deactivate or close my airtel postpaid connection?"
+        ],
+        "BM25 only": [
+          "how can i port my number to airtel?",
+          "how do i remove an add-on that i no longer want on my postpaid plan?",
+          "can i port a jio or bsnl postpaid number to airtel prepaid?"
+        ],
+        "Hybrid RRF": [
+          "how can i port my number to airtel?",
+          "can i port a jio or bsnl postpaid number to airtel prepaid?",
+          "how do i remove an add-on that i no longer want on my postpaid plan?"
+        ],
+        "Hybrid RRF + rerank": [
+          "how can i port my number to airtel?",
+          "can i switch from airtel black back to separate individual service plans?",
+          "can i port a jio or bsnl postpaid number to airtel prepaid?"
+        ]
+      }
+    },
+    {
+      "id": "h090",
+      "query": "tata play vs airtel dth",
+      "category": "out-of-scope",
+      "expected": [],
+      "ranks": {},
+      "top3": {
+        "FAISS only": [
+          "is airtel dth hd or 4k available in my city?",
+          "can i include mobile, broadband, and dth all in one airtel black plan?",
+          "what is airtel?"
+        ],
+        "BM25 only": [
+          "how do i register my airtel dth account on the airtel thanks app?",
+          "how do i get a new airtel dth connection installed at my home?",
+          "can i get multiple dth set-top boxes connected to a single airtel dth account?"
+        ],
+        "Hybrid RRF": [
+          "can i include mobile, broadband, and dth all in one airtel black plan?",
+          "is airtel dth hd or 4k available in my city?",
+          "can i add premium channels like hbo or sony liv to my airtel dth pack?"
+        ],
+        "Hybrid RRF + rerank": [
+          "is airtel dth hd or 4k available in my city?",
+          "does airtel dth offer sports-only or news-only channel packs?",
+          "what is airtel?"
+        ]
+      }
+    }
+  ],
+  "errors": []
+}

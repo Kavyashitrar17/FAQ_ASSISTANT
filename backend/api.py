@@ -1,8 +1,9 @@
 from fastapi import FastAPI
 from fastapi.responses import StreamingResponse
-from httpcore import request
 from pydantic import BaseModel
 import json
+import time
+from contextlib import asynccontextmanager
 import uuid
 
 from backend.retrieval.semantic import semantic_search
@@ -13,7 +14,11 @@ from backend.generation.query_rewriter import rewrite_query, classify_intent, In
 from backend.generation.prompt import build_prompt, build_conversational_prompt
 from backend.generation.generator import stream_answer
 from backend.generation.hallucination import add_confidence_note
+from backend.config import settings
 from backend.logger import logger
+from backend.cache_policy import is_answer_cacheable
+from backend.generation.scope import is_in_scope, refusal_text
+from backend import telemetry
 from backend.generation.language_detector import detect_language
 from backend.memory.slot_manager import SlotManager
 from backend.troubleshooting.troubleshooting_manager import TroubleshootingManager, TroubleshootingState
@@ -27,8 +32,19 @@ from backend.troubleshooting.troubleshooting_manager import (
 # affect anything about HOW retrieval itself works.
 from backend.multiquery.query_splitter import split_query
 
-app = FastAPI(title="Airtel RAG API")
-print("API FILE IMPORTED", flush=True)
+@asynccontextmanager
+async def lifespan(_app):
+    """Fail fast with a clear message instead of failing on the first question."""
+    problems = settings.llm_config_problems()
+    if problems:
+        message = "Invalid LLM configuration: " + "; ".join(problems)
+        logger.error(message)
+        raise RuntimeError(message)
+    logger.info(f"LLM provider: {settings.llm_provider}")
+    yield
+
+
+app = FastAPI(title="Airtel RAG API", lifespan=lifespan)
 
 # Retrieval Cache
 answer_query_counts = {}
@@ -38,6 +54,7 @@ answer_cache = {}
 answer_cache_hits = 0
 retrieval_cache_hits = 0
 total_requests = 0
+scope_refusals = 0
 CACHE_PROMOTION_THRESHOLD = 3
 
 # ── Conversation state store (existing) ───────────────────────────────────
@@ -83,6 +100,14 @@ class QueryRequest(BaseModel):
     # that turn (safe fallback, behaves like NEW_QUERY for anything that
     # would otherwise need prior context).
     conversation_id: str | None = None
+
+
+class FeedbackRequest(BaseModel):
+    conversation_id: str | None = None
+    rating: str                      # "up" or "down"
+    question: str | None = None
+    answer: str | None = None
+    comment: str | None = None
 
 
 def _run_retrieval(query: str, original_question: str, same_query: bool, service: str | None):
@@ -222,8 +247,9 @@ async def chat_stream(request: QueryRequest):
     prior_state = conversation_state.get(conv_id, {})
 
     async def event_generator():
-        global total_requests, answer_cache_hits, retrieval_cache_hits
+        global total_requests, answer_cache_hits, retrieval_cache_hits, scope_refusals
 
+        t_start = time.perf_counter()
         total_requests += 1
 
         # 1. Memory Setup
@@ -245,6 +271,16 @@ async def chat_stream(request: QueryRequest):
         )
         user_language = detect_language(request.question)
         logger.info(f"LANGUAGE DETECTED: {user_language}")
+
+        def _log_turn(**extra):
+            telemetry.log_request({
+                "conversation_id": conv_id,
+                "question": request.question,
+                "language": user_language,
+                "service": service,
+                "total_ms": round((time.perf_counter() - t_start) * 1000),
+                **extra,
+            })
 
         # 2. Intent Classification
         intent = classify_intent(request.question, history)
@@ -271,7 +307,8 @@ async def chat_stream(request: QueryRequest):
         # repeat, which continuation/clarification/negative_continuation
         # must never produce; greeting/closing are cheap enough not to need
         # caching at all).
-        if intent == Intent.NEW_QUERY and question_key in answer_cache:
+        cacheable = is_answer_cacheable(intent, request.question, history, slot_manager)
+        if cacheable and question_key in answer_cache:
             answer_cache_hits += 1
             logger.info(f"ANSWER CACHE HIT | {question_key}")
             cached = answer_cache[question_key]
@@ -285,6 +322,7 @@ async def chat_stream(request: QueryRequest):
              }
             yield f"data: {json.dumps({'token': cached['answer']})}\n\n"
             yield f"data: {json.dumps({'sources': cached['sources'], 'rewritten_query': request.question, 'service': service, 'intent': intent, 'done': True})}\n\n"
+            _log_turn(intent=intent, cache_hit=True, refused=False)
             return
 
         reranked_docs = []
@@ -329,6 +367,31 @@ async def chat_stream(request: QueryRequest):
           yield f"data: {json.dumps(payload)}\n\n"
 
           return
+        # 3b. Scope check (NEW questions only). Out-of-scope questions get a
+        # fixed refusal: no retrieval, no LLM answer, nothing for the model to
+        # improvise from. Follow-ups reuse earlier docs and are not checked.
+        scope_reason = None
+        # A short follow-up inside an existing chat ("what are its benefits")
+        # has no Airtel vocabulary of its own; the conversation supplies it.
+        is_chat_followup = bool(history) and slot_manager.is_follow_up(request.question)
+        if intent == Intent.NEW_QUERY and not is_chat_followup:
+            in_scope, scope_reason = is_in_scope(request.question)
+            logger.info(f"SCOPE CHECK: in_scope={in_scope} reason={scope_reason}")
+            if not in_scope:
+                scope_refusals += 1
+                refusal = refusal_text(user_language)
+                yield f"data: {json.dumps({'token': refusal})}\n\n"
+                conversation_state[conv_id] = {
+                    **prior_state,
+                    "last_service": service,
+                    "slots": slots,
+                    "troubleshooting": ts_state.to_dict(),
+                }
+                yield f"data: {json.dumps({'sources': [], 'rewritten_query': request.question, 'service': service, 'intent': intent, 'done': True})}\n\n"
+                _log_turn(intent=intent, cache_hit=False, refused=True, scope_reason=scope_reason)
+                return
+
+        t_retrieval_start = time.perf_counter()
         try:
             if intent in Intent.NO_RETRIEVAL_NEEDED:
                 # ── GREETING / CLOSING: no retrieval, no docs at all ─────
@@ -435,10 +498,15 @@ async def chat_stream(request: QueryRequest):
             logger.exception(f"ERROR DURING RETRIEVAL: {str(e)}")
             raise
 
+        retrieval_ms = round((time.perf_counter() - t_retrieval_start) * 1000)
+
         # 4. Stream tokens
         full_answer = ""
+        t_first_token_ms = None
         try:
             for token in stream_answer(prompt):
+                if t_first_token_ms is None:
+                    t_first_token_ms = round((time.perf_counter() - t_start) * 1000)
                 full_answer += token
                 yield f"data: {json.dumps({'token': token})}\n\n"
         except Exception as e:
@@ -450,13 +518,13 @@ async def chat_stream(request: QueryRequest):
         # to verify, so skip it for those.
         checked_answer = full_answer
         if intent not in Intent.NO_RETRIEVAL_NEEDED:
-            checked_answer = add_confidence_note(full_answer, reranked_docs)
+            checked_answer = add_confidence_note(full_answer, reranked_docs, user_language)
             if checked_answer != full_answer:
                 suffix = checked_answer[len(full_answer):]
                 yield f"data: {json.dumps({'token': suffix})}\n\n"
 
         # 6. Answer cache promotion — NEW_QUERY only (see rationale above).
-        if intent == Intent.NEW_QUERY and answer_query_counts[question_key] >= CACHE_PROMOTION_THRESHOLD:
+        if cacheable and answer_query_counts[question_key] >= CACHE_PROMOTION_THRESHOLD:
             answer_cache[question_key] = {
                 "answer": checked_answer,
                 "sources": sources,
@@ -487,6 +555,18 @@ async def chat_stream(request: QueryRequest):
         # 8. Final metadata frame
         yield f"data: {json.dumps({'sources': sources, 'rewritten_query': rewritten, 'service': service, 'intent': intent, 'done': True})}\n\n"
         logger.info("LLM GENERATION COMPLETED")
+        _log_turn(
+            intent=intent,
+            cache_hit=False,
+            refused=False,
+            scope_reason=scope_reason,
+            rewritten_query=rewritten,
+            retrieved_questions=[d.metadata.get("question") for d in reranked_docs],
+            retrieval_ms=retrieval_ms,
+            first_token_ms=t_first_token_ms,
+            answer_chars=len(checked_answer),
+            grounding_note_added=checked_answer != full_answer,
+        )
 
     return StreamingResponse(
         event_generator(),
@@ -498,7 +578,7 @@ async def chat_stream(request: QueryRequest):
 @app.get("/health")
 def health():
     logger.info("HEALTH ENDPOINT HIT")
-    return {"status": "ok"}
+    return {"status": "ok", "llm_provider": settings.llm_provider}
 
 
 @app.get("/metrics")
@@ -512,37 +592,41 @@ def metrics():
         "retrieval_cache_hits": retrieval_cache_hits,
         "answer_cache_hit_rate": round(answer_rate, 2),
         "retrieval_cache_hit_rate": round(retrieval_rate, 2),
+        "scope_refusals": scope_refusals,
         "active_conversations": len(conversation_state),
     }
 
 
-@app.get("/cache")
-def cache_debug():
-    return {
-        "answer_cache_size": len(answer_cache),
-        "retrieval_cache_size": len(retrieval_cache),
-        "answer_query_counts": answer_query_counts,
-        "retrieval_query_counts": retrieval_query_counts,
-        "answer_keys": list(answer_cache.keys())
-    }
-
-
-print("REGISTERING TESTLOG ROUTE", flush=True)
-
-
-@app.get("/testlog")
-def testlog():
-    print("PRINT WORKS", flush=True)
-    logger.info("LOGGER WORKS")
+@app.post("/feedback")
+def feedback(body: FeedbackRequest):
+    """Thumbs up/down from the UI, appended to logs/feedback.jsonl."""
+    rating = body.rating.lower()
+    if rating not in ("up", "down"):
+        return {"ok": False, "error": "rating must be 'up' or 'down'"}
+    telemetry.log_feedback(
+        {
+            "conversation_id": body.conversation_id,
+            "rating": rating,
+            "question": body.question,
+            "answer": body.answer,
+            "comment": body.comment,
+        }
+    )
     return {"ok": True}
 
 
-@app.get("/routes")
-def routes():
-    return [str(route) for route in app.routes]
+if settings.debug_endpoints:
 
+    @app.get("/cache")
+    def cache_debug():
+        return {
+            "answer_cache_size": len(answer_cache),
+            "retrieval_cache_size": len(retrieval_cache),
+            "answer_query_counts": answer_query_counts,
+            "retrieval_query_counts": retrieval_query_counts,
+            "answer_keys": list(answer_cache.keys()),
+        }
 
-print("END OF API FILE REACHED", flush=True)
-print("REGISTERED ROUTES:")
-for route in app.routes:
-    print(type(route), route)
+    @app.get("/routes")
+    def routes():
+        return [str(route) for route in app.routes]

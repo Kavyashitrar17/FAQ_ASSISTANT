@@ -54,6 +54,13 @@ RESULTS_PATH = ROOT / "eval" / "results" / "latest.json"
 
 CONFIG_ORDER = ["FAISS only", "BM25 only", "Hybrid RRF", "Hybrid RRF + rerank"]
 OUT_OF_SCOPE = "out-of-scope"
+# Categories whose correct behaviour is "no FAQ answers this": not scored for
+# retrieval; the top result is only listed for manual inspection and the
+# refusal behaviour is measured by eval/refusal_check.py.
+#   out-of-scope - not about Airtel (weather, cricket) or a competitor
+#   not-in-faq   - about Airtel but no FAQ in data/ answers it
+#   too-vague    - needs a clarifying question ("help me", "not working")
+NO_ANSWER_CATEGORIES = {OUT_OF_SCOPE, "not-in-faq", "too-vague"}
 SEPARATOR = "||"
 
 
@@ -132,11 +139,11 @@ def load_golden(golden_path: Path, faq_index: dict[str, dict]) -> tuple[list[dic
                 continue
             expected = [normalize(q) for q in expected_raw]
 
-            if category != OUT_OF_SCOPE and not expected:
+            if category not in NO_ANSWER_CATEGORIES and not expected:
                 problems.append(f"[{row_id}] category {category!r} needs at least one expected FAQ")
                 continue
-            if category == OUT_OF_SCOPE and expected:
-                problems.append(f"[{row_id}] out-of-scope rows must have no expected FAQ")
+            if category in NO_ANSWER_CATEGORIES and expected:
+                problems.append(f"[{row_id}] {category} rows must have no expected FAQ")
                 continue
 
             rows.append({
@@ -198,8 +205,8 @@ def evaluate(rows: list[dict], retrieve, depth: int) -> dict:
     Returns per-query records plus aggregate metrics. A retrieval error is recorded
     and counted as a miss for that query; it never stops the run.
     """
-    scored = [r for r in rows if r["category"] != OUT_OF_SCOPE]
-    out_of_scope = [r for r in rows if r["category"] == OUT_OF_SCOPE]
+    scored = [r for r in rows if r["category"] not in NO_ANSWER_CATEGORIES]
+    out_of_scope = [r for r in rows if r["category"] in NO_ANSWER_CATEGORIES]
 
     per_query: list[dict] = []
     errors: list[dict] = []
@@ -226,7 +233,7 @@ def evaluate(rows: list[dict], retrieve, depth: int) -> dict:
         }
         for name, docs in results.items():
             record["top3"][name] = [doc_question(d) for d in docs[:3]]
-            if row["category"] != OUT_OF_SCOPE:
+            if row["category"] not in NO_ANSWER_CATEGORIES:
                 record["ranks"][name] = first_relevant_rank(docs, row["expected"], depth)
         per_query.append(record)
 
@@ -354,7 +361,7 @@ def print_report(result: dict, header: dict, faq_index: dict, problems: list[str
         shown = 0
         for rec in result["per_query"]:
             rank = rec["ranks"].get(final)
-            if rec["category"] != OUT_OF_SCOPE and (rank is None or rank > 3):
+            if rec["category"] not in NO_ANSWER_CATEGORIES and (rank is None or rank > 3):
                 shown += 1
                 exp = faq_index[rec["expected"][0]]["question"]
                 got = rec["top3"].get(final, [])
@@ -367,7 +374,7 @@ def print_report(result: dict, header: dict, faq_index: dict, problems: list[str
         print("-" * 78)
         any_oos = False
         for rec in result["per_query"]:
-            if rec["category"] == OUT_OF_SCOPE:
+            if rec["category"] in NO_ANSWER_CATEGORIES:
                 any_oos = True
                 got = rec["top3"].get(final, [])
                 got_text = faq_index.get(got[0], {}).get("question", got[0]) if got else "(nothing)"
@@ -403,7 +410,17 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--data", type=Path, default=DATA_DIR)
     parser.add_argument("--out", type=Path, default=RESULTS_PATH, help="where to write the JSON results")
     parser.add_argument("--strict", action="store_true", help="exit with an error if any golden row is invalid")
+    parser.add_argument(
+        "--min-recall3", type=float, default=None,
+        help="regression gate: exit 4 if 'Hybrid RRF + rerank' Recall@3 (0-1) is below this",
+    )
     args = parser.parse_args(argv)
+
+    # The Windows console (cp1252) cannot print characters such as the rupee
+    # sign that appear in some FAQs; without this the report crashes before
+    # the results file is written.
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
     faq_index = load_faq_index(args.data)
     rows, problems = load_golden(args.golden, faq_index)
@@ -445,6 +462,13 @@ def main(argv: list[str] | None = None) -> int:
     with open(args.out, "w", encoding="utf-8") as f:
         json.dump({"header": header, "invalid_rows": problems, **result}, f, indent=2, ensure_ascii=False)
     print(f"Results written to {args.out}")
+
+    if args.min_recall3 is not None:
+        recall3 = result["summary"]["Hybrid RRF + rerank"]["recall@3"]
+        verdict = "PASS" if recall3 >= args.min_recall3 else "FAIL"
+        print(f"Regression gate: Recall@3 {recall3:.3f} vs minimum {args.min_recall3:.3f} -> {verdict}")
+        if recall3 < args.min_recall3:
+            return 4
     return 0
 
 

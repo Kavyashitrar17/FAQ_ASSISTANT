@@ -144,11 +144,27 @@ A statement these results support: "On 39 customer-style queries written indepen
 * **Same data as the system.** The queries target the same 340 FAQs; the set measures retrieval over this knowledge base only.
 * **Out-of-scope queries are not scored.** Their top result is printed for manual inspection.
 
+## Hardening pass and held-out set (2026-12-23)
+
+**What changed in the system** (each change has tests in `testing/`):
+out-of-scope questions are refused by a scope check instead of being answered from unrelated FAQs; the answer cache no longer serves or stores follow-ups; the grounding check is now real (it compares numbers and vocabulary with the retrieved FAQs) and is documented as lexical; the LLM provider, URLs and model names are environment settings; one JSON log line is written per request.
+
+**Held-out set, `eval/heldout.csv` (90 queries).** A separate model, given only the names of the Airtel services and the style mix to write (English, Hinglish, typos, vague, problem descriptions, off-topic, competitors), wrote the queries without access to `data/`. I then labelled each one against the exact FAQ questions with the FAQ list in front of me. Consequences, stated plainly:
+
+- The queries are independent of the FAQ wording, which is the property the first benchmark lacked.
+- They were written by a language model, not by customers, so they are cleaner and more typical than real traffic.
+- The labelling was done by the same assistant that helped build the system, in one pass. 8 labels are marked "weak" in the notes where the closest FAQ only partly answers the query. Someone who knows Airtel's services should review them.
+- 56 queries are scored for retrieval, 18 are out-of-scope, 7 are about Airtel but not covered by any FAQ (`not-in-faq`) and 9 are too vague to answer without a question back (`too-vague`).
+
+**Use it as a test set.** Do not tune thresholds, prompts or models against it. Tune on `golden.csv`, then report on `heldout.csv` once.
+
+**What has been measured on it so far.** BM25 alone, with the project's tokenizer, scores Recall@1 51.8%, Recall@3 71.4% and MRR@5 0.618 on the 56 scored queries (typos are the weakest category, 33% Recall@3 for BM25). The same harness reproduces the development-set BM25 numbers exactly (53.8% / 71.8% / 0.634), which confirms it matches the real evaluator. FAISS, hybrid and reranker results on the held-out set, the refusal rates and the latency numbers have **not** been measured yet: they need the models and a running backend. Commands are in the README.
+
 ## Next steps
 
 1. Done on 2026-12-21 (see Results above). Re-run `python -m eval.evaluate_retrieval` after every change to retrieval, data or models, and keep `eval/results/latest.json` with the commit.
 2. Report only what the table supports, with N and the interval, as in the statement above.
-3. Grow the set to 100 to 200 queries, and collect part of it blind: ask several people to type what they would ask an Airtel assistant for a described situation, without showing them the FAQ list. Split it into a development part (used for tuning) and a frozen test part (used once for reporting).
+3. Done in part: `eval/heldout.csv` is a frozen blind-written test set (see above). Still worth doing: replace or extend it with queries typed by real people, who have not seen the FAQ list.
 4. Only then try improvements aimed at the measured weakness, for example a multilingual embedding model and reranker for Hinglish, and compare on the frozen test part.
 5. Review the labels with someone who knows Airtel's services.
 6. Fill in the UNKNOWN items above.
@@ -156,3 +172,9 @@ A statement these results support: "On 39 customer-style queries written indepen
 ## What can be said in an interview
 
 > "My first retrieval check built queries by rewording the FAQ questions themselves and gave the search the right service, so it scored very high but only showed that the retriever can find a question when it's shown almost the same words. I replaced it with a set of customer-style queries in English, Hinglish, with typos and ambiguous ones, no service hint, and I compare FAISS, BM25, hybrid and hybrid with a cross-encoder reranker using Recall@1, Recall@3 and MRR."
+
+## Scope-rule correction (2026-12-23)
+
+The first version of the scope rules treated generic words (`bill`, `data`, `plan`, `account`, `payment`, `call`, `connection`, `remote`, `password`, ...) as proof that a question was about Airtel, so "How do I pay my electricity bill?" skipped the LLM check. Now only distinctive telecom words (Airtel, SIM, recharge, prepaid, postpaid, WiFi, broadband, router, DTH, roaming, porting, ...) count, with typo tolerance for the longer ones; clearly different topics (electricity, flights, credit card, ...) are refused by the rules, and everything else goes to the LLM check.
+
+Measured offline, rules only, no LLM: on `golden.csv` and `heldout.csv` no in-scope query is refused by the rules; 12 of 39 and 15 of 56 in-scope queries are now decided by the LLM instead of the rules (for example `otp nahi aa raha`), so their handling depends on the model you run. `eval/refusal_check.py` has not been run with a real model since this change. The word lists were written from general knowledge and then checked once against both files; the held-out file was therefore seen, and a clean test would need new queries. Known gap: a question that names Airtel but is not about its services (`who is airtel ceo`) passes the rules.

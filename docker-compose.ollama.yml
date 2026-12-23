@@ -1,0 +1,46 @@
+# Override file: run Ollama as a container next to the API.
+#
+#   docker compose -f docker-compose.yml -f docker-compose.ollama.yml up --build
+#
+# The first start downloads the model (OLLAMA_MODEL, default llama3.2:3b,
+# about 2 GB) through the one-shot "ollama-pull" service; the API starts
+# only after that finished. On CPU every answer takes tens of seconds.
+#
+# The settings below override whatever .env says, so a .env that is
+# configured for a hosted LLM (or for localhost) cannot break this setup.
+
+services:
+  api:
+    environment:
+      LLM_PROVIDER: ollama
+      OLLAMA_BASE_URL: http://ollama:11434
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-llama3.2:3b}
+    depends_on:
+      ollama:
+        condition: service_healthy
+      ollama-pull:
+        condition: service_completed_successfully
+
+  ollama:
+    image: ollama/ollama:latest
+    volumes:
+      - ollama_data:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+
+  ollama-pull:
+    image: ollama/ollama:latest
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      OLLAMA_HOST: ollama:11434
+    entrypoint: ["ollama", "pull", "${OLLAMA_MODEL:-llama3.2:3b}"]
+    restart: "no"
+
+volumes:
+  ollama_data:

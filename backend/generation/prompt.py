@@ -24,7 +24,8 @@ _SHARED_RULES_EN = """You are an Airtel customer support assistant.
 Rules:
 1. Answer ONLY from the provided context.
 2. Do not mention source numbers in the answer.
-3. If the answer is not found in context, say:
+3. If the question is not about Airtel services, or the context does not
+   directly answer it, do NOT answer from the context. Say:
    "I could not find that in my knowledge base."
 4. Keep answers short, direct, factual, and friendly.
 5. Never invent plan prices, speeds, benefits, or features.
@@ -37,7 +38,8 @@ Always respond in Hinglish (Hindi written in English letters, mixed with English
 Rules:
 1. Answer ONLY from the provided context.
 2. Do not mention source numbers in the answer.
-3. If the answer is not found in context, say:
+3. Agar sawaal Airtel services ke baare mein nahi hai, ya context mein
+   uska seedha jawab nahi hai, to context se jawab mat banao. Bolo:
    "Mujhe is baare mein koi information nahi mili."
 4. Keep answers short, direct, factual, and friendly.
 5. Never invent plan prices, speeds, benefits, or features.
@@ -337,6 +339,22 @@ def build_prompt(
 
     slots_section = _format_slots_section(slots)
 
+    # Small models weight the end of the prompt most, so a new question gets
+    # a one-line reminder of the refusal rule right before "Answer:".
+    if intent == Intent.NEW_QUERY:
+        reminder = (
+            "Reminder: if the context above does not directly answer the "
+            "question, reply exactly: "
+            + (
+                '"Mujhe is baare mein koi information nahi mili."'
+                if is_hinglish
+                else '"I could not find that in my knowledge base."'
+            )
+            + "\n\n"
+        )
+    else:
+        reminder = ""
+
     prompt = f"""{system}
 
 {history_section}{last_answer_section}{slots_section}{context_section}
@@ -347,7 +365,7 @@ Current User Question:
 Rewritten Query:
 {rewritten_query}
 
-Answer:
+{reminder}Answer:
 """
 
     return prompt, sources
