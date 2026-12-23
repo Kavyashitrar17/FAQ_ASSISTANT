@@ -416,6 +416,12 @@ def main(argv: list[str] | None = None) -> int:
     )
     args = parser.parse_args(argv)
 
+    # The Windows console (cp1252) cannot print characters such as the rupee
+    # sign that appear in some FAQs; without this the report crashes before
+    # the results file is written.
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
     faq_index = load_faq_index(args.data)
     rows, problems = load_golden(args.golden, faq_index)
 
